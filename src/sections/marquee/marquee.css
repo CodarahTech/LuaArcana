@@ -1,0 +1,49 @@
+.marquee {
+  position: relative;
+  padding: clamp(4rem, 10vh, 7rem) 0;
+  background: var(--night);
+  overflow: hidden;
+  border-top: 1px solid rgba(186, 198, 214, 0.08);
+  border-bottom: 1px solid rgba(186, 198, 214, 0.08);
+}
+.mq__row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mq__row--b {
+  margin-top: 0.4rem;
+}
+.mq__track {
+  display: inline-flex;
+  align-items: center;
+  will-change: transform;
+}
+.mq__item {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 1.1;
+  padding: 0 0.3em;
+  color: var(--moon);
+}
+.mq__item.is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(186, 198, 214, 0.55);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(2.4rem, 7vw, 6.6rem);
+}
+.mq__star {
+  font-size: clamp(1.2rem, 2.6vw, 2.4rem);
+  color: var(--ember);
+  padding: 0 0.4em;
+  text-shadow: 0 0 20px rgba(232, 162, 92, 0.7);
+}
+.mq__row--b .mq__item:not(.is-outline) {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
