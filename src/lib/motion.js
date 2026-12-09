@@ -135,5 +135,4 @@ export function initScrollMoon() {
     onUpdate: (self) => update(self.progress),
   });
   update(0);
-  host.addEventListener('click', () => window.__lenis?.scrollTo(0, { duration: 2.4 }));
 }

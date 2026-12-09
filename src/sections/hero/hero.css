@@ -17,6 +17,11 @@
   height: 100%;
   display: block;
 }
+.hero--static .hero__canvas {
+  background:
+    radial-gradient(circle closest-side at 50% 38%, var(--silver) 39%, #5c7592 40%, transparent 75%),
+    linear-gradient(165deg, var(--indigo), var(--night));
+}
 .hero__vignette {
   position: absolute;
   inset: 0;

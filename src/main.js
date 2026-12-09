@@ -61,22 +61,53 @@ ctx.ambient = ambient;
 
 // ---------- menu ----------
 const nav = document.querySelector('[data-nav]');
-document.querySelector('[data-burger]').addEventListener('click', () => nav.classList.toggle('is-open'));
+const burger = document.querySelector('[data-burger]');
+const menu = document.getElementById('menu-principal');
+const compactMenu = matchMedia('(max-width: 900px)');
+function setMenu(open) {
+  nav.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  menu.inert = compactMenu.matches && !open;
+}
+setMenu(false);
+compactMenu.addEventListener('change', () => setMenu(false));
+burger.addEventListener('click', () => {
+  const open = !nav.classList.contains('is-open');
+  setMenu(open);
+  if (open) menu.querySelector('a').focus({ preventScroll: true });
+});
+nav.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+    setMenu(false);
+    burger.focus();
+  }
+});
+menu.addEventListener('click', (event) => {
+  if (compactMenu.matches && event.target.closest('a:not([data-scrollto])')) {
+    setMenu(false);
+    burger.focus();
+  }
+});
 document.querySelectorAll('[data-scrollto]').forEach((a) =>
   a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
     if (!id?.startsWith('#')) return;
     e.preventDefault();
-    nav.classList.remove('is-open');
-    const target = id === '#topo' ? 0 : document.querySelector(id);
-    lenis.scrollTo(target, { duration: 2.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    const target = document.querySelector(id);
+    if (!target) return;
+    setMenu(false);
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    lenis.scrollTo(id === '#topo' ? 0 : target, { duration: 0.85, immediate: reduced });
   })
 );
 
 // ---------- pronto para entrar? ----------
 const ready = Promise.all([
   document.fonts.ready,
-  new Promise((r) => requestAnimationFrame(() => { hero.compile(); r(); })),
+  new Promise((resolve) => requestAnimationFrame(resolve))
+    .then(() => hero.compile())
+    .catch((error) => console.warn('Pré-compilação da cena 3D indisponível.', error)),
 ]).then(() => {
   // seções montadas depois das fontes (para o split de texto medir certo)
   initManifesto(ctx);
@@ -103,7 +134,7 @@ initLoader({
   moonTarget: () => hero.moonScreen(),
   onEnter: (withSound) => {
     if (withSound) setSound(true);
-    if (mobile) hero.enableGyro();
+    if (mobile && !reduced) hero.enableGyro();
   },
   onReveal: () => hero.intro(),
 }).then(() => {

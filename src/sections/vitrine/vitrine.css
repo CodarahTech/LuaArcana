@@ -38,43 +38,25 @@
   gap: 2rem;
   z-index: 3;
 }
-.vt__tabs {
-  display: flex;
-  gap: 0.4rem;
-  padding: 0.35rem;
-  border-radius: 999px;
-  background: rgba(10, 12, 20, 0.5);
-  border: 1px solid rgba(186, 198, 214, 0.12);
-  backdrop-filter: blur(10px);
-}
-.vt__tab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.7rem 1.3rem;
-  border-radius: 999px;
-  font-size: 0.62rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+.vt__category {
+  display: grid;
+  gap: 0.45rem;
   color: var(--silver);
-  transition: background 0.5s var(--ease), color 0.5s;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
-.vt__tab small {
-  font-size: 0.5rem;
-  letter-spacing: 0.12em;
-  text-transform: lowercase;
-  color: var(--mist);
-  margin-top: 0.2rem;
+.vt__category select {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--mist);
+  border-radius: 0.6rem;
+  background: var(--indigo);
+  color: var(--moon);
+  font: inherit;
+  color-scheme: dark;
 }
-.vt__tab.is-active {
-  background: var(--moon);
-  color: var(--night);
-}
-.vt__tab.is-active small {
-  color: #3d4a63;
-}
-.vt__tab:not(.is-active):hover {
-  background: rgba(236, 238, 242, 0.08);
+.vt__category select:hover {
+  border-color: var(--ember);
 }
 
 .vt__stage {
@@ -185,13 +167,6 @@
   align-items: flex-start;
   gap: 1rem;
 }
-.vt__notes,
-.vt__desc,
-.vt__detail .btn {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
-}
 .vt__notes {
   font-family: var(--serif);
   font-style: italic;
@@ -202,19 +177,6 @@
   font-size: 0.82rem;
   line-height: 1.6;
   color: var(--silver);
-  transition-delay: 0.05s;
-}
-.vt__detail .btn {
-  transition-delay: 0.1s;
-}
-.vitrine.is-hover .vt__notes,
-.vitrine.is-hover .vt__desc,
-.vitrine.is-hover .vt__detail .btn,
-.vitrine.is-touch .vt__notes,
-.vitrine.is-touch .vt__desc,
-.vitrine.is-touch .vt__detail .btn {
-  opacity: 1;
-  transform: none;
 }
 
 .vt__seal {
@@ -234,16 +196,11 @@
   font-family: var(--serif);
   font-style: italic;
   color: var(--mist);
-  transition: opacity 0.5s;
-}
-.vitrine.is-hover .vt__hint {
-  opacity: 0;
 }
 
 @media (max-width: 900px) {
   .vt__head { flex-direction: column; gap: 0.8rem; align-items: center; }
-  .vt__tab { padding: 0.55rem 0.8rem; font-size: 0.52rem; letter-spacing: 0.16em; }
-  .vt__tab small { display: none; }
+  .vt__category { text-align: center; }
   .vt__item { width: min(46vw, 30vh); margin-top: -10vh; }
   .vt__meta { left: var(--pad); right: var(--pad); bottom: 13.5rem; text-align: center; }
   .vt__names { width: 100%; height: 4.4rem; }

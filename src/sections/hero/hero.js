@@ -14,7 +14,13 @@ const smooth = (a, b, x) => {
 export function initHero({ mobile, reduced }) {
   const root = document.querySelector('[data-hero]');
   const canvas = root.querySelector('[data-hero-canvas]');
-  const api = createHeroScene(canvas, { mobile, reduced });
+  let api;
+  try {
+    api = createHeroScene(canvas, { mobile, reduced });
+  } catch (error) {
+    root.classList.add('hero--static');
+    console.warn('Cena 3D do início indisponível.', error);
+  }
 
   // fase real da lua hoje, no sobretítulo
   const today = moonPhaseToday();
@@ -38,15 +44,15 @@ export function initHero({ mobile, reduced }) {
 
   // ---- loop de render: só quando o hero está visível ----
   let visible = true;
-  const tick = () => visible && api.frame();
-  gsap.ticker.add(tick);
+  const tick = () => visible && api?.frame();
+  if (api) gsap.ticker.add(tick);
   ScrollTrigger.create({
     trigger: root,
     start: 'top bottom',
     end: 'bottom top',
     onToggle: (self) => {
       visible = self.isActive;
-      api.state.running = visible;
+      if (api) api.state.running = visible;
     },
   });
 
@@ -59,9 +65,11 @@ export function initHero({ mobile, reduced }) {
     scrub: true,
     onUpdate: (self) => {
       const p = self.progress;
-      api.state.progress = p;
-      api.state.form = smooth(0.08, 0.34, p) * (1 - smooth(0.58, 0.78, p));
-      api.state.dissolve = smooth(0.56, 0.84, p);
+      if (api) {
+        api.state.progress = p;
+        api.state.form = smooth(0.08, 0.34, p) * (1 - smooth(0.58, 0.78, p));
+        api.state.dissolve = smooth(0.56, 0.84, p);
+      }
       gsap.set(content, { autoAlpha: 1 - smooth(0.0, 0.12, p), y: -p * 160 });
       gsap.set([discover, hint], { autoAlpha: entered ? 1 - smooth(0, 0.04, p) : 0 });
       const cIn = smooth(0.24, 0.36, p) * (1 - smooth(0.6, 0.7, p));
@@ -69,13 +77,14 @@ export function initHero({ mobile, reduced }) {
       if (cIn > 0.2 && !captionShown) captionShown = true;
       // eclipse
       const e = smooth(0.8, 1.0, p);
-      const pos = api.ringScreen();
+      const pos = api?.ringScreen() ?? { x: innerWidth * 0.5, y: innerHeight * 0.38 };
       gsap.set(eclipse, { x: pos.x, y: pos.y, scale: e, autoAlpha: e > 0.001 ? 1 : 0 });
     },
   });
 
   // ---- giroscópio no celular (permissão pedida no clique de entrada) ----
   function enableGyro() {
+    if (!api) return;
     const handler = (ev) => {
       if (ev.gamma == null) return;
       api.setGyro(Math.max(-1, Math.min(1, ev.gamma / 25)), Math.max(-1, Math.min(1, (ev.beta - 45) / 25)));
@@ -104,9 +113,11 @@ export function initHero({ mobile, reduced }) {
     });
     gsap.set(title, { autoAlpha: 1 });
     const tl = gsap.timeline();
-    tl.to(api.uIntro, { value: 1, duration: 2.6, ease: 'power2.inOut' }, 0)
-      .to(api.state, { heat: 1, duration: 2.2, ease: 'power2.in' }, 0.9)
-      .from(
+    if (api) {
+      tl.to(api.uIntro, { value: 1, duration: 2.6, ease: 'power2.inOut' }, 0)
+        .to(api.state, { heat: 1, duration: 2.2, ease: 'power2.in' }, 0.9);
+    }
+    tl.from(
         split.chars,
         {
           yPercent: 120,
@@ -132,7 +143,7 @@ export function initHero({ mobile, reduced }) {
     api,
     intro,
     enableGyro,
-    moonScreen: () => api.moonScreen(),
-    compile: () => api.compile(),
+    moonScreen: () => api?.moonScreen() ?? { x: innerWidth * 0.5, y: innerHeight * 0.38, r: Math.min(innerWidth, innerHeight) * 0.16 },
+    compile: () => api?.compile(),
   };
 }

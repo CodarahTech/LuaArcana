@@ -24,7 +24,7 @@ export function createHeroScene(canvas, { mobile = false, reduced = false } = {}
     antialias: !mobile,
     powerPreference: 'high-performance',
   });
-  const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(COL.night, 1);
 
@@ -226,7 +226,7 @@ export function createHeroScene(canvas, { mobile = false, reduced = false } = {}
       }
     `,
   };
-  const mirrorScale = mobile ? 0.28 : 0.5;
+  const mirrorScale = mobile ? 0.25 : 0.4;
   const mirror = new Reflector(new THREE.PlaneGeometry(400, 400), {
     textureWidth: 512,
     textureHeight: 512,
@@ -395,7 +395,7 @@ export function createHeroScene(canvas, { mobile = false, reduced = false } = {}
   stick.add(emberLight);
 
   // ---------------- FUMAÇA ----------------
-  const smoke = new Smoke({ count: mobile ? 1100 : reduced ? 1400 : 3000, pixelRatio: dpr });
+  const smoke = new Smoke({ count: reduced ? 450 : mobile ? 650 : 1400, pixelRatio: dpr });
   scene.add(smoke.points);
 
   // ---------------- PARTÍCULAS DE BRILHO NO AR ----------------
@@ -474,7 +474,10 @@ export function createHeroScene(canvas, { mobile = false, reduced = false } = {}
       lastWorld = { x: hit.x, y: hit.y, t: now };
     }
   }
-  const pm = (e) => onPointer(e.clientX, e.clientY);
+  let pendingPointer;
+  const pm = (event) => {
+    if (state.running && !reduced) pendingPointer = event;
+  };
   window.addEventListener('pointermove', pm, { passive: true });
 
   // ---------------- TAMANHO ----------------
@@ -493,7 +496,8 @@ export function createHeroScene(canvas, { mobile = false, reduced = false } = {}
     moon.position.copy(moonPos);
     moonDir.copy(moonPos).sub(camBase).normalize();
     const rt = mirror.getRenderTarget();
-    rt.setSize(Math.round(w * dpr * mirrorScale), Math.round(h * dpr * mirrorScale));
+    const reflectionScale = Math.min(dpr * mirrorScale, 512 / Math.max(w, h));
+    rt.setSize(Math.max(1, Math.round(w * reflectionScale)), Math.max(1, Math.round(h * reflectionScale)));
     smoke.setScale(h, camera.fov);
     // anel cabe na largura visível no plano z=0
     const dist = camBase.z;
@@ -514,7 +518,12 @@ export function createHeroScene(canvas, { mobile = false, reduced = false } = {}
 
   function frame() {
     if (!state.running) return;
+    if (mobile && performance.now() - clock.last < 32) return;
     const dt = Math.min(clock.getDelta(), 0.05);
+    if (pendingPointer) {
+      onPointer(pendingPointer.clientX, pendingPointer.clientY);
+      pendingPointer = null;
+    }
     elapsed += dt;
     uTime.value = elapsed;
 
