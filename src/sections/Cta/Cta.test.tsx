@@ -52,6 +52,12 @@ test('não exibe eyebrow e mantém título e botões sem mistura de cor', () => 
 
   const buttons = container.querySelectorAll('a[class*="btn"]');
   expect(buttons).toHaveLength(2);
+
+  const ringSvg = container.querySelector('[class*="moon-ring"] svg');
+  expect(ringSvg).not.toBeNull();
+  const moon = container.querySelector('[data-cta-tier]');
+  expect(moon?.getAttribute('data-cta-tier')).toBe('estatico');
+  expect(moon?.className).toContain('moon-simplified');
 });
 
 test('monta e desmonta todas as seções da fatia 2b em StrictMode sem erros', () => {
