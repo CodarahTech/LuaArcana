@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "assets:generate": "node tools/assets-generate/index.mjs",
-    "assets:hero-poster": "node tools/hero-poster/generate.mjs"
+    "assets:hero-poster": "node tools/hero-poster/generate.mjs",
+    "assets:crystal-sprites": "node tools/crystal-sprites/generate.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
