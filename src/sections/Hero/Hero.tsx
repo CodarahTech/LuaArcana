@@ -1,21 +1,94 @@
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { moonPhaseToday } from '../../components/MoonPhase/moonPhaseToday';
+import { useThreeHost } from '../../hooks/useThreeHost';
+import { OrganicMoonRing } from '../Loader/OrganicMoonRing';
+import { setupHeroMotion } from './heroMotion';
+import styles from './Hero.module.scss';
+
+async function loadHeroScene() {
+  const { createHeroScene } = await import('../../three/hero/createHeroScene');
+  return createHeroScene;
+}
+
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+function getClientMoonLabel(): string {
+  return `Hoje no céu · ${moonPhaseToday().name}`;
+}
+
+function getServerMoonLabel(): string {
+  return 'Hoje no céu';
+}
+
 export function Hero() {
+  const rootRef = useRef<HTMLElement>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const moonLabel = useSyncExternalStore(subscribeNoop, getClientMoonLabel, getServerMoonLabel);
+
+  useThreeHost(hostRef, { load: loadHeroScene });
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const host = hostRef.current;
+    if (!root || !host) {
+      return;
+    }
+    return setupHeroMotion(root, host);
+  }, []);
+
   return (
-    <section id="hero" className="hero" aria-labelledby="hero-titulo">
-      <img
-        className="hero-poster"
-        src="/hero-1024.webp"
-        srcSet="/hero-640.webp 640w, /hero-1024.webp 1024w, /hero-1600.webp 1600w"
-        sizes="100vw"
-        width={1600}
-        height={900}
-        fetchPriority="high"
-        alt=""
-      />
-      <div className="hero-content">
-        <h1 id="hero-titulo">Lua Arcana</h1>
-        <p>Incensos e incensários</p>
-        <p>Acenda uma intenção.</p>
-        <a href="#manifesto">Conheça a Lua Arcana</a>
+    <section id="hero" ref={rootRef} className={styles.hero} aria-labelledby="hero-titulo">
+      <div className={styles.sticky}>
+        <img
+          className={styles.poster}
+          src="/hero-1024.webp"
+          srcSet="/hero-640.webp 640w, /hero-1024.webp 1024w, /hero-1600.webp 1600w"
+          sizes="100vw"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          alt=""
+        />
+        <div ref={hostRef} className={styles['canvas-host']} aria-hidden="true" />
+        <div className={styles.vignette} aria-hidden="true" />
+
+        <div data-hero-content className={styles.content}>
+          <p data-hero-eyebrow className={styles.eyebrow}>
+            {moonLabel}
+          </p>
+          <h1 id="hero-titulo" data-hero-title className={styles.title} aria-label="Lua Arcana">
+            <span className={styles.word}>Lua</span>
+            <span className={styles.gap} aria-hidden="true">
+              {' '}
+            </span>
+            <span className={styles.word}>Arcana</span>
+          </h1>
+          <p data-hero-sub className={styles.sub}>
+            Incensos e incensários
+          </p>
+          <p data-hero-phrase className={styles.phrase}>
+            <em>Acenda uma intenção.</em>
+          </p>
+        </div>
+
+        <p data-hero-caption className={styles.caption}>
+          <em>A fumaça leva o que você não diz.</em>
+        </p>
+
+        <div data-hero-discover className={styles.discover}>
+          <div className={styles['discover-ring']}>
+            <OrganicMoonRing gradient strokeScale={2.6} />
+          </div>
+          <span>Role para descobrir</span>
+        </div>
+
+        <p data-hero-hint className={styles.hint}>
+          Passe o cursor pela fumaça
+        </p>
+
+        <div data-hero-eclipse className={styles.eclipse} aria-hidden="true" />
       </div>
     </section>
   );
