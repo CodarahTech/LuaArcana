@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const publicDir = path.join(root, 'public');
+const outDir = path.join(root, 'src/assets/hero');
 
 const LANDSCAPE_SIZES = [
   { name: 'hero-1600.webp', width: 1600, height: 900 },
@@ -118,10 +118,10 @@ async function captureHeroPng(browser, baseUrl, viewport, deviceScaleFactor) {
 }
 
 async function encodePosters(pngBuffer, specs) {
-  await mkdir(publicDir, { recursive: true });
+  await mkdir(outDir, { recursive: true });
   const results = [];
   for (const spec of specs) {
-    const outPath = path.join(publicDir, spec.name);
+    const outPath = path.join(outDir, spec.name);
     const webpBuffer = await sharp(pngBuffer)
       .resize(spec.width, spec.height, { fit: 'cover', position: 'centre' })
       .webp({ quality: 80, effort: 6 })
@@ -176,7 +176,7 @@ async function main() {
         ...(await encodePosters(portraitPng, PORTRAIT_SIZES)),
       ];
       for (const item of outputs) {
-        console.log(`public/${item.name}: ${item.width}x${item.height} (${item.bytes} bytes)`);
+        console.log(`src/assets/hero/${item.name}: ${item.width}x${item.height} (${item.bytes} bytes)`);
       }
     } finally {
       await browser.close();

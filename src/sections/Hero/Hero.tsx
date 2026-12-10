@@ -1,4 +1,9 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
+import hero640 from '../../assets/hero/hero-640.webp';
+import hero1024 from '../../assets/hero/hero-1024.webp';
+import hero1600 from '../../assets/hero/hero-1600.webp';
+import heroPortrait390 from '../../assets/hero/hero-portrait-390.webp';
+import heroPortrait780 from '../../assets/hero/hero-portrait-780.webp';
 import { moonPhaseToday } from '../../components/MoonPhase/moonPhaseToday';
 import { useThreeHost } from '../../hooks/useThreeHost';
 import { OrganicMoonRing } from '../Loader/OrganicMoonRing';
@@ -44,13 +49,13 @@ export function Hero() {
         <picture>
           <source
             media="(orientation: portrait)"
-            srcSet="/hero-portrait-390.webp 390w, /hero-portrait-780.webp 780w"
+            srcSet={`${heroPortrait390} 390w, ${heroPortrait780} 780w`}
             sizes="100vw"
           />
           <img
             className={styles.poster}
-            src="/hero-1024.webp"
-            srcSet="/hero-640.webp 640w, /hero-1024.webp 1024w, /hero-1600.webp 1600w"
+            src={hero1024}
+            srcSet={`${hero640} 640w, ${hero1024} 1024w, ${hero1600} 1600w`}
             sizes="100vw"
             width={1600}
             height={900}

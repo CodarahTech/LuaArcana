@@ -2,8 +2,8 @@
 
 Captures the live 3D Hero scene in both desktop landscape (`1600x900`) and mobile portrait (`390x844` @ 2x) after entering in silence, waiting for the intro/ember/smoke to settle, and hiding UI overlays, then writes:
 
-- `public/hero-1600.webp`, `public/hero-1024.webp`, `public/hero-640.webp`
-- `public/hero-portrait-780.webp`, `public/hero-portrait-390.webp`
+- `src/assets/hero/hero-1600.webp`, `src/assets/hero/hero-1024.webp`, `src/assets/hero/hero-640.webp`
+- `src/assets/hero/hero-portrait-780.webp`, `src/assets/hero/hero-portrait-390.webp`
 
 Run:
 
