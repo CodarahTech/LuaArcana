@@ -1,132 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Lua Arcana · Incensos e Incensários</title>
-  <meta name="description" content="Lua Arcana: incensos e incensários para cada fase da lua. Acenda uma intenção." />
-  <meta name="theme-color" content="#0A0C14" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-</head>
-<body class="is-loading">
-
-  <!-- 0. LOADER -->
-  <div id="loader" class="loader" aria-live="polite">
-    <div class="loader__stage">
-      <div class="loader__ring" data-loader-ring></div>
-      <div class="loader__meta">
-        <p class="loader__count"><span data-count>000</span>%</p>
-        <p class="loader__label" data-loader-label>Preparando o ritual</p>
-      </div>
-      <div class="loader__enter" data-enter-wrap>
-        <button class="btn-enter" data-enter="som" data-magnetic>
-          <span class="btn-enter__icon" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-          </span>
-          <span>Entrar com som</span>
-        </button>
-        <span class="loader__or">ou</span>
-        <button class="btn-enter btn-enter--ghost" data-enter="silencio" data-magnetic>
-          <span>Entrar em silêncio</span>
-        </button>
-      </div>
-      <p class="loader__hint" data-enter-hint>Melhor com fones · drone suave e sino tibetano</p>
-    </div>
-  </div>
-
-  <!-- GLOBAIS -->
-  <div class="grain" aria-hidden="true"></div>
-  <canvas class="cursor-trail" aria-hidden="true"></canvas>
-  <div class="cursor" aria-hidden="true">
-    <div class="cursor__ring" data-cursor-ring></div>
-    <div class="cursor__dot"></div>
-  </div>
-  <div class="scroll-moon" aria-hidden="true" data-scroll-moon></div>
-
-  <!-- MENU EM PÍLULA -->
-  <header class="nav" data-nav>
-    <a href="#topo" class="nav__logo" data-scrollto aria-label="Lua Arcana, voltar ao topo">
-      <img src="/assets/logo/logo-horizontal-clara.svg" alt="Lua Arcana" width="160" height="39" />
-    </a>
-    <nav class="nav__links" aria-label="Principal">
-      <a href="#rituais" data-scrollto>Rituais</a>
-      <a href="#produtos" data-scrollto>Produtos</a>
-      <a href="#tarot" data-scrollto>Tarot</a>
-      <a href="#cristais" data-scrollto>Cristais</a>
-      <a href="https://wa.me/c/556892627164" target="_blank" rel="noopener">Catálogo</a>
-    </nav>
-    <button class="nav__sound" data-sound-toggle aria-pressed="false" aria-label="Ligar ou desligar o som" data-magnetic>
-      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="nav__sound-label" data-sound-label>Som</span>
-    </button>
-    <button class="nav__burger" data-burger aria-label="Abrir menu"><i></i><i></i></button>
-  </header>
-
-  <main id="topo">
-
-    <!-- 1. HERO -->
-    <section class="hero" id="hero" data-hero>
-      <div class="hero__sticky">
-        <canvas class="hero__canvas" data-hero-canvas></canvas>
-        <div class="hero__vignette"></div>
-
-        <div class="hero__content">
-          <p class="eyebrow hero__eyebrow" data-hero-eyebrow>Lua crescente em você</p>
-          <h1 class="hero__title" data-hero-title aria-label="Lua Arcana"><span class="hero__word">Lua</span><span class="hero__gap" aria-hidden="true"></span><span class="hero__word">Arcana</span></h1>
-          <p class="hero__sub" data-hero-sub>Incensos e incensários</p>
-          <p class="hero__phrase" data-hero-phrase><em>Acenda uma intenção.</em></p>
-        </div>
-
-        <p class="hero__caption" data-hero-caption><em>A fumaça leva o que você não diz.</em></p>
-
-        <div class="hero__discover" data-hero-discover>
-          <div class="hero__discover-ring" data-discover-ring></div>
-          <span>Role para descobrir</span>
-        </div>
-
-        <p class="hero__hint" data-hero-hint>Passe o cursor pela fumaça</p>
-
-        <div class="hero__eclipse" data-hero-eclipse></div>
-      </div>
-    </section>
-
-    <!-- 2. MANIFESTO -->
-    <section class="manifesto" id="manifesto">
-      <canvas class="manifesto__ash" data-ash></canvas>
-      <div class="manifesto__inner">
-        <p class="eyebrow">Manifesto</p>
-        <p class="manifesto__text" data-manifesto>
-          Cada fumaça carrega uma intenção. Na Lua Arcana, cada incenso nasce para acompanhar um ciclo: <em>o da lua, o seu, o da casa.</em>
-        </p>
-        <div class="manifesto__stats">
-          <div><strong data-count-to="4">0</strong><span>fases, quatro rituais</span></div>
-          <div><strong data-count-to="28">0</strong><span>dias de um ciclo lunar</span></div>
-          <div><strong data-count-to="100" data-suffix="%">0</strong><span>feito à mão, com calma</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. RITUAIS DAS FASES -->
-    <section class="rituais" id="rituais" data-rituais></section>
-
-    <!-- 4. VITRINE -->
-    <section class="vitrine" id="produtos" data-vitrine></section>
-
-    <!-- 5. TAROT -->
-    <section class="tarot" id="tarot" data-tarot></section>
-
-    <!-- 6. CRISTAIS -->
-    <section class="cristais" id="cristais" data-cristais></section>
-
-    <!-- 7. MARQUEE -->
-    <section class="marquee" aria-label="Aromas" data-marquee></section>
-
-    <!-- 8. CTA -->
-    <section class="cta" id="catalogo" data-cta></section>
-  </main>
-
-  <footer class="footer" data-footer></footer>
-
-  <script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Incensos e incensários para cada fase da lua. Acenda uma intenção."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Lua Arcana · Incensos e Incensários</title>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
 </html>

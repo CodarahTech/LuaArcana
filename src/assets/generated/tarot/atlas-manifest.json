@@ -1,0 +1,1734 @@
+{
+  "version": 1,
+  "cardCount": 78,
+  "aspectRatio": 0.5763,
+  "ktx2Available": false,
+  "backDom": "verso-dom.webp",
+  "backSvg": "verso.svg",
+  "tiers": {
+    "moderado": {
+      "maxPageSize": 1024,
+      "back": {
+        "file": "verso-moderado.webp",
+        "width": 272,
+        "height": 472,
+        "bytes": 6148,
+        "sha256": "82f7115dd75126be36babbb52b51494a9dfc71f448638946847998a52e44ca3b"
+      },
+      "pages": [
+        {
+          "pagina": 0,
+          "file": "atlas-moderado-p0.webp",
+          "ktx2File": null,
+          "width": 936,
+          "height": 1024
+        },
+        {
+          "pagina": 1,
+          "file": "atlas-moderado-p1.webp",
+          "ktx2File": null,
+          "width": 936,
+          "height": 1024
+        },
+        {
+          "pagina": 2,
+          "file": "atlas-moderado-p2.webp",
+          "ktx2File": null,
+          "width": 936,
+          "height": 1024
+        },
+        {
+          "pagina": 3,
+          "file": "atlas-moderado-p3.webp",
+          "ktx2File": null,
+          "width": 936,
+          "height": 1024
+        }
+      ],
+      "cards": [
+        {
+          "id": "00-o-louco",
+          "pagina": 0,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "01-o-mago",
+          "pagina": 0,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "02-a-sacerdotisa",
+          "pagina": 0,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "03-a-imperatriz",
+          "pagina": 0,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "04-o-imperador",
+          "pagina": 0,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "05-o-hierofante",
+          "pagina": 0,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "06-os-enamorados",
+          "pagina": 0,
+          "x": 10,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "07-o-carro",
+          "pagina": 0,
+          "x": 166,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "08-a-forca",
+          "pagina": 0,
+          "x": 322,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "09-o-eremita",
+          "pagina": 0,
+          "x": 478,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "10-a-roda-da-fortuna",
+          "pagina": 0,
+          "x": 634,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "11-a-justica",
+          "pagina": 0,
+          "x": 790,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "12-o-enforcado",
+          "pagina": 0,
+          "x": 10,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "13-a-morte",
+          "pagina": 0,
+          "x": 166,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "14-a-temperanca",
+          "pagina": 0,
+          "x": 322,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "15-o-diabo",
+          "pagina": 0,
+          "x": 478,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "16-a-torre",
+          "pagina": 0,
+          "x": 634,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "17-a-estrela",
+          "pagina": 0,
+          "x": 790,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "18-a-lua",
+          "pagina": 0,
+          "x": 10,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "19-o-sol",
+          "pagina": 0,
+          "x": 166,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "20-o-julgamento",
+          "pagina": 0,
+          "x": 322,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "21-o-mundo",
+          "pagina": 0,
+          "x": 478,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-01-as",
+          "pagina": 0,
+          "x": 634,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-02-dois",
+          "pagina": 0,
+          "x": 790,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-03-tres",
+          "pagina": 1,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-04-quatro",
+          "pagina": 1,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-05-cinco",
+          "pagina": 1,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-06-seis",
+          "pagina": 1,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-07-sete",
+          "pagina": 1,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-08-oito",
+          "pagina": 1,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-09-nove",
+          "pagina": 1,
+          "x": 10,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-10-dez",
+          "pagina": 1,
+          "x": 166,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-11-valete",
+          "pagina": 1,
+          "x": 322,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-12-cavaleiro",
+          "pagina": 1,
+          "x": 478,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-13-rainha",
+          "pagina": 1,
+          "x": 634,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-14-rei",
+          "pagina": 1,
+          "x": 790,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-01-as",
+          "pagina": 1,
+          "x": 10,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-02-dois",
+          "pagina": 1,
+          "x": 166,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-03-tres",
+          "pagina": 1,
+          "x": 322,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-04-quatro",
+          "pagina": 1,
+          "x": 478,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-05-cinco",
+          "pagina": 1,
+          "x": 634,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-06-seis",
+          "pagina": 1,
+          "x": 790,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-07-sete",
+          "pagina": 1,
+          "x": 10,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-08-oito",
+          "pagina": 1,
+          "x": 166,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-09-nove",
+          "pagina": 1,
+          "x": 322,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-10-dez",
+          "pagina": 1,
+          "x": 478,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-11-valete",
+          "pagina": 1,
+          "x": 634,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-12-cavaleiro",
+          "pagina": 1,
+          "x": 790,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-13-rainha",
+          "pagina": 2,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-14-rei",
+          "pagina": 2,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-01-as",
+          "pagina": 2,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-02-dois",
+          "pagina": 2,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-03-tres",
+          "pagina": 2,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-04-quatro",
+          "pagina": 2,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-05-cinco",
+          "pagina": 2,
+          "x": 10,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-06-seis",
+          "pagina": 2,
+          "x": 166,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-07-sete",
+          "pagina": 2,
+          "x": 322,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-08-oito",
+          "pagina": 2,
+          "x": 478,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-09-nove",
+          "pagina": 2,
+          "x": 634,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-10-dez",
+          "pagina": 2,
+          "x": 790,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-11-valete",
+          "pagina": 2,
+          "x": 10,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-12-cavaleiro",
+          "pagina": 2,
+          "x": 166,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-13-rainha",
+          "pagina": 2,
+          "x": 322,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-14-rei",
+          "pagina": 2,
+          "x": 478,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-01-as",
+          "pagina": 2,
+          "x": 634,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-02-dois",
+          "pagina": 2,
+          "x": 790,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-03-tres",
+          "pagina": 2,
+          "x": 10,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-04-quatro",
+          "pagina": 2,
+          "x": 166,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-05-cinco",
+          "pagina": 2,
+          "x": 322,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-06-seis",
+          "pagina": 2,
+          "x": 478,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-07-sete",
+          "pagina": 2,
+          "x": 634,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-08-oito",
+          "pagina": 2,
+          "x": 790,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-09-nove",
+          "pagina": 3,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-10-dez",
+          "pagina": 3,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-11-valete",
+          "pagina": 3,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-12-cavaleiro",
+          "pagina": 3,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-13-rainha",
+          "pagina": 3,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-14-rei",
+          "pagina": 3,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        }
+      ]
+    },
+    "alto": {
+      "maxPageSize": 2048,
+      "back": {
+        "file": "verso-alto.webp",
+        "width": 544,
+        "height": 944,
+        "bytes": 15352,
+        "sha256": "902cbf6058aa1b317d2e493af82ebbc166a22939864921788dbc5b5112f8f40c"
+      },
+      "pages": [
+        {
+          "pagina": 0,
+          "file": "atlas-alto-p0.webp",
+          "ktx2File": null,
+          "width": 1872,
+          "height": 2048
+        },
+        {
+          "pagina": 1,
+          "file": "atlas-alto-p1.webp",
+          "ktx2File": null,
+          "width": 1872,
+          "height": 2048
+        },
+        {
+          "pagina": 2,
+          "file": "atlas-alto-p2.webp",
+          "ktx2File": null,
+          "width": 1872,
+          "height": 2048
+        },
+        {
+          "pagina": 3,
+          "file": "atlas-alto-p3.webp",
+          "ktx2File": null,
+          "width": 1872,
+          "height": 2048
+        }
+      ],
+      "cards": [
+        {
+          "id": "00-o-louco",
+          "pagina": 0,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "01-o-mago",
+          "pagina": 0,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "02-a-sacerdotisa",
+          "pagina": 0,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "03-a-imperatriz",
+          "pagina": 0,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "04-o-imperador",
+          "pagina": 0,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "05-o-hierofante",
+          "pagina": 0,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "06-os-enamorados",
+          "pagina": 0,
+          "x": 20,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "07-o-carro",
+          "pagina": 0,
+          "x": 332,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "08-a-forca",
+          "pagina": 0,
+          "x": 644,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "09-o-eremita",
+          "pagina": 0,
+          "x": 956,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "10-a-roda-da-fortuna",
+          "pagina": 0,
+          "x": 1268,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "11-a-justica",
+          "pagina": 0,
+          "x": 1580,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "12-o-enforcado",
+          "pagina": 0,
+          "x": 20,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "13-a-morte",
+          "pagina": 0,
+          "x": 332,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "14-a-temperanca",
+          "pagina": 0,
+          "x": 644,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "15-o-diabo",
+          "pagina": 0,
+          "x": 956,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "16-a-torre",
+          "pagina": 0,
+          "x": 1268,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "17-a-estrela",
+          "pagina": 0,
+          "x": 1580,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "18-a-lua",
+          "pagina": 0,
+          "x": 20,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "19-o-sol",
+          "pagina": 0,
+          "x": 332,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "20-o-julgamento",
+          "pagina": 0,
+          "x": 644,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "21-o-mundo",
+          "pagina": 0,
+          "x": 956,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-01-as",
+          "pagina": 0,
+          "x": 1268,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-02-dois",
+          "pagina": 0,
+          "x": 1580,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-03-tres",
+          "pagina": 1,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-04-quatro",
+          "pagina": 1,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-05-cinco",
+          "pagina": 1,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-06-seis",
+          "pagina": 1,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-07-sete",
+          "pagina": 1,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-08-oito",
+          "pagina": 1,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-09-nove",
+          "pagina": 1,
+          "x": 20,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-10-dez",
+          "pagina": 1,
+          "x": 332,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-11-valete",
+          "pagina": 1,
+          "x": 644,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-12-cavaleiro",
+          "pagina": 1,
+          "x": 956,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-13-rainha",
+          "pagina": 1,
+          "x": 1268,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-14-rei",
+          "pagina": 1,
+          "x": 1580,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-01-as",
+          "pagina": 1,
+          "x": 20,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-02-dois",
+          "pagina": 1,
+          "x": 332,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-03-tres",
+          "pagina": 1,
+          "x": 644,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-04-quatro",
+          "pagina": 1,
+          "x": 956,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-05-cinco",
+          "pagina": 1,
+          "x": 1268,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-06-seis",
+          "pagina": 1,
+          "x": 1580,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-07-sete",
+          "pagina": 1,
+          "x": 20,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-08-oito",
+          "pagina": 1,
+          "x": 332,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-09-nove",
+          "pagina": 1,
+          "x": 644,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-10-dez",
+          "pagina": 1,
+          "x": 956,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-11-valete",
+          "pagina": 1,
+          "x": 1268,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-12-cavaleiro",
+          "pagina": 1,
+          "x": 1580,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-13-rainha",
+          "pagina": 2,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-14-rei",
+          "pagina": 2,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-01-as",
+          "pagina": 2,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-02-dois",
+          "pagina": 2,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-03-tres",
+          "pagina": 2,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-04-quatro",
+          "pagina": 2,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-05-cinco",
+          "pagina": 2,
+          "x": 20,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-06-seis",
+          "pagina": 2,
+          "x": 332,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-07-sete",
+          "pagina": 2,
+          "x": 644,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-08-oito",
+          "pagina": 2,
+          "x": 956,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-09-nove",
+          "pagina": 2,
+          "x": 1268,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-10-dez",
+          "pagina": 2,
+          "x": 1580,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-11-valete",
+          "pagina": 2,
+          "x": 20,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-12-cavaleiro",
+          "pagina": 2,
+          "x": 332,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-13-rainha",
+          "pagina": 2,
+          "x": 644,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-14-rei",
+          "pagina": 2,
+          "x": 956,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-01-as",
+          "pagina": 2,
+          "x": 1268,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-02-dois",
+          "pagina": 2,
+          "x": 1580,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-03-tres",
+          "pagina": 2,
+          "x": 20,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-04-quatro",
+          "pagina": 2,
+          "x": 332,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-05-cinco",
+          "pagina": 2,
+          "x": 644,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-06-seis",
+          "pagina": 2,
+          "x": 956,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-07-sete",
+          "pagina": 2,
+          "x": 1268,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-08-oito",
+          "pagina": 2,
+          "x": 1580,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-09-nove",
+          "pagina": 3,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-10-dez",
+          "pagina": 3,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-11-valete",
+          "pagina": 3,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-12-cavaleiro",
+          "pagina": 3,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-13-rainha",
+          "pagina": 3,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-14-rei",
+          "pagina": 3,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        }
+      ]
+    }
+  },
+  "dom": {
+    "00-o-louco": {
+      "file": "dom/00-o-louco.webp",
+      "width": 360,
+      "height": 624
+    },
+    "01-o-mago": {
+      "file": "dom/01-o-mago.webp",
+      "width": 360,
+      "height": 606
+    },
+    "02-a-sacerdotisa": {
+      "file": "dom/02-a-sacerdotisa.webp",
+      "width": 360,
+      "height": 638
+    },
+    "03-a-imperatriz": {
+      "file": "dom/03-a-imperatriz.webp",
+      "width": 360,
+      "height": 609
+    },
+    "04-o-imperador": {
+      "file": "dom/04-o-imperador.webp",
+      "width": 360,
+      "height": 625
+    },
+    "05-o-hierofante": {
+      "file": "dom/05-o-hierofante.webp",
+      "width": 360,
+      "height": 613
+    },
+    "06-os-enamorados": {
+      "file": "dom/06-os-enamorados.webp",
+      "width": 360,
+      "height": 632
+    },
+    "07-o-carro": {
+      "file": "dom/07-o-carro.webp",
+      "width": 360,
+      "height": 619
+    },
+    "08-a-forca": {
+      "file": "dom/08-a-forca.webp",
+      "width": 360,
+      "height": 623
+    },
+    "09-o-eremita": {
+      "file": "dom/09-o-eremita.webp",
+      "width": 360,
+      "height": 609
+    },
+    "10-a-roda-da-fortuna": {
+      "file": "dom/10-a-roda-da-fortuna.webp",
+      "width": 360,
+      "height": 636
+    },
+    "11-a-justica": {
+      "file": "dom/11-a-justica.webp",
+      "width": 360,
+      "height": 627
+    },
+    "12-o-enforcado": {
+      "file": "dom/12-o-enforcado.webp",
+      "width": 360,
+      "height": 631
+    },
+    "13-a-morte": {
+      "file": "dom/13-a-morte.webp",
+      "width": 360,
+      "height": 617
+    },
+    "14-a-temperanca": {
+      "file": "dom/14-a-temperanca.webp",
+      "width": 360,
+      "height": 625
+    },
+    "15-o-diabo": {
+      "file": "dom/15-o-diabo.webp",
+      "width": 360,
+      "height": 616
+    },
+    "16-a-torre": {
+      "file": "dom/16-a-torre.webp",
+      "width": 360,
+      "height": 630
+    },
+    "17-a-estrela": {
+      "file": "dom/17-a-estrela.webp",
+      "width": 360,
+      "height": 610
+    },
+    "18-a-lua": {
+      "file": "dom/18-a-lua.webp",
+      "width": 360,
+      "height": 637
+    },
+    "19-o-sol": {
+      "file": "dom/19-o-sol.webp",
+      "width": 360,
+      "height": 619
+    },
+    "20-o-julgamento": {
+      "file": "dom/20-o-julgamento.webp",
+      "width": 360,
+      "height": 615
+    },
+    "21-o-mundo": {
+      "file": "dom/21-o-mundo.webp",
+      "width": 360,
+      "height": 613
+    },
+    "copas-01-as": {
+      "file": "dom/copas-01-as.webp",
+      "width": 360,
+      "height": 626
+    },
+    "copas-02-dois": {
+      "file": "dom/copas-02-dois.webp",
+      "width": 360,
+      "height": 611
+    },
+    "copas-03-tres": {
+      "file": "dom/copas-03-tres.webp",
+      "width": 360,
+      "height": 637
+    },
+    "copas-04-quatro": {
+      "file": "dom/copas-04-quatro.webp",
+      "width": 360,
+      "height": 615
+    },
+    "copas-05-cinco": {
+      "file": "dom/copas-05-cinco.webp",
+      "width": 360,
+      "height": 629
+    },
+    "copas-06-seis": {
+      "file": "dom/copas-06-seis.webp",
+      "width": 360,
+      "height": 615
+    },
+    "copas-07-sete": {
+      "file": "dom/copas-07-sete.webp",
+      "width": 360,
+      "height": 639
+    },
+    "copas-08-oito": {
+      "file": "dom/copas-08-oito.webp",
+      "width": 360,
+      "height": 624
+    },
+    "copas-09-nove": {
+      "file": "dom/copas-09-nove.webp",
+      "width": 360,
+      "height": 625
+    },
+    "copas-10-dez": {
+      "file": "dom/copas-10-dez.webp",
+      "width": 360,
+      "height": 608
+    },
+    "copas-11-valete": {
+      "file": "dom/copas-11-valete.webp",
+      "width": 360,
+      "height": 633
+    },
+    "copas-12-cavaleiro": {
+      "file": "dom/copas-12-cavaleiro.webp",
+      "width": 360,
+      "height": 618
+    },
+    "copas-13-rainha": {
+      "file": "dom/copas-13-rainha.webp",
+      "width": 360,
+      "height": 626
+    },
+    "copas-14-rei": {
+      "file": "dom/copas-14-rei.webp",
+      "width": 360,
+      "height": 612
+    },
+    "ouros-01-as": {
+      "file": "dom/ouros-01-as.webp",
+      "width": 360,
+      "height": 625
+    },
+    "ouros-02-dois": {
+      "file": "dom/ouros-02-dois.webp",
+      "width": 360,
+      "height": 615
+    },
+    "ouros-03-tres": {
+      "file": "dom/ouros-03-tres.webp",
+      "width": 360,
+      "height": 636
+    },
+    "ouros-04-quatro": {
+      "file": "dom/ouros-04-quatro.webp",
+      "width": 360,
+      "height": 619
+    },
+    "ouros-05-cinco": {
+      "file": "dom/ouros-05-cinco.webp",
+      "width": 360,
+      "height": 618
+    },
+    "ouros-06-seis": {
+      "file": "dom/ouros-06-seis.webp",
+      "width": 360,
+      "height": 606
+    },
+    "ouros-07-sete": {
+      "file": "dom/ouros-07-sete.webp",
+      "width": 360,
+      "height": 636
+    },
+    "ouros-08-oito": {
+      "file": "dom/ouros-08-oito.webp",
+      "width": 360,
+      "height": 623
+    },
+    "ouros-09-nove": {
+      "file": "dom/ouros-09-nove.webp",
+      "width": 360,
+      "height": 626
+    },
+    "ouros-10-dez": {
+      "file": "dom/ouros-10-dez.webp",
+      "width": 360,
+      "height": 619
+    },
+    "ouros-11-valete": {
+      "file": "dom/ouros-11-valete.webp",
+      "width": 360,
+      "height": 634
+    },
+    "ouros-12-cavaleiro": {
+      "file": "dom/ouros-12-cavaleiro.webp",
+      "width": 360,
+      "height": 614
+    },
+    "ouros-13-rainha": {
+      "file": "dom/ouros-13-rainha.webp",
+      "width": 360,
+      "height": 624
+    },
+    "ouros-14-rei": {
+      "file": "dom/ouros-14-rei.webp",
+      "width": 360,
+      "height": 609
+    },
+    "espadas-01-as": {
+      "file": "dom/espadas-01-as.webp",
+      "width": 360,
+      "height": 629
+    },
+    "espadas-02-dois": {
+      "file": "dom/espadas-02-dois.webp",
+      "width": 360,
+      "height": 614
+    },
+    "espadas-03-tres": {
+      "file": "dom/espadas-03-tres.webp",
+      "width": 360,
+      "height": 624
+    },
+    "espadas-04-quatro": {
+      "file": "dom/espadas-04-quatro.webp",
+      "width": 360,
+      "height": 612
+    },
+    "espadas-05-cinco": {
+      "file": "dom/espadas-05-cinco.webp",
+      "width": 360,
+      "height": 633
+    },
+    "espadas-06-seis": {
+      "file": "dom/espadas-06-seis.webp",
+      "width": 360,
+      "height": 616
+    },
+    "espadas-07-sete": {
+      "file": "dom/espadas-07-sete.webp",
+      "width": 360,
+      "height": 632
+    },
+    "espadas-08-oito": {
+      "file": "dom/espadas-08-oito.webp",
+      "width": 360,
+      "height": 613
+    },
+    "espadas-09-nove": {
+      "file": "dom/espadas-09-nove.webp",
+      "width": 360,
+      "height": 640
+    },
+    "espadas-10-dez": {
+      "file": "dom/espadas-10-dez.webp",
+      "width": 360,
+      "height": 618
+    },
+    "espadas-11-valete": {
+      "file": "dom/espadas-11-valete.webp",
+      "width": 360,
+      "height": 629
+    },
+    "espadas-12-cavaleiro": {
+      "file": "dom/espadas-12-cavaleiro.webp",
+      "width": 360,
+      "height": 610
+    },
+    "espadas-13-rainha": {
+      "file": "dom/espadas-13-rainha.webp",
+      "width": 360,
+      "height": 638
+    },
+    "espadas-14-rei": {
+      "file": "dom/espadas-14-rei.webp",
+      "width": 360,
+      "height": 614
+    },
+    "paus-01-as": {
+      "file": "dom/paus-01-as.webp",
+      "width": 360,
+      "height": 640
+    },
+    "paus-02-dois": {
+      "file": "dom/paus-02-dois.webp",
+      "width": 360,
+      "height": 612
+    },
+    "paus-03-tres": {
+      "file": "dom/paus-03-tres.webp",
+      "width": 360,
+      "height": 624
+    },
+    "paus-04-quatro": {
+      "file": "dom/paus-04-quatro.webp",
+      "width": 360,
+      "height": 615
+    },
+    "paus-05-cinco": {
+      "file": "dom/paus-05-cinco.webp",
+      "width": 360,
+      "height": 635
+    },
+    "paus-06-seis": {
+      "file": "dom/paus-06-seis.webp",
+      "width": 360,
+      "height": 617
+    },
+    "paus-07-sete": {
+      "file": "dom/paus-07-sete.webp",
+      "width": 360,
+      "height": 625
+    },
+    "paus-08-oito": {
+      "file": "dom/paus-08-oito.webp",
+      "width": 360,
+      "height": 611
+    },
+    "paus-09-nove": {
+      "file": "dom/paus-09-nove.webp",
+      "width": 360,
+      "height": 630
+    },
+    "paus-10-dez": {
+      "file": "dom/paus-10-dez.webp",
+      "width": 360,
+      "height": 617
+    },
+    "paus-11-valete": {
+      "file": "dom/paus-11-valete.webp",
+      "width": 360,
+      "height": 625
+    },
+    "paus-12-cavaleiro": {
+      "file": "dom/paus-12-cavaleiro.webp",
+      "width": 360,
+      "height": 612
+    },
+    "paus-13-rainha": {
+      "file": "dom/paus-13-rainha.webp",
+      "width": 360,
+      "height": 633
+    },
+    "paus-14-rei": {
+      "file": "dom/paus-14-rei.webp",
+      "width": 360,
+      "height": 610
+    }
+  }
+}

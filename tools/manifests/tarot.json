@@ -1,0 +1,3168 @@
+{
+  "group": "tarot",
+  "edition": "Rider-Waite-Smith Tarot (1909, Roses & Lilies back edition)",
+  "author": "Pamela Colman Smith (art), Arthur Edward Waite (direction)",
+  "license": "Public domain",
+  "categoryUrl": "https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies)",
+  "encoders": {
+    "sharp": {
+      "aom": "3.13.1",
+      "archive": "3.8.2",
+      "cairo": "1.18.4",
+      "cgif": "0.5.0",
+      "exif": "0.6.25",
+      "expat": "2.7.3",
+      "ffi": "3.5.2",
+      "fontconfig": "2.17.1",
+      "freetype": "2.14.1",
+      "fribidi": "1.0.16",
+      "glib": "2.86.1",
+      "harfbuzz": "12.1.0",
+      "heif": "1.20.2",
+      "highway": "1.3.0",
+      "imagequant": "2.4.1",
+      "lcms": "2.17",
+      "mozjpeg": "0826579",
+      "pango": "1.57.0",
+      "pixman": "0.46.4",
+      "png": "1.6.50",
+      "proxy-libintl": "0.5",
+      "rsvg": "2.61.2",
+      "spng": "0.7.4",
+      "tiff": "4.7.1",
+      "vips": "8.17.3",
+      "webp": "1.6.0",
+      "xml2": "2.15.1",
+      "zlib-ng": "2.2.5",
+      "sharp": "0.34.5"
+    },
+    "webpOptions": {
+      "quality": 82,
+      "effort": 6
+    },
+    "ktx": {
+      "available": false,
+      "bin": "ktx",
+      "version": null,
+      "note": "KTX-Software ktx 4.4.2 nao encontrado no PATH; KTX2 pendente."
+    }
+  },
+  "totals": {
+    "cards": 78,
+    "domBytes": 5018676,
+    "moderadoWebpBytes": 755850,
+    "altoWebpBytes": 2722902,
+    "moderadoKtx2Bytes": 0,
+    "altoKtx2Bytes": 0
+  },
+  "inputs": [
+    {
+      "commonsTitle": "File:RWS1909 - 00 Fool.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/RWS1909_-_00_Fool.jpeg",
+      "mime": "image/jpeg",
+      "width": 825,
+      "height": 1429,
+      "bytes": 285790,
+      "expectedSha1": "287b2042278e1eff5066a6cef115a1a409384add",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "00-o-louco",
+      "localFile": "tools/inputs/tarot/fronts/00-o-louco.jpg",
+      "sha256": "889fae03c0ddd4918de6e8c8801874181d017245421b3246897295f0da00247b"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 01 Magician.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_01_Magician.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/RWS1909_-_01_Magician.jpeg",
+      "mime": "image/jpeg",
+      "width": 849,
+      "height": 1429,
+      "bytes": 249220,
+      "expectedSha1": "631db8c7e7f5a258637f9f3933fbefe861672385",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "01-o-mago",
+      "localFile": "tools/inputs/tarot/fronts/01-o-mago.jpg",
+      "sha256": "e5aa3df345d9ea9f1a2155b9c86d8c3342569ec67d1cedd4a2756e9eed6e7100"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 02 High Priestess.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_02_High_Priestess.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_02_High_Priestess.jpeg",
+      "mime": "image/jpeg",
+      "width": 819,
+      "height": 1451,
+      "bytes": 277326,
+      "expectedSha1": "672876c94d85b74c15c5421af9ef70ea7f1d7a70",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "02-a-sacerdotisa",
+      "localFile": "tools/inputs/tarot/fronts/02-a-sacerdotisa.jpg",
+      "sha256": "1d43b8da0ea05f2359caa2d1e4ddff4e8a008968bfd4fdfed1e0a521ae3686e0"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 03 Empress.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_03_Empress.jpeg",
+      "mime": "image/jpeg",
+      "width": 860,
+      "height": 1455,
+      "bytes": 298148,
+      "expectedSha1": "765a2bf614970581a46cd7094a8d74cce20c6d42",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "03-a-imperatriz",
+      "localFile": "tools/inputs/tarot/fronts/03-a-imperatriz.jpg",
+      "sha256": "ff13b579cad45d32f5a98b0fb323e9a6fab5ea6082613d5b1b33972f563b5161"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 04 Emperor.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/RWS1909_-_04_Emperor.jpeg",
+      "mime": "image/jpeg",
+      "width": 816,
+      "height": 1417,
+      "bytes": 308069,
+      "expectedSha1": "e8325d99312ed62ddac51dbd4948491637a6c142",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "04-o-imperador",
+      "localFile": "tools/inputs/tarot/fronts/04-o-imperador.jpg",
+      "sha256": "357702d260530fced6d22e91b5d9a29da7bb3210365af99ca4b301467fd39975"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 05 Hierophant.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_05_Hierophant.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_05_Hierophant.jpeg",
+      "mime": "image/jpeg",
+      "width": 832,
+      "height": 1416,
+      "bytes": 287944,
+      "expectedSha1": "c35324e6a9b6cdf12929b4ff7ca7f7fe6040ff83",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "05-o-hierofante",
+      "localFile": "tools/inputs/tarot/fronts/05-o-hierofante.jpg",
+      "sha256": "f68645f05b578cbb2efaa9ab7c4d14a30e7b9eaca3567d237b446568f21ea8d3"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 06 Lovers.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_06_Lovers.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/RWS1909_-_06_Lovers.jpeg",
+      "mime": "image/jpeg",
+      "width": 814,
+      "height": 1430,
+      "bytes": 352215,
+      "expectedSha1": "1d65ad5c64962e5633949d306367962a93f7bf82",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "06-os-enamorados",
+      "localFile": "tools/inputs/tarot/fronts/06-os-enamorados.jpg",
+      "sha256": "11aa508b03fcf5c4542a77a0f4fcb36450193f7aaab05048aea3aff97e32657b"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 07 Chariot.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_07_Chariot.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/RWS1909_-_07_Chariot.jpeg",
+      "mime": "image/jpeg",
+      "width": 838,
+      "height": 1441,
+      "bytes": 279161,
+      "expectedSha1": "0323c1e2bcdef5b769cce22b0aee5ffc4d13460e",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "07-o-carro",
+      "localFile": "tools/inputs/tarot/fronts/07-o-carro.jpg",
+      "sha256": "791984b33e757222e9a64eb139a2cdbcd70034236d739fa0aeec7170d67494b7"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 08 Strength.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_08_Strength.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/RWS1909_-_08_Strength.jpeg",
+      "mime": "image/jpeg",
+      "width": 817,
+      "height": 1413,
+      "bytes": 238076,
+      "expectedSha1": "129287de0ff801086720ef2ade2c1b943be1e390",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "08-a-forca",
+      "localFile": "tools/inputs/tarot/fronts/08-a-forca.jpg",
+      "sha256": "115fc565055ec61dd037d1127f31e463defa17db0531969e133b00df9902b76c"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 09 Hermit.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_09_Hermit.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/RWS1909_-_09_Hermit.jpeg",
+      "mime": "image/jpeg",
+      "width": 842,
+      "height": 1424,
+      "bytes": 240315,
+      "expectedSha1": "d5ec9f2644aeef10602dd76159275b4a52fa8bc6",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "09-o-eremita",
+      "localFile": "tools/inputs/tarot/fronts/09-o-eremita.jpg",
+      "sha256": "27ed36b8579f553f5ed00407fa059d01d52d710454a300ccabecb7063d615bd6"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 10 Wheel of Fortune.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/RWS1909_-_10_Wheel_of_Fortune.jpeg",
+      "mime": "image/jpeg",
+      "width": 814,
+      "height": 1437,
+      "bytes": 339256,
+      "expectedSha1": "aed5a856b71a0403d896d722691c83ef17642afb",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "10-a-roda-da-fortuna",
+      "localFile": "tools/inputs/tarot/fronts/10-a-roda-da-fortuna.jpg",
+      "sha256": "883f5e41b2d9697d42785c37ddbd3b70c13a169edc49a0313b9b85bdfe1f1fb0"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 11 Justice.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_11_Justice.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/RWS1909_-_11_Justice.jpeg",
+      "mime": "image/jpeg",
+      "width": 828,
+      "height": 1441,
+      "bytes": 281592,
+      "expectedSha1": "64765d67ac8451b326a7a4ff8e3828f1bd4311ec",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "11-a-justica",
+      "localFile": "tools/inputs/tarot/fronts/11-a-justica.jpg",
+      "sha256": "969039bf40d59837850ee000a2f3c494f09554b359097256c5f63f8fecc31f18"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 12 Hanged Man.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_12_Hanged_Man.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/RWS1909_-_12_Hanged_Man.jpeg",
+      "mime": "image/jpeg",
+      "width": 812,
+      "height": 1423,
+      "bytes": 258309,
+      "expectedSha1": "febc002a69b63c07fd4251b1879655b97caf89e5",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "12-o-enforcado",
+      "localFile": "tools/inputs/tarot/fronts/12-o-enforcado.jpg",
+      "sha256": "39b0b223a8541a68e957c944c302bb414473903abb79d0cba5905961018cf4fb"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 13 Death.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_13_Death.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/RWS1909_-_13_Death.jpeg",
+      "mime": "image/jpeg",
+      "width": 831,
+      "height": 1424,
+      "bytes": 286734,
+      "expectedSha1": "dcbbc5c8c3aa74ea1696221e5fb0e5c074f1a4b6",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "13-a-morte",
+      "localFile": "tools/inputs/tarot/fronts/13-a-morte.jpg",
+      "sha256": "4a7acac293935b022890843e11d5059fdeaa7930e1752cab918b5b3f79fd24fe"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 14 Temperance.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_14_Temperance.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/RWS1909_-_14_Temperance.jpeg",
+      "mime": "image/jpeg",
+      "width": 826,
+      "height": 1433,
+      "bytes": 303909,
+      "expectedSha1": "09c8636d8b45624b54bee550cfaad6f241facdd9",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "14-a-temperanca",
+      "localFile": "tools/inputs/tarot/fronts/14-a-temperanca.jpg",
+      "sha256": "91855cf4c4d98f2c8d89d8d9c1574768c81d0979d05619cb8f4065259f60f5e0"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 15 Devil.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_15_Devil.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_15_Devil.jpeg",
+      "mime": "image/jpeg",
+      "width": 849,
+      "height": 1453,
+      "bytes": 351037,
+      "expectedSha1": "b793a370055a9d8747c2d7160b9b6e0a6f1ac60e",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "15-o-diabo",
+      "localFile": "tools/inputs/tarot/fronts/15-o-diabo.jpg",
+      "sha256": "f46c1904785439f26b6b054477b67488142c26d5fc87235d472d1d2b3e93981a"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 16 Tower.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_16_Tower.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/RWS1909_-_16_Tower.jpeg",
+      "mime": "image/jpeg",
+      "width": 814,
+      "height": 1424,
+      "bytes": 273786,
+      "expectedSha1": "ee4db996b152b43ea975fa00827b91cd23c3f6a5",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "16-a-torre",
+      "localFile": "tools/inputs/tarot/fronts/16-a-torre.jpg",
+      "sha256": "e1a8a02bc16dc524b9b4e2db4480fd648ddb2db90f327d5285d76e5c274e5951"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 17 Star.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_17_Star.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/RWS1909_-_17_Star.jpeg",
+      "mime": "image/jpeg",
+      "width": 839,
+      "height": 1421,
+      "bytes": 310556,
+      "expectedSha1": "8fe3ff3e770ebd930ff381524a533d159a602d9a",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "17-a-estrela",
+      "localFile": "tools/inputs/tarot/fronts/17-a-estrela.jpg",
+      "sha256": "3e2579ec903c6126699a51733671d9237a90a2671d3e9fc2c4adad8cc38e7d49"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 18 Moon.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_18_Moon.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/RWS1909_-_18_Moon.jpeg",
+      "mime": "image/jpeg",
+      "width": 814,
+      "height": 1441,
+      "bytes": 322903,
+      "expectedSha1": "e93a590ffb090fd1d065aae8df3d84521662fe70",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "18-a-lua",
+      "localFile": "tools/inputs/tarot/fronts/18-a-lua.jpg",
+      "sha256": "1d576eca8f4703770cf230b23155451af6c0171add51036d43597322e42c75e5"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 19 Sun.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_19_Sun.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/RWS1909_-_19_Sun.jpeg",
+      "mime": "image/jpeg",
+      "width": 848,
+      "height": 1459,
+      "bytes": 323531,
+      "expectedSha1": "256223bdc71483816a85d6ecd90848865eecd830",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "19-o-sol",
+      "localFile": "tools/inputs/tarot/fronts/19-o-sol.jpg",
+      "sha256": "864ce813adcdce64260037b3b6c7a45f7556f674e2cdec7756ed5eb2889b88e6"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 20 Judgement.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_20_Judgement.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/RWS1909_-_20_Judgement.jpeg",
+      "mime": "image/jpeg",
+      "width": 832,
+      "height": 1421,
+      "bytes": 324854,
+      "expectedSha1": "01c0116793f940a6419bcea94cd4dc2e2ccbc2cb",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "20-o-julgamento",
+      "localFile": "tools/inputs/tarot/fronts/20-o-julgamento.jpg",
+      "sha256": "103432ece8efbc3e900cd24e0ebc79de944efaf658154c7bd44f732c9bf77e69"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - 21 World.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_21_World.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/RWS1909_-_21_World.jpeg",
+      "mime": "image/jpeg",
+      "width": 833,
+      "height": 1418,
+      "bytes": 321040,
+      "expectedSha1": "30bda621ac0788351812ee32dba33ebfd98ad8c1",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "21-o-mundo",
+      "localFile": "tools/inputs/tarot/fronts/21-o-mundo.jpg",
+      "sha256": "7ec15febe913d061b8bf7fca99cc2304a91c56e7f1e520fcc820fc8e0463d823"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 01.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_01.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/RWS1909_-_Cups_01.jpeg",
+      "mime": "image/jpeg",
+      "width": 816,
+      "height": 1418,
+      "bytes": 260497,
+      "expectedSha1": "a61029604527a63ab98d6544db94ea18ede16166",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-01-as",
+      "localFile": "tools/inputs/tarot/fronts/copas-01-as.jpg",
+      "sha256": "5fc92ca4221579ece7c09ceed820ecc88bd581b2ddd68420dfe40d2a89910a75"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 02.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_02.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/RWS1909_-_Cups_02.jpeg",
+      "mime": "image/jpeg",
+      "width": 833,
+      "height": 1413,
+      "bytes": 279993,
+      "expectedSha1": "1098be1e1118675abd630e26d06ff32dc2d9d339",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-02-dois",
+      "localFile": "tools/inputs/tarot/fronts/copas-02-dois.jpg",
+      "sha256": "bbe7054640ef5b16b3b2aa715afa6e269f03d3bff3ee765144ed771820ba8b8f"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 03.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_03.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/RWS1909_-_Cups_03.jpeg",
+      "mime": "image/jpeg",
+      "width": 818,
+      "height": 1448,
+      "bytes": 326724,
+      "expectedSha1": "cc8a792e6f974fbdd83616b2b02db0ada977ddb8",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-03-tres",
+      "localFile": "tools/inputs/tarot/fronts/copas-03-tres.jpg",
+      "sha256": "a09e9fce565e8dfd7a07923ae413e482ff47b75c1cf8f45d13cb5aa549cdb66e"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 04.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_04.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/RWS1909_-_Cups_04.jpeg",
+      "mime": "image/jpeg",
+      "width": 839,
+      "height": 1433,
+      "bytes": 282885,
+      "expectedSha1": "33e65a2df226fa908508c99628ca3e47a66afa43",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-04-quatro",
+      "localFile": "tools/inputs/tarot/fronts/copas-04-quatro.jpg",
+      "sha256": "2ab922dfa0f9dac26be9cfe2a542073e584f5018291083ee812104b9bb67bf88"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 05.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_05.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/RWS1909_-_Cups_05.jpeg",
+      "mime": "image/jpeg",
+      "width": 818,
+      "height": 1430,
+      "bytes": 214150,
+      "expectedSha1": "638fa67baf2647e11b1f7a773999623b5257ce01",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-05-cinco",
+      "localFile": "tools/inputs/tarot/fronts/copas-05-cinco.jpg",
+      "sha256": "d1c6b168e723135a3e7e3f3fc952cd9f9c9f63ce4c32921e620446c33a6ec530"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 06.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_06.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/RWS1909_-_Cups_06.jpeg",
+      "mime": "image/jpeg",
+      "width": 834,
+      "height": 1424,
+      "bytes": 299769,
+      "expectedSha1": "1596149448f8a9ebce9eafeaa4b5735d37257309",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-06-seis",
+      "localFile": "tools/inputs/tarot/fronts/copas-06-seis.jpg",
+      "sha256": "6f363d904e534ddcc13a1577803fd819d88ac64d99191b1fe854f5cc6950183f"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 07.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_07.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/RWS1909_-_Cups_07.jpeg",
+      "mime": "image/jpeg",
+      "width": 817,
+      "height": 1451,
+      "bytes": 306762,
+      "expectedSha1": "ff9a9ff2a9c5f03bbc67c2e283c32e2dccdcb4e7",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-07-sete",
+      "localFile": "tools/inputs/tarot/fronts/copas-07-sete.jpg",
+      "sha256": "618fadd41324a8a029daddd987a8bef426c5634e46b5c5d02bd3aa0c8a398520"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 08.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_08.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/RWS1909_-_Cups_08.jpeg",
+      "mime": "image/jpeg",
+      "width": 830,
+      "height": 1438,
+      "bytes": 257546,
+      "expectedSha1": "7c97829e6fe0d84d7f22b530d976f15b815639a9",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-08-oito",
+      "localFile": "tools/inputs/tarot/fronts/copas-08-oito.jpg",
+      "sha256": "bd8896083ba2c3d7cdb245ed9dae4528a0637a527f45bced93b6f6ed89c1b9fc"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 09.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_09.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/RWS1909_-_Cups_09.jpeg",
+      "mime": "image/jpeg",
+      "width": 818,
+      "height": 1421,
+      "bytes": 252646,
+      "expectedSha1": "c0154ff5872aa37582669930ecaa992be460c11b",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-09-nove",
+      "localFile": "tools/inputs/tarot/fronts/copas-09-nove.jpg",
+      "sha256": "b6187e1e0248eab57db2846fdd9ce65d4b4bead4b39998f45dbb994e4c113ad4"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 10.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_10.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/RWS1909_-_Cups_10.jpeg",
+      "mime": "image/jpeg",
+      "width": 841,
+      "height": 1420,
+      "bytes": 319153,
+      "expectedSha1": "918e59c520aedff119e1b404ea24ed67ada227e1",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-10-dez",
+      "localFile": "tools/inputs/tarot/fronts/copas-10-dez.jpg",
+      "sha256": "1f8d98f30fc898927c41deac233e52eda126260a5144e1f8264f3803d23d05d7"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 11.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_11.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/RWS1909_-_Cups_11.jpeg",
+      "mime": "image/jpeg",
+      "width": 817,
+      "height": 1436,
+      "bytes": 297219,
+      "expectedSha1": "3a51d2e1b0cf4115485136a9f818ee4f37c4e201",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-11-valete",
+      "localFile": "tools/inputs/tarot/fronts/copas-11-valete.jpg",
+      "sha256": "1269eb8aac06ab056c5e89280a35e93e91b7f5d6c9c5541fff94f5ce40452cfb"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 12.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_12.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/RWS1909_-_Cups_12.jpeg",
+      "mime": "image/jpeg",
+      "width": 836,
+      "height": 1436,
+      "bytes": 273220,
+      "expectedSha1": "227eaddf702f27ae24053ba81a09425629ba6013",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-12-cavaleiro",
+      "localFile": "tools/inputs/tarot/fronts/copas-12-cavaleiro.jpg",
+      "sha256": "8973fdad4545eebe527756e0ab41892c1d06cf7bde315ebb7a507ad5700935b6"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 13.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_13.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/RWS1909_-_Cups_13.jpeg",
+      "mime": "image/jpeg",
+      "width": 820,
+      "height": 1425,
+      "bytes": 278785,
+      "expectedSha1": "18eadde622eadbd4ac8c97f74a79fc6a2a48068a",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-13-rainha",
+      "localFile": "tools/inputs/tarot/fronts/copas-13-rainha.jpg",
+      "sha256": "24ce4bd36d361e3484bf4b67fbbf3a063418588e3ec73da670135e626ba0f502"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Cups 14.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_14.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/RWS1909_-_Cups_14.jpeg",
+      "mime": "image/jpeg",
+      "width": 838,
+      "height": 1424,
+      "bytes": 274600,
+      "expectedSha1": "e13c60e05de19ce5884d800a52aa0095eb39e4e1",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "copas-14-rei",
+      "localFile": "tools/inputs/tarot/fronts/copas-14-rei.jpg",
+      "sha256": "48e79018e323ce1645077566f7bb9c0385729fe1105ba7aeb6d8ae4e4bcf0381"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 01.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_01.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/RWS1909_-_Pentacles_01.jpeg",
+      "mime": "image/jpeg",
+      "width": 819,
+      "height": 1423,
+      "bytes": 242590,
+      "expectedSha1": "0b5ad3db2563633c91137e305e5fc46667eab35c",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-01-as",
+      "localFile": "tools/inputs/tarot/fronts/ouros-01-as.jpg",
+      "sha256": "03b9001caafe05556965891d2861279f54bfa1fedfdfb536a77003fd33feb2f0"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 02.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_02.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/RWS1909_-_Pentacles_02.jpeg",
+      "mime": "image/jpeg",
+      "width": 833,
+      "height": 1423,
+      "bytes": 298555,
+      "expectedSha1": "4882f1a48e9da24dbc2a5299b8c32b6d91d94c31",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-02-dois",
+      "localFile": "tools/inputs/tarot/fronts/ouros-02-dois.jpg",
+      "sha256": "330f5a87f433e005680c514b50814a7b0daeb58e15876f3fb83fc92d64581f6c"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 03.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_03.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/RWS1909_-_Pentacles_03.jpeg",
+      "mime": "image/jpeg",
+      "width": 817,
+      "height": 1443,
+      "bytes": 345119,
+      "expectedSha1": "26e96d1971c39671991ed2b05d953f436c6b7429",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-03-tres",
+      "localFile": "tools/inputs/tarot/fronts/ouros-03-tres.jpg",
+      "sha256": "b605ac243a94c28b97b3bbf1dde7caecd02eeb90a42b1cc1ea4604fcd75aabb0"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 04.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_04.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/RWS1909_-_Pentacles_04.jpeg",
+      "mime": "image/jpeg",
+      "width": 843,
+      "height": 1449,
+      "bytes": 247667,
+      "expectedSha1": "28b0bf85a95a88405ce78d3fb505e9f68a77c953",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-04-quatro",
+      "localFile": "tools/inputs/tarot/fronts/ouros-04-quatro.jpg",
+      "sha256": "1d83adb2c14010569ccae0fc02c2434a9f3e364e0f2df2ba91860e285567d928"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 05.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_05.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/RWS1909_-_Pentacles_05.jpeg",
+      "mime": "image/jpeg",
+      "width": 823,
+      "height": 1412,
+      "bytes": 295415,
+      "expectedSha1": "7085962a7306001c6e2631d70f503ac94593a52f",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-05-cinco",
+      "localFile": "tools/inputs/tarot/fronts/ouros-05-cinco.jpg",
+      "sha256": "3f5fd1fc7c2998324578bcd06ded8f26dbb5ae7d188c4a5247a11e6bac5b793f"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 06.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_06.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/RWS1909_-_Pentacles_06.jpeg",
+      "mime": "image/jpeg",
+      "width": 840,
+      "height": 1415,
+      "bytes": 250711,
+      "expectedSha1": "81d52cf31f2ff57753cb6b391226fcc290e92058",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-06-seis",
+      "localFile": "tools/inputs/tarot/fronts/ouros-06-seis.jpg",
+      "sha256": "b319a9998d67a6742ed77d0c7de8d0e1a022c2026642aca41cf6aa1c64261cc5"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 07.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_07.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/RWS1909_-_Pentacles_07.jpeg",
+      "mime": "image/jpeg",
+      "width": 818,
+      "height": 1444,
+      "bytes": 307445,
+      "expectedSha1": "d8c0dc7c35cd3160d65883c25290465423afc48e",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-07-sete",
+      "localFile": "tools/inputs/tarot/fronts/ouros-07-sete.jpg",
+      "sha256": "1cfb2615c67cd81f97a53745844f0a89fddfbf36d3bc37a4a8631e9d743deef0"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 08.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_08.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/RWS1909_-_Pentacles_08.jpeg",
+      "mime": "image/jpeg",
+      "width": 839,
+      "height": 1452,
+      "bytes": 261207,
+      "expectedSha1": "9984e6f9251f129bca8617cdaccd2807ab2cbe33",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-08-oito",
+      "localFile": "tools/inputs/tarot/fronts/ouros-08-oito.jpg",
+      "sha256": "708ef93dddb4f8f011a916052289b58787649347ae89eb4db912dfad7653340a"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 09.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_09.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/RWS1909_-_Pentacles_09.jpeg",
+      "mime": "image/jpeg",
+      "width": 817,
+      "height": 1420,
+      "bytes": 262124,
+      "expectedSha1": "e65e1704f10015f881de007d6a7a52bf8996743a",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-09-nove",
+      "localFile": "tools/inputs/tarot/fronts/ouros-09-nove.jpg",
+      "sha256": "cd7f70ce84193e1c548805af0371585eb90839f8565f6e2fff16117ade39ca24"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 10.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_10.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/RWS1909_-_Pentacles_10.jpeg",
+      "mime": "image/jpeg",
+      "width": 834,
+      "height": 1434,
+      "bytes": 288046,
+      "expectedSha1": "6d8eb5fe51bb7c63aecff6b4fc1f928ad3923842",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-10-dez",
+      "localFile": "tools/inputs/tarot/fronts/ouros-10-dez.jpg",
+      "sha256": "e0321b700be0fa8a3f73ba5df10ef024000f26c32843690d4d38daaf276e77df"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 11.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_11.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/RWS1909_-_Pentacles_11.jpeg",
+      "mime": "image/jpeg",
+      "width": 816,
+      "height": 1438,
+      "bytes": 244348,
+      "expectedSha1": "c2d6c49e9bf4b28a8025dc14521756ffb085f230",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-11-valete",
+      "localFile": "tools/inputs/tarot/fronts/ouros-11-valete.jpg",
+      "sha256": "4d20ae2e2e97dca4d0d3b3d95d00458ff4d0483125f32ecabd144423a189ffde"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 12.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_12.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/RWS1909_-_Pentacles_12.jpeg",
+      "mime": "image/jpeg",
+      "width": 844,
+      "height": 1440,
+      "bytes": 244638,
+      "expectedSha1": "1e061b55a627f1850fa93662d52a554142f836d4",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-12-cavaleiro",
+      "localFile": "tools/inputs/tarot/fronts/ouros-12-cavaleiro.jpg",
+      "sha256": "64cdac9ba94ea71c8675d456c6b94e7ab956f3db45a944b3585b9c1d5a730d20"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 13.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_13.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/RWS1909_-_Pentacles_13.jpeg",
+      "mime": "image/jpeg",
+      "width": 825,
+      "height": 1431,
+      "bytes": 360963,
+      "expectedSha1": "15632022e52b8daea2d9376e71685cf83008b834",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-13-rainha",
+      "localFile": "tools/inputs/tarot/fronts/ouros-13-rainha.jpg",
+      "sha256": "5c4da762b508ced686889a81a6b4d274d6f1a5521ec0dfac78ff50cf00c689f7"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Pentacles 14.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_14.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/RWS1909_-_Pentacles_14.jpeg",
+      "mime": "image/jpeg",
+      "width": 839,
+      "height": 1419,
+      "bytes": 282351,
+      "expectedSha1": "981124b4917c0114011de7b53995a5a50de9feb0",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "ouros-14-rei",
+      "localFile": "tools/inputs/tarot/fronts/ouros-14-rei.jpg",
+      "sha256": "4e34780f06ecb0d0207f0c87b4de8ec6ea067992b5f13cd00bb2799f97e6bb38"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 01.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_01.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/RWS1909_-_Swords_01.jpeg",
+      "mime": "image/jpeg",
+      "width": 826,
+      "height": 1443,
+      "bytes": 245669,
+      "expectedSha1": "cf270e15237246403254bf1b3a766ae94c49f253",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-01-as",
+      "localFile": "tools/inputs/tarot/fronts/espadas-01-as.jpg",
+      "sha256": "9c0b23e1b5046a38a528955b7936de6f293d5c6800916e8e3a191a28b3f47640"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 02.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_02.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/RWS1909_-_Swords_02.jpeg",
+      "mime": "image/jpeg",
+      "width": 839,
+      "height": 1432,
+      "bytes": 245680,
+      "expectedSha1": "2d9586f8da5e70a9e5d888b969745a478bc8a87c",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-02-dois",
+      "localFile": "tools/inputs/tarot/fronts/espadas-02-dois.jpg",
+      "sha256": "683e913500e13e142069ffbbf958bf0d199389085533ddd91224649131402f56"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 03.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_03.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/RWS1909_-_Swords_03.jpeg",
+      "mime": "image/jpeg",
+      "width": 818,
+      "height": 1418,
+      "bytes": 212563,
+      "expectedSha1": "b52a95f47bbe613f7bcd52253173edffb54a3bd0",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-03-tres",
+      "localFile": "tools/inputs/tarot/fronts/espadas-03-tres.jpg",
+      "sha256": "d15c9f3ddfb34a2ec51e89515ca7541536561d9eb9f210339fbcb75fdf9c73dc"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 04.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_04.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/RWS1909_-_Swords_04.jpeg",
+      "mime": "image/jpeg",
+      "width": 834,
+      "height": 1418,
+      "bytes": 245437,
+      "expectedSha1": "00885a5e82a50798bf4741fd8b8b2be3b4976d26",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-04-quatro",
+      "localFile": "tools/inputs/tarot/fronts/espadas-04-quatro.jpg",
+      "sha256": "5e274dd72e170edcd80e0af5b21c67d60b830bade46b0168348b43d92932bfbe"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 05.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_05.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/RWS1909_-_Swords_05.jpeg",
+      "mime": "image/jpeg",
+      "width": 816,
+      "height": 1434,
+      "bytes": 313195,
+      "expectedSha1": "a9000d217da7f818f0311afbf2ca7fd5975e6249",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-05-cinco",
+      "localFile": "tools/inputs/tarot/fronts/espadas-05-cinco.jpg",
+      "sha256": "b680f17c65b5b2e0ac0a92d70b0178e2a1f9e4dda61816e26594a217a5eb3ad5"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 06.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_06.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/RWS1909_-_Swords_06.jpeg",
+      "mime": "image/jpeg",
+      "width": 842,
+      "height": 1440,
+      "bytes": 259245,
+      "expectedSha1": "408f6a2dd6ab0a8aa51a8e7ce606f3627679e383",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-06-seis",
+      "localFile": "tools/inputs/tarot/fronts/espadas-06-seis.jpg",
+      "sha256": "0ff17f2714a2937af75346da6dfcd791cbf764ada2ab9c4a89062d96975d73fd"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 07.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_07.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_Swords_07.jpeg",
+      "mime": "image/jpeg",
+      "width": 816,
+      "height": 1433,
+      "bytes": 238391,
+      "expectedSha1": "984b59af83c82ce361bb1ef9a7259b363fdf1c4a",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-07-sete",
+      "localFile": "tools/inputs/tarot/fronts/espadas-07-sete.jpg",
+      "sha256": "fc393357fc9f632600f8d1abca48ee0a3fc0f25310d4c17b03e1e3019ae6e702"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 08.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_08.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/RWS1909_-_Swords_08.jpeg",
+      "mime": "image/jpeg",
+      "width": 838,
+      "height": 1428,
+      "bytes": 254971,
+      "expectedSha1": "07d70c55a3095a8f8a6879b87a0af7a6f9a46a4b",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-08-oito",
+      "localFile": "tools/inputs/tarot/fronts/espadas-08-oito.jpg",
+      "sha256": "cd246c7e3f23cc988278dddb4ad38e0f46773244bc87d873d7cbeb8acc57c165"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 09.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_09.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/RWS1909_-_Swords_09.jpeg",
+      "mime": "image/jpeg",
+      "width": 817,
+      "height": 1453,
+      "bytes": 312975,
+      "expectedSha1": "d16c54558b5e8ff01e4a6aae84cac22696d993f4",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-09-nove",
+      "localFile": "tools/inputs/tarot/fronts/espadas-09-nove.jpg",
+      "sha256": "d8ded085df0868492e048b70974d9dd6461be77a066c7eeff8596244fba4d466"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 10.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_10.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/RWS1909_-_Swords_10.jpeg",
+      "mime": "image/jpeg",
+      "width": 846,
+      "height": 1453,
+      "bytes": 261476,
+      "expectedSha1": "7dbccb1863a686e33332a138ba738e7fa61e981a",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-10-dez",
+      "localFile": "tools/inputs/tarot/fronts/espadas-10-dez.jpg",
+      "sha256": "000c7db7c41c1f1a082359a82b3a86519e246c56235df7c292e2fa06b0bad046"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 11.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_11.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/RWS1909_-_Swords_11.jpeg",
+      "mime": "image/jpeg",
+      "width": 818,
+      "height": 1430,
+      "bytes": 253590,
+      "expectedSha1": "768347cafa77e469ea980625a882f0c7deeea15b",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-11-valete",
+      "localFile": "tools/inputs/tarot/fronts/espadas-11-valete.jpg",
+      "sha256": "14aeb106c2a96e5c274134f1d9c955a3ea76d99f5c9df207161cf26bd381a51e"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 12.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_12.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/RWS1909_-_Swords_12.jpeg",
+      "mime": "image/jpeg",
+      "width": 837,
+      "height": 1419,
+      "bytes": 262860,
+      "expectedSha1": "fde92a3d799458dc155e20395a5af2ea97e8aa55",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-12-cavaleiro",
+      "localFile": "tools/inputs/tarot/fronts/espadas-12-cavaleiro.jpg",
+      "sha256": "34459dac9c86d4ec7739c339307689a958e4e0805264a0aebde6105d1eaa6591"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 13.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_13.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/RWS1909_-_Swords_13.jpeg",
+      "mime": "image/jpeg",
+      "width": 819,
+      "height": 1452,
+      "bytes": 264036,
+      "expectedSha1": "0264b7ef785ef66b13a05f876d20f59525332a79",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-13-rainha",
+      "localFile": "tools/inputs/tarot/fronts/espadas-13-rainha.jpg",
+      "sha256": "68e0be383d9395028497f433cb828791d065a0e513dc4ab12f552d210ec2043f"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Swords 14.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_14.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/RWS1909_-_Swords_14.jpeg",
+      "mime": "image/jpeg",
+      "width": 846,
+      "height": 1442,
+      "bytes": 286202,
+      "expectedSha1": "b184acadfdaf8857ccd9648fca15c568ca0d6f01",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "espadas-14-rei",
+      "localFile": "tools/inputs/tarot/fronts/espadas-14-rei.jpg",
+      "sha256": "ee1d243fc0b8135a2eaa8eb7a97eafbc2a157735e99a48694ac0696a0c8469b1"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 01.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_01.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/RWS1909_-_Wands_01.jpeg",
+      "mime": "image/jpeg",
+      "width": 815,
+      "height": 1448,
+      "bytes": 234664,
+      "expectedSha1": "2a6abe97af731ea48dc6d9c2d32eccb0e31381ad",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-01-as",
+      "localFile": "tools/inputs/tarot/fronts/paus-01-as.jpg",
+      "sha256": "959fe06880c991e8e5afac1feced25e7675588545d81a15a9e00e493f6df590f"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 02.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_02.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/RWS1909_-_Wands_02.jpeg",
+      "mime": "image/jpeg",
+      "width": 844,
+      "height": 1435,
+      "bytes": 257637,
+      "expectedSha1": "8996d54b2ddf63403405ff651274315cbcd36592",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-02-dois",
+      "localFile": "tools/inputs/tarot/fronts/paus-02-dois.jpg",
+      "sha256": "f11cc30acac0b7d2d4b65dc7ee8e7deb35f73692baee86b8ba910418d7d14759"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 03.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_03.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/RWS1909_-_Wands_03.jpeg",
+      "mime": "image/jpeg",
+      "width": 816,
+      "height": 1414,
+      "bytes": 309758,
+      "expectedSha1": "d057c4173044c69b083c9f72c05db86249fcf2d4",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-03-tres",
+      "localFile": "tools/inputs/tarot/fronts/paus-03-tres.jpg",
+      "sha256": "74dea646873a1e94d893cf5e21101aa04ee37205a82e479707417bd493bfe776"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 04.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_04.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/RWS1909_-_Wands_04.jpeg",
+      "mime": "image/jpeg",
+      "width": 836,
+      "height": 1428,
+      "bytes": 230003,
+      "expectedSha1": "be796bf88a4db62f95ea829450250530739362cc",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-04-quatro",
+      "localFile": "tools/inputs/tarot/fronts/paus-04-quatro.jpg",
+      "sha256": "482a449bda7bfb44a195d929bdd69bc8ab060cd16d0cfd173b6435097853e2e0"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 05.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_05.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/RWS1909_-_Wands_05.jpeg",
+      "mime": "image/jpeg",
+      "width": 815,
+      "height": 1438,
+      "bytes": 266790,
+      "expectedSha1": "cc7ef5a5fe39c1c6accc417059d74f37ffa13e54",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-05-cinco",
+      "localFile": "tools/inputs/tarot/fronts/paus-05-cinco.jpg",
+      "sha256": "ab072b304dfb295c6ff741a2d95469e4ae6830afc40e13f9d50933e128f3b521"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 06.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_06.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/RWS1909_-_Wands_06.jpeg",
+      "mime": "image/jpeg",
+      "width": 843,
+      "height": 1445,
+      "bytes": 269731,
+      "expectedSha1": "b0f94ceb1412f2e44380988bb0bc7c78ab690043",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-06-seis",
+      "localFile": "tools/inputs/tarot/fronts/paus-06-seis.jpg",
+      "sha256": "388ed2ee72378c6fd4de1db542603bdc7c4fe1ce6422f19d8a0b25f1ecfac472"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 07.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_07.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/RWS1909_-_Wands_07.jpeg",
+      "mime": "image/jpeg",
+      "width": 821,
+      "height": 1425,
+      "bytes": 264612,
+      "expectedSha1": "62b66676acc61f82decd75b3456377450f483d50",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-07-sete",
+      "localFile": "tools/inputs/tarot/fronts/paus-07-sete.jpg",
+      "sha256": "7fc7a0d5f4a4b25701a98d1d92311d2ccb8863386e06efac2a14a3c2aefba2d1"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 08.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_08.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/RWS1909_-_Wands_08.jpeg",
+      "mime": "image/jpeg",
+      "width": 840,
+      "height": 1425,
+      "bytes": 250818,
+      "expectedSha1": "c14ce9e3a5b996145e218a231fc4381c429ef4e6",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-08-oito",
+      "localFile": "tools/inputs/tarot/fronts/paus-08-oito.jpg",
+      "sha256": "059f5b7e8b8e1eaf5b1070b5b8f717b700f9c49307a67b60f567baa98cbd34fc"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 09.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_09.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/RWS1909_-_Wands_09.jpeg",
+      "mime": "image/jpeg",
+      "width": 819,
+      "height": 1434,
+      "bytes": 315705,
+      "expectedSha1": "1a9c12d8bfbcbb7de4744db0ee6e56fb8bc8a240",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-09-nove",
+      "localFile": "tools/inputs/tarot/fronts/paus-09-nove.jpg",
+      "sha256": "5805ca48f9c5759aada5ab9b5a9a9c572041c182f41884ee7625722309d6e3c3"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 10.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_10.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/RWS1909_-_Wands_10.jpeg",
+      "mime": "image/jpeg",
+      "width": 839,
+      "height": 1439,
+      "bytes": 277561,
+      "expectedSha1": "da85c787b930fd75cff0e5c322733917e5facdaa",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-10-dez",
+      "localFile": "tools/inputs/tarot/fronts/paus-10-dez.jpg",
+      "sha256": "55542e6bcc0bd7e7e0f27f0ce9ac3e644b3bf6956c57600570ee802e52fdbea2"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 11.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_11.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/RWS1909_-_Wands_11.jpeg",
+      "mime": "image/jpeg",
+      "width": 820,
+      "height": 1423,
+      "bytes": 356541,
+      "expectedSha1": "596049095199989193bd97a6687bb9a10e67b8f4",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-11-valete",
+      "localFile": "tools/inputs/tarot/fronts/paus-11-valete.jpg",
+      "sha256": "371911a5e9c5ed8d0a4837f73343d8970406d37201e85fb0ccf96b0548c5a745"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 12.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_12.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/RWS1909_-_Wands_12.jpeg",
+      "mime": "image/jpeg",
+      "width": 833,
+      "height": 1415,
+      "bytes": 322709,
+      "expectedSha1": "748838398108af84c8346a94b1aa3fdcb3ceb1a0",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-12-cavaleiro",
+      "localFile": "tools/inputs/tarot/fronts/paus-12-cavaleiro.jpg",
+      "sha256": "0ae1063d9ab8a124ed7b30b068176e42e6f170bc08eab705916045fedab677d4"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 13.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_13.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/RWS1909_-_Wands_13.jpeg",
+      "mime": "image/jpeg",
+      "width": 822,
+      "height": 1446,
+      "bytes": 385629,
+      "expectedSha1": "11f1e480eca9badc28582a21f8b5c6f9353a3820",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-13-rainha",
+      "localFile": "tools/inputs/tarot/fronts/paus-13-rainha.jpg",
+      "sha256": "1011811b9e4dd581bb4fb05a0b37d28e05adc23bd1f826b5dfa62f454514e703"
+    },
+    {
+      "commonsTitle": "File:RWS1909 - Wands 14.jpeg",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_14.jpeg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/RWS1909_-_Wands_14.jpeg",
+      "mime": "image/jpeg",
+      "width": 851,
+      "height": 1441,
+      "bytes": 357455,
+      "expectedSha1": "86a68253d0fbf38c2d82281bd434ae5844b6722c",
+      "license": "Public domain",
+      "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pamela_Colman_Smith\" class=\"extiw\" title=\"w:en:Pamela Colman Smith\"><span title=\"British occultist, artist and illustrator (1878–1951)\">Pamela Colman Smith</span></a></bdi>",
+      "id": "paus-14-rei",
+      "localFile": "tools/inputs/tarot/fronts/paus-14-rei.jpg",
+      "sha256": "17d6b42ff6be64f1e0c9f44462825653fb0ed29ca10c3fca1713b2343fe34f6c"
+    }
+  ],
+  "backs": {
+    "svg": {
+      "file": "verso.svg",
+      "bytes": 19160,
+      "sha256": "671e8890917d808bee36128a3e6392cf1d0d92c83b116c6ed41765665644527c"
+    },
+    "dom": {
+      "file": "verso-dom.webp",
+      "width": 360,
+      "height": 622,
+      "bytes": 8788,
+      "sha256": "85cbc9364d8df746cb0772d254aeb3be5607422fb23928dd85694731c8551077"
+    },
+    "moderado": {
+      "file": "verso-moderado.webp",
+      "width": 272,
+      "height": 472,
+      "bytes": 6148,
+      "sha256": "82f7115dd75126be36babbb52b51494a9dfc71f448638946847998a52e44ca3b"
+    },
+    "alto": {
+      "file": "verso-alto.webp",
+      "width": 544,
+      "height": 944,
+      "bytes": 15352,
+      "sha256": "902cbf6058aa1b317d2e493af82ebbc166a22939864921788dbc5b5112f8f40c"
+    }
+  },
+  "tiers": {
+    "moderado": {
+      "maxPageSize": 1024,
+      "cellWidth": 156,
+      "cellHeight": 256,
+      "extrude": 4,
+      "margin": 6,
+      "totalWebpBytes": 755850,
+      "totalKtx2Bytes": 0,
+      "back": {
+        "file": "verso-moderado.webp",
+        "width": 272,
+        "height": 472,
+        "bytes": 6148,
+        "sha256": "82f7115dd75126be36babbb52b51494a9dfc71f448638946847998a52e44ca3b"
+      },
+      "pages": [
+        {
+          "pagina": 0,
+          "file": "atlas-moderado-p0.webp",
+          "ktx2": null,
+          "width": 936,
+          "height": 1024,
+          "bytes": 249092,
+          "sha256": "d19a0f478e99fa146748c376d45d5325eb68a5a76aa448ba6caac8e21653aabf"
+        },
+        {
+          "pagina": 1,
+          "file": "atlas-moderado-p1.webp",
+          "ktx2": null,
+          "width": 936,
+          "height": 1024,
+          "bytes": 224450,
+          "sha256": "ba12f2e17c75c6c51476b70bc345c119c21636b6f77c6511741556045e62072a"
+        },
+        {
+          "pagina": 2,
+          "file": "atlas-moderado-p2.webp",
+          "ktx2": null,
+          "width": 936,
+          "height": 1024,
+          "bytes": 219846,
+          "sha256": "55b3c9643513dcfecba4591b36cdefc63cd0ec87bfe3508d8a6bc75a5945ee80"
+        },
+        {
+          "pagina": 3,
+          "file": "atlas-moderado-p3.webp",
+          "ktx2": null,
+          "width": 936,
+          "height": 1024,
+          "bytes": 56314,
+          "sha256": "af1dbe66bdcd0398e2f22f901d0dc54d281a579f8fe5bd50cda20533641ce1f3"
+        }
+      ],
+      "cards": [
+        {
+          "id": "00-o-louco",
+          "pagina": 0,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "01-o-mago",
+          "pagina": 0,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "02-a-sacerdotisa",
+          "pagina": 0,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "03-a-imperatriz",
+          "pagina": 0,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "04-o-imperador",
+          "pagina": 0,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "05-o-hierofante",
+          "pagina": 0,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "06-os-enamorados",
+          "pagina": 0,
+          "x": 10,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "07-o-carro",
+          "pagina": 0,
+          "x": 166,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "08-a-forca",
+          "pagina": 0,
+          "x": 322,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "09-o-eremita",
+          "pagina": 0,
+          "x": 478,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "10-a-roda-da-fortuna",
+          "pagina": 0,
+          "x": 634,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "11-a-justica",
+          "pagina": 0,
+          "x": 790,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "12-o-enforcado",
+          "pagina": 0,
+          "x": 10,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "13-a-morte",
+          "pagina": 0,
+          "x": 166,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "14-a-temperanca",
+          "pagina": 0,
+          "x": 322,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "15-o-diabo",
+          "pagina": 0,
+          "x": 478,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "16-a-torre",
+          "pagina": 0,
+          "x": 634,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "17-a-estrela",
+          "pagina": 0,
+          "x": 790,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "18-a-lua",
+          "pagina": 0,
+          "x": 10,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "19-o-sol",
+          "pagina": 0,
+          "x": 166,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "20-o-julgamento",
+          "pagina": 0,
+          "x": 322,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "21-o-mundo",
+          "pagina": 0,
+          "x": 478,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-01-as",
+          "pagina": 0,
+          "x": 634,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-02-dois",
+          "pagina": 0,
+          "x": 790,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-03-tres",
+          "pagina": 1,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-04-quatro",
+          "pagina": 1,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-05-cinco",
+          "pagina": 1,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-06-seis",
+          "pagina": 1,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-07-sete",
+          "pagina": 1,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-08-oito",
+          "pagina": 1,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-09-nove",
+          "pagina": 1,
+          "x": 10,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-10-dez",
+          "pagina": 1,
+          "x": 166,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-11-valete",
+          "pagina": 1,
+          "x": 322,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-12-cavaleiro",
+          "pagina": 1,
+          "x": 478,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-13-rainha",
+          "pagina": 1,
+          "x": 634,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "copas-14-rei",
+          "pagina": 1,
+          "x": 790,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-01-as",
+          "pagina": 1,
+          "x": 10,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-02-dois",
+          "pagina": 1,
+          "x": 166,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-03-tres",
+          "pagina": 1,
+          "x": 322,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-04-quatro",
+          "pagina": 1,
+          "x": 478,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-05-cinco",
+          "pagina": 1,
+          "x": 634,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-06-seis",
+          "pagina": 1,
+          "x": 790,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-07-sete",
+          "pagina": 1,
+          "x": 10,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-08-oito",
+          "pagina": 1,
+          "x": 166,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-09-nove",
+          "pagina": 1,
+          "x": 322,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-10-dez",
+          "pagina": 1,
+          "x": 478,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-11-valete",
+          "pagina": 1,
+          "x": 634,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-12-cavaleiro",
+          "pagina": 1,
+          "x": 790,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-13-rainha",
+          "pagina": 2,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "ouros-14-rei",
+          "pagina": 2,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-01-as",
+          "pagina": 2,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-02-dois",
+          "pagina": 2,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-03-tres",
+          "pagina": 2,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-04-quatro",
+          "pagina": 2,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-05-cinco",
+          "pagina": 2,
+          "x": 10,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-06-seis",
+          "pagina": 2,
+          "x": 166,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-07-sete",
+          "pagina": 2,
+          "x": 322,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-08-oito",
+          "pagina": 2,
+          "x": 478,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-09-nove",
+          "pagina": 2,
+          "x": 634,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-10-dez",
+          "pagina": 2,
+          "x": 790,
+          "y": 266,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-11-valete",
+          "pagina": 2,
+          "x": 10,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-12-cavaleiro",
+          "pagina": 2,
+          "x": 166,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-13-rainha",
+          "pagina": 2,
+          "x": 322,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "espadas-14-rei",
+          "pagina": 2,
+          "x": 478,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-01-as",
+          "pagina": 2,
+          "x": 634,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-02-dois",
+          "pagina": 2,
+          "x": 790,
+          "y": 522,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-03-tres",
+          "pagina": 2,
+          "x": 10,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-04-quatro",
+          "pagina": 2,
+          "x": 166,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-05-cinco",
+          "pagina": 2,
+          "x": 322,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-06-seis",
+          "pagina": 2,
+          "x": 478,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-07-sete",
+          "pagina": 2,
+          "x": 634,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-08-oito",
+          "pagina": 2,
+          "x": 790,
+          "y": 778,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-09-nove",
+          "pagina": 3,
+          "x": 10,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-10-dez",
+          "pagina": 3,
+          "x": 166,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-11-valete",
+          "pagina": 3,
+          "x": 322,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-12-cavaleiro",
+          "pagina": 3,
+          "x": 478,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-13-rainha",
+          "pagina": 3,
+          "x": 634,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        },
+        {
+          "id": "paus-14-rei",
+          "pagina": 3,
+          "x": 790,
+          "y": 10,
+          "largura": 136,
+          "altura": 236
+        }
+      ]
+    },
+    "alto": {
+      "maxPageSize": 2048,
+      "cellWidth": 312,
+      "cellHeight": 512,
+      "extrude": 8,
+      "margin": 12,
+      "totalWebpBytes": 2722902,
+      "totalKtx2Bytes": 0,
+      "back": {
+        "file": "verso-alto.webp",
+        "width": 544,
+        "height": 944,
+        "bytes": 15352,
+        "sha256": "902cbf6058aa1b317d2e493af82ebbc166a22939864921788dbc5b5112f8f40c"
+      },
+      "pages": [
+        {
+          "pagina": 0,
+          "file": "atlas-alto-p0.webp",
+          "ktx2": null,
+          "width": 1872,
+          "height": 2048,
+          "bytes": 891432,
+          "sha256": "0e0bbc90fb63dd5390b49adbb44f2135da6bd786364d37acf0aaa6d0b4e66dc5"
+        },
+        {
+          "pagina": 1,
+          "file": "atlas-alto-p1.webp",
+          "ktx2": null,
+          "width": 1872,
+          "height": 2048,
+          "bytes": 821432,
+          "sha256": "5e3b5bde0fb7fa2fe7bf9d9f8da5ee34a7db4edca5f943580d6fe272cefde2cc"
+        },
+        {
+          "pagina": 2,
+          "file": "atlas-alto-p2.webp",
+          "ktx2": null,
+          "width": 1872,
+          "height": 2048,
+          "bytes": 789522,
+          "sha256": "6bf29a5709c9cd548bbd563aeb5175e2fa882d09828e3b7af05cac65525d7e2d"
+        },
+        {
+          "pagina": 3,
+          "file": "atlas-alto-p3.webp",
+          "ktx2": null,
+          "width": 1872,
+          "height": 2048,
+          "bytes": 205164,
+          "sha256": "d7e81d96e6f77b9052fb7be02119345dc2173ac83efe135e737a4015b92313af"
+        }
+      ],
+      "cards": [
+        {
+          "id": "00-o-louco",
+          "pagina": 0,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "01-o-mago",
+          "pagina": 0,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "02-a-sacerdotisa",
+          "pagina": 0,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "03-a-imperatriz",
+          "pagina": 0,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "04-o-imperador",
+          "pagina": 0,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "05-o-hierofante",
+          "pagina": 0,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "06-os-enamorados",
+          "pagina": 0,
+          "x": 20,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "07-o-carro",
+          "pagina": 0,
+          "x": 332,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "08-a-forca",
+          "pagina": 0,
+          "x": 644,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "09-o-eremita",
+          "pagina": 0,
+          "x": 956,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "10-a-roda-da-fortuna",
+          "pagina": 0,
+          "x": 1268,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "11-a-justica",
+          "pagina": 0,
+          "x": 1580,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "12-o-enforcado",
+          "pagina": 0,
+          "x": 20,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "13-a-morte",
+          "pagina": 0,
+          "x": 332,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "14-a-temperanca",
+          "pagina": 0,
+          "x": 644,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "15-o-diabo",
+          "pagina": 0,
+          "x": 956,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "16-a-torre",
+          "pagina": 0,
+          "x": 1268,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "17-a-estrela",
+          "pagina": 0,
+          "x": 1580,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "18-a-lua",
+          "pagina": 0,
+          "x": 20,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "19-o-sol",
+          "pagina": 0,
+          "x": 332,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "20-o-julgamento",
+          "pagina": 0,
+          "x": 644,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "21-o-mundo",
+          "pagina": 0,
+          "x": 956,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-01-as",
+          "pagina": 0,
+          "x": 1268,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-02-dois",
+          "pagina": 0,
+          "x": 1580,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-03-tres",
+          "pagina": 1,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-04-quatro",
+          "pagina": 1,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-05-cinco",
+          "pagina": 1,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-06-seis",
+          "pagina": 1,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-07-sete",
+          "pagina": 1,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-08-oito",
+          "pagina": 1,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-09-nove",
+          "pagina": 1,
+          "x": 20,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-10-dez",
+          "pagina": 1,
+          "x": 332,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-11-valete",
+          "pagina": 1,
+          "x": 644,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-12-cavaleiro",
+          "pagina": 1,
+          "x": 956,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-13-rainha",
+          "pagina": 1,
+          "x": 1268,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "copas-14-rei",
+          "pagina": 1,
+          "x": 1580,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-01-as",
+          "pagina": 1,
+          "x": 20,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-02-dois",
+          "pagina": 1,
+          "x": 332,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-03-tres",
+          "pagina": 1,
+          "x": 644,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-04-quatro",
+          "pagina": 1,
+          "x": 956,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-05-cinco",
+          "pagina": 1,
+          "x": 1268,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-06-seis",
+          "pagina": 1,
+          "x": 1580,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-07-sete",
+          "pagina": 1,
+          "x": 20,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-08-oito",
+          "pagina": 1,
+          "x": 332,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-09-nove",
+          "pagina": 1,
+          "x": 644,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-10-dez",
+          "pagina": 1,
+          "x": 956,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-11-valete",
+          "pagina": 1,
+          "x": 1268,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-12-cavaleiro",
+          "pagina": 1,
+          "x": 1580,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-13-rainha",
+          "pagina": 2,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "ouros-14-rei",
+          "pagina": 2,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-01-as",
+          "pagina": 2,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-02-dois",
+          "pagina": 2,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-03-tres",
+          "pagina": 2,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-04-quatro",
+          "pagina": 2,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-05-cinco",
+          "pagina": 2,
+          "x": 20,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-06-seis",
+          "pagina": 2,
+          "x": 332,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-07-sete",
+          "pagina": 2,
+          "x": 644,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-08-oito",
+          "pagina": 2,
+          "x": 956,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-09-nove",
+          "pagina": 2,
+          "x": 1268,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-10-dez",
+          "pagina": 2,
+          "x": 1580,
+          "y": 532,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-11-valete",
+          "pagina": 2,
+          "x": 20,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-12-cavaleiro",
+          "pagina": 2,
+          "x": 332,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-13-rainha",
+          "pagina": 2,
+          "x": 644,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "espadas-14-rei",
+          "pagina": 2,
+          "x": 956,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-01-as",
+          "pagina": 2,
+          "x": 1268,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-02-dois",
+          "pagina": 2,
+          "x": 1580,
+          "y": 1044,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-03-tres",
+          "pagina": 2,
+          "x": 20,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-04-quatro",
+          "pagina": 2,
+          "x": 332,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-05-cinco",
+          "pagina": 2,
+          "x": 644,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-06-seis",
+          "pagina": 2,
+          "x": 956,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-07-sete",
+          "pagina": 2,
+          "x": 1268,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-08-oito",
+          "pagina": 2,
+          "x": 1580,
+          "y": 1556,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-09-nove",
+          "pagina": 3,
+          "x": 20,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-10-dez",
+          "pagina": 3,
+          "x": 332,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-11-valete",
+          "pagina": 3,
+          "x": 644,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-12-cavaleiro",
+          "pagina": 3,
+          "x": 956,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-13-rainha",
+          "pagina": 3,
+          "x": 1268,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        },
+        {
+          "id": "paus-14-rei",
+          "pagina": 3,
+          "x": 1580,
+          "y": 20,
+          "largura": 272,
+          "altura": 472
+        }
+      ]
+    }
+  },
+  "dom": {
+    "00-o-louco": {
+      "file": "dom/00-o-louco.webp",
+      "width": 360,
+      "height": 624,
+      "bytes": 59034,
+      "sha256": "b9ab529e52d59d3b87a0663d46a69abf0c59fe682d225054094e66bd8fab9160"
+    },
+    "01-o-mago": {
+      "file": "dom/01-o-mago.webp",
+      "width": 360,
+      "height": 606,
+      "bytes": 54368,
+      "sha256": "a79f88f17d71a0adeec420506f2b9b516ba134ca6f1edf86ba98cb9f381939d5"
+    },
+    "02-a-sacerdotisa": {
+      "file": "dom/02-a-sacerdotisa.webp",
+      "width": 360,
+      "height": 638,
+      "bytes": 68654,
+      "sha256": "d0a6cd350d1abc7d3a70aaccef3788a48bf2242f56e933496a360d23e28f5b7c"
+    },
+    "03-a-imperatriz": {
+      "file": "dom/03-a-imperatriz.webp",
+      "width": 360,
+      "height": 609,
+      "bytes": 71098,
+      "sha256": "06c79c7c6c58c6f83a18ea6af2382533ce358c70ab1f44cce52b39ec28633173"
+    },
+    "04-o-imperador": {
+      "file": "dom/04-o-imperador.webp",
+      "width": 360,
+      "height": 625,
+      "bytes": 68978,
+      "sha256": "284120bdc977918057e7740394275565a1c95776a7f17a63f52b94812e021246"
+    },
+    "05-o-hierofante": {
+      "file": "dom/05-o-hierofante.webp",
+      "width": 360,
+      "height": 613,
+      "bytes": 70530,
+      "sha256": "de28df31169e9864cf4a2582f47409dd8b14d00642981cf3d312f698b589bb0d"
+    },
+    "06-os-enamorados": {
+      "file": "dom/06-os-enamorados.webp",
+      "width": 360,
+      "height": 632,
+      "bytes": 75776,
+      "sha256": "705adf8e2d346e618a48c209f9cc64fcae29baf64d74fb48f0b5ecca62cf1f1d"
+    },
+    "07-o-carro": {
+      "file": "dom/07-o-carro.webp",
+      "width": 360,
+      "height": 619,
+      "bytes": 66538,
+      "sha256": "d48aa1c9dcf1b20a69fff33c45e624f94ae2aa26f12a53505d27b3b875b5a4a7"
+    },
+    "08-a-forca": {
+      "file": "dom/08-a-forca.webp",
+      "width": 360,
+      "height": 623,
+      "bytes": 54726,
+      "sha256": "e03a0ddba96a0d05259699504ea1f12f19bfc859d30ed4c56effac596a552780"
+    },
+    "09-o-eremita": {
+      "file": "dom/09-o-eremita.webp",
+      "width": 360,
+      "height": 609,
+      "bytes": 55292,
+      "sha256": "45096b9d2df8baf3f4adeb2984343e3236bc7aaa6600fb8ff87619acf56f7aea"
+    },
+    "10-a-roda-da-fortuna": {
+      "file": "dom/10-a-roda-da-fortuna.webp",
+      "width": 360,
+      "height": 636,
+      "bytes": 73348,
+      "sha256": "8e3fe8e1ef546e396a6f5adf8231026a4ac887cde05f61166b3596df628cbce1"
+    },
+    "11-a-justica": {
+      "file": "dom/11-a-justica.webp",
+      "width": 360,
+      "height": 627,
+      "bytes": 69002,
+      "sha256": "40d394648963087ea6b1d5fb4aadefbdff90bcfd91f6561f39126fd1d593e092"
+    },
+    "12-o-enforcado": {
+      "file": "dom/12-o-enforcado.webp",
+      "width": 360,
+      "height": 631,
+      "bytes": 63664,
+      "sha256": "193f966e02bcd214fde73dce2bff8bb4043f0cbda99f7387810da3066eb72f02"
+    },
+    "13-a-morte": {
+      "file": "dom/13-a-morte.webp",
+      "width": 360,
+      "height": 617,
+      "bytes": 72718,
+      "sha256": "12b9dae7c4a26102263c7ed94f6363e5ef8d4e0a7ede149e264f2805e17f30e2"
+    },
+    "14-a-temperanca": {
+      "file": "dom/14-a-temperanca.webp",
+      "width": 360,
+      "height": 625,
+      "bytes": 76450,
+      "sha256": "45b731f79bc9fe76c7b01e7e35d43ff5dad83342595ce4c260d679fd274fabdb"
+    },
+    "15-o-diabo": {
+      "file": "dom/15-o-diabo.webp",
+      "width": 360,
+      "height": 616,
+      "bytes": 66182,
+      "sha256": "459c1121cf46f3709cb9463f3fc68dd82d8315f604a156083188d58f179997c9"
+    },
+    "16-a-torre": {
+      "file": "dom/16-a-torre.webp",
+      "width": 360,
+      "height": 630,
+      "bytes": 69214,
+      "sha256": "352c3c86f50a56d7fa544dc7cd72aa7c75724d680bcb9e84a0d7edcaffae73cc"
+    },
+    "17-a-estrela": {
+      "file": "dom/17-a-estrela.webp",
+      "width": 360,
+      "height": 610,
+      "bytes": 62016,
+      "sha256": "349be919cf1bafe198601bbf64d67a6eaad8e53aecd827893f2a84547c5b31fa"
+    },
+    "18-a-lua": {
+      "file": "dom/18-a-lua.webp",
+      "width": 360,
+      "height": 637,
+      "bytes": 72588,
+      "sha256": "43ecee6aeea9a636e15b3d41bfde45fa2af8e9d03c64ffeddd4b32d718ac69c7"
+    },
+    "19-o-sol": {
+      "file": "dom/19-o-sol.webp",
+      "width": 360,
+      "height": 619,
+      "bytes": 69382,
+      "sha256": "9d587fee217ea0b6a6391df4e3271078987e89e4dae10c6c927184434f6f913f"
+    },
+    "20-o-julgamento": {
+      "file": "dom/20-o-julgamento.webp",
+      "width": 360,
+      "height": 615,
+      "bytes": 70084,
+      "sha256": "6331103385b4b5952ab0376d72dbecc7daadc13fac790d19161c6a43f755a28f"
+    },
+    "21-o-mundo": {
+      "file": "dom/21-o-mundo.webp",
+      "width": 360,
+      "height": 613,
+      "bytes": 71934,
+      "sha256": "2460ab85aee3c83ffeb3c8a337f5e25d46b5d7940bbabd9e05ea21dc37788438"
+    },
+    "copas-01-as": {
+      "file": "dom/copas-01-as.webp",
+      "width": 360,
+      "height": 626,
+      "bytes": 64748,
+      "sha256": "db150b14995521451c30834f4d5ee9761181eb2722ec03ea40ecc2e5c9b74ce2"
+    },
+    "copas-02-dois": {
+      "file": "dom/copas-02-dois.webp",
+      "width": 360,
+      "height": 611,
+      "bytes": 66346,
+      "sha256": "2f5fafe9b1f6e8ce4d46d8f35715410f2e16a660f5f8d73ebcaecb0859144869"
+    },
+    "copas-03-tres": {
+      "file": "dom/copas-03-tres.webp",
+      "width": 360,
+      "height": 637,
+      "bytes": 72750,
+      "sha256": "09d5da7aefce48e8f374eefc0124a4c5dd8cea778b7f7ece7a50855d5d8836ba"
+    },
+    "copas-04-quatro": {
+      "file": "dom/copas-04-quatro.webp",
+      "width": 360,
+      "height": 615,
+      "bytes": 67174,
+      "sha256": "4106262f07c4ce10be022d81b278a1fdd7687344e01827c24a0459a1511e8c64"
+    },
+    "copas-05-cinco": {
+      "file": "dom/copas-05-cinco.webp",
+      "width": 360,
+      "height": 629,
+      "bytes": 47896,
+      "sha256": "edab90394527be6f98aa24a9c4548594f679bf87990e47c8c9f6e93c8b38ee57"
+    },
+    "copas-06-seis": {
+      "file": "dom/copas-06-seis.webp",
+      "width": 360,
+      "height": 615,
+      "bytes": 73630,
+      "sha256": "4976b1f19644a2cc68d5e6f19161ed24194bccc0874b7ac9db8653a637d32de1"
+    },
+    "copas-07-sete": {
+      "file": "dom/copas-07-sete.webp",
+      "width": 360,
+      "height": 639,
+      "bytes": 65176,
+      "sha256": "d4505fb2ef36fe0cd53db15a60a390fdd3bf93a08089f7176d3b2bffcfb7296b"
+    },
+    "copas-08-oito": {
+      "file": "dom/copas-08-oito.webp",
+      "width": 360,
+      "height": 624,
+      "bytes": 59988,
+      "sha256": "b2d8b565c58af002d293cf4230b6c026e824ff69c2ece2d4af52fd347faad7fd"
+    },
+    "copas-09-nove": {
+      "file": "dom/copas-09-nove.webp",
+      "width": 360,
+      "height": 625,
+      "bytes": 60342,
+      "sha256": "862aefc0590b8680f3131dc577c68f8f6d2c06b46964d03eef75ddca2aac00f5"
+    },
+    "copas-10-dez": {
+      "file": "dom/copas-10-dez.webp",
+      "width": 360,
+      "height": 608,
+      "bytes": 66460,
+      "sha256": "2ba3fce125b40d7c53d5a5b173b85afd8b8f70dc5e17da856f40159d127f8fb2"
+    },
+    "copas-11-valete": {
+      "file": "dom/copas-11-valete.webp",
+      "width": 360,
+      "height": 633,
+      "bytes": 66428,
+      "sha256": "8cb9dffec47e29cf7eda7f324ea515fe33d201cf6ed060ee16a5c2894575359c"
+    },
+    "copas-12-cavaleiro": {
+      "file": "dom/copas-12-cavaleiro.webp",
+      "width": 360,
+      "height": 618,
+      "bytes": 64210,
+      "sha256": "6502353d2de985a3f4d409968ac0e33f1f286ee5eb7400c4f16f3f49ed096fa9"
+    },
+    "copas-13-rainha": {
+      "file": "dom/copas-13-rainha.webp",
+      "width": 360,
+      "height": 626,
+      "bytes": 68888,
+      "sha256": "c779153e35bd19dc55d54fb860f810b811ff34d6571d1541ca9d303504548b76"
+    },
+    "copas-14-rei": {
+      "file": "dom/copas-14-rei.webp",
+      "width": 360,
+      "height": 612,
+      "bytes": 66594,
+      "sha256": "0ca0f5a9a1577ad641e1ed4b83a7768a1821e9118a091488ddf5d8b7760ff98b"
+    },
+    "ouros-01-as": {
+      "file": "dom/ouros-01-as.webp",
+      "width": 360,
+      "height": 625,
+      "bytes": 57130,
+      "sha256": "a2f844b1917fe96a8afdaa2ed4c79e6cf5e14e6051c5846bc9d91b4d366e592a"
+    },
+    "ouros-02-dois": {
+      "file": "dom/ouros-02-dois.webp",
+      "width": 360,
+      "height": 615,
+      "bytes": 58392,
+      "sha256": "9b88efc250a61d02761d48346f139cd7e356ea6d52febfc4fa53a28e7892f9d3"
+    },
+    "ouros-03-tres": {
+      "file": "dom/ouros-03-tres.webp",
+      "width": 360,
+      "height": 636,
+      "bytes": 74400,
+      "sha256": "9ae094a9a37e2ed47f2f300b7dadade9e1996b0224c5c2c0a1f0789868b22e32"
+    },
+    "ouros-04-quatro": {
+      "file": "dom/ouros-04-quatro.webp",
+      "width": 360,
+      "height": 619,
+      "bytes": 52582,
+      "sha256": "1fadb44af7df39065066ed9ec863f3be533f17fe84f85214867180e3fb827a55"
+    },
+    "ouros-05-cinco": {
+      "file": "dom/ouros-05-cinco.webp",
+      "width": 360,
+      "height": 618,
+      "bytes": 77218,
+      "sha256": "8abc4d097860ee7fa84534827633ad6e5e613b85a946ead03039cd1e120c82b9"
+    },
+    "ouros-06-seis": {
+      "file": "dom/ouros-06-seis.webp",
+      "width": 360,
+      "height": 606,
+      "bytes": 56772,
+      "sha256": "b2df8c079a01ab9cfc82897bd2448dab7b4ebd807058d0861aedcd8da58b93a0"
+    },
+    "ouros-07-sete": {
+      "file": "dom/ouros-07-sete.webp",
+      "width": 360,
+      "height": 636,
+      "bytes": 68420,
+      "sha256": "b490a6cfb69fea3a551ba99851d27457d3d86b226efec1457432cf73fe0a2eef"
+    },
+    "ouros-08-oito": {
+      "file": "dom/ouros-08-oito.webp",
+      "width": 360,
+      "height": 623,
+      "bytes": 59644,
+      "sha256": "d4d2704d995321cdd06cb24091050018e012a6ec9b424e4dd03d239d5e00b647"
+    },
+    "ouros-09-nove": {
+      "file": "dom/ouros-09-nove.webp",
+      "width": 360,
+      "height": 626,
+      "bytes": 61314,
+      "sha256": "720895f8a4c624d15420ffb7a2c89b72cb343ea09ddd10c0ab7aed76be935c07"
+    },
+    "ouros-10-dez": {
+      "file": "dom/ouros-10-dez.webp",
+      "width": 360,
+      "height": 619,
+      "bytes": 70908,
+      "sha256": "c52bafb10e1de3db76337126b6901642cd2eb405309d37fef43e39395baf7c9f"
+    },
+    "ouros-11-valete": {
+      "file": "dom/ouros-11-valete.webp",
+      "width": 360,
+      "height": 634,
+      "bytes": 55922,
+      "sha256": "2ee2dc37af093a38c3e773bd74b653b6147b82035e5355964ef4a63468ed3cc1"
+    },
+    "ouros-12-cavaleiro": {
+      "file": "dom/ouros-12-cavaleiro.webp",
+      "width": 360,
+      "height": 614,
+      "bytes": 52630,
+      "sha256": "b17f6c2a6721ebc2dbe0f381f9b83f0c4f5363dba61294157a9e0540bb66cdab"
+    },
+    "ouros-13-rainha": {
+      "file": "dom/ouros-13-rainha.webp",
+      "width": 360,
+      "height": 624,
+      "bytes": 83178,
+      "sha256": "f8d786bcb4cf61b8b8fc94644cc1fa3901eb14f812b11eb5b11d35820b398abd"
+    },
+    "ouros-14-rei": {
+      "file": "dom/ouros-14-rei.webp",
+      "width": 360,
+      "height": 609,
+      "bytes": 69882,
+      "sha256": "dad876051073331ed475e9a90cb366abb9489fcf766f1312552c7b593e3e343d"
+    },
+    "espadas-01-as": {
+      "file": "dom/espadas-01-as.webp",
+      "width": 360,
+      "height": 629,
+      "bytes": 53820,
+      "sha256": "5f5286cee6c5513051f6946dde48bb82df306cdfc9262b14507534db1583da36"
+    },
+    "espadas-02-dois": {
+      "file": "dom/espadas-02-dois.webp",
+      "width": 360,
+      "height": 614,
+      "bytes": 55964,
+      "sha256": "d87806ebd8f9a744f1b9b5e7bffde76f6d4b41b281b347d0e9a88a7c169bbc57"
+    },
+    "espadas-03-tres": {
+      "file": "dom/espadas-03-tres.webp",
+      "width": 360,
+      "height": 624,
+      "bytes": 47354,
+      "sha256": "d2c6658b5874fbff6c7fc16623848bae9640a138f1d2038d1a801d3b05b3e8a3"
+    },
+    "espadas-04-quatro": {
+      "file": "dom/espadas-04-quatro.webp",
+      "width": 360,
+      "height": 612,
+      "bytes": 53660,
+      "sha256": "95def5d241bf01b66464db3c1a4680612e4095353cde5b8271f59f7491b53bc5"
+    },
+    "espadas-05-cinco": {
+      "file": "dom/espadas-05-cinco.webp",
+      "width": 360,
+      "height": 633,
+      "bytes": 70806,
+      "sha256": "318ae77b8086e53ed0233b257f2b478ae51fc9a596bdb278fcb592d5b333be5c"
+    },
+    "espadas-06-seis": {
+      "file": "dom/espadas-06-seis.webp",
+      "width": 360,
+      "height": 616,
+      "bytes": 55690,
+      "sha256": "13abef7fdabd005f43cfee2477b9c5f8ff86c27597e1e4f077fda47f900ab215"
+    },
+    "espadas-07-sete": {
+      "file": "dom/espadas-07-sete.webp",
+      "width": 360,
+      "height": 632,
+      "bytes": 52978,
+      "sha256": "6a39f0bf4003ec628ee7b0ac3b15043cf548187e9f2b01b965eeb2e90ea30883"
+    },
+    "espadas-08-oito": {
+      "file": "dom/espadas-08-oito.webp",
+      "width": 360,
+      "height": 613,
+      "bytes": 62118,
+      "sha256": "e69c789f46f3ea7b3d11ebb53400e53343e7e32b3380770cb8a3d446bcab56b9"
+    },
+    "espadas-09-nove": {
+      "file": "dom/espadas-09-nove.webp",
+      "width": 360,
+      "height": 640,
+      "bytes": 65550,
+      "sha256": "b974e19ca326c82454113c85de2c094735df9e202a83403a034ac34d2adc296b"
+    },
+    "espadas-10-dez": {
+      "file": "dom/espadas-10-dez.webp",
+      "width": 360,
+      "height": 618,
+      "bytes": 59446,
+      "sha256": "5b1f39d3506ccfc0977710b5366e8712945214c48465a751cf124acb95707996"
+    },
+    "espadas-11-valete": {
+      "file": "dom/espadas-11-valete.webp",
+      "width": 360,
+      "height": 629,
+      "bytes": 61076,
+      "sha256": "0e8126e27a7dd47258a8aaaa8cb028c990c0bc3bc00a83b840f8592a906120e4"
+    },
+    "espadas-12-cavaleiro": {
+      "file": "dom/espadas-12-cavaleiro.webp",
+      "width": 360,
+      "height": 610,
+      "bytes": 63118,
+      "sha256": "2e11f697511803d21a9306dd244cb5e79e049bc27d5d40408267a4ede33dda75"
+    },
+    "espadas-13-rainha": {
+      "file": "dom/espadas-13-rainha.webp",
+      "width": 360,
+      "height": 638,
+      "bytes": 65722,
+      "sha256": "dcb520bc2650ea646a14009e40f46909c0573edf723de7606f0563ae1ed6fe02"
+    },
+    "espadas-14-rei": {
+      "file": "dom/espadas-14-rei.webp",
+      "width": 360,
+      "height": 614,
+      "bytes": 64158,
+      "sha256": "35e8c7fa9712d0b8c4db91eed30815b01ddb60ac1657650b43a40002ca1abd46"
+    },
+    "paus-01-as": {
+      "file": "dom/paus-01-as.webp",
+      "width": 360,
+      "height": 640,
+      "bytes": 52252,
+      "sha256": "f3b7796d0f7a30ea1e20b659a38bbd3452abe7120b5fac4ec6cc1e724e50d34b"
+    },
+    "paus-02-dois": {
+      "file": "dom/paus-02-dois.webp",
+      "width": 360,
+      "height": 612,
+      "bytes": 58244,
+      "sha256": "103be4624f19fe3ca234fa1cf26f5889a4fa8fd6ddb31eb40196258e7b161edf"
+    },
+    "paus-03-tres": {
+      "file": "dom/paus-03-tres.webp",
+      "width": 360,
+      "height": 624,
+      "bytes": 64002,
+      "sha256": "bec71547a493a02291e9beb41e77c5e77f2e37ba4532ddaeabc95da0a0081912"
+    },
+    "paus-04-quatro": {
+      "file": "dom/paus-04-quatro.webp",
+      "width": 360,
+      "height": 615,
+      "bytes": 53748,
+      "sha256": "78bf93fb2ac99b86efca2d2d990bdd07608798629e1b9d275c61d72ffe31518a"
+    },
+    "paus-05-cinco": {
+      "file": "dom/paus-05-cinco.webp",
+      "width": 360,
+      "height": 635,
+      "bytes": 64222,
+      "sha256": "393750b12d678a27b76b223205c5b58f755bf8cc0dda5e25069d6b46b417a120"
+    },
+    "paus-06-seis": {
+      "file": "dom/paus-06-seis.webp",
+      "width": 360,
+      "height": 617,
+      "bytes": 59888,
+      "sha256": "36c2214235a22ff5ad0798f614f0d260fa4430f34c3ad78e804c88ddf5f0d959"
+    },
+    "paus-07-sete": {
+      "file": "dom/paus-07-sete.webp",
+      "width": 360,
+      "height": 625,
+      "bytes": 63192,
+      "sha256": "3e8470f72c2bde7214283c2506585b05874fc7b9c39d63ebd1435e318059692b"
+    },
+    "paus-08-oito": {
+      "file": "dom/paus-08-oito.webp",
+      "width": 360,
+      "height": 611,
+      "bytes": 57178,
+      "sha256": "aa660e8c651c7969bcd6d1aa6e4a333fcc1ec02df32fa03a41478ca9c82b2bf0"
+    },
+    "paus-09-nove": {
+      "file": "dom/paus-09-nove.webp",
+      "width": 360,
+      "height": 630,
+      "bytes": 66778,
+      "sha256": "4485db22a73ee42f857ed14f87c44a14ded6365bd9b0a40b0c1f58ff25093153"
+    },
+    "paus-10-dez": {
+      "file": "dom/paus-10-dez.webp",
+      "width": 360,
+      "height": 617,
+      "bytes": 64540,
+      "sha256": "32878d395eaca615d26ea86ffbe2cbe2966ae11d4dbb927512b8c7dc07affa56"
+    },
+    "paus-11-valete": {
+      "file": "dom/paus-11-valete.webp",
+      "width": 360,
+      "height": 625,
+      "bytes": 68918,
+      "sha256": "0d1dcf1d10b46d64c35ba56eb6aa07626e202d227d5a88b2dd9e4738f8579146"
+    },
+    "paus-12-cavaleiro": {
+      "file": "dom/paus-12-cavaleiro.webp",
+      "width": 360,
+      "height": 612,
+      "bytes": 68700,
+      "sha256": "34c227f08a18e88464cafd6c2703155c6894fbaae4900eac89a5711fba920a08"
+    },
+    "paus-13-rainha": {
+      "file": "dom/paus-13-rainha.webp",
+      "width": 360,
+      "height": 633,
+      "bytes": 80736,
+      "sha256": "a27b20f6bb1631b1649bfc503b1f683dc323d4ae236e438cb0c989cd46bd8177"
+    },
+    "paus-14-rei": {
+      "file": "dom/paus-14-rei.webp",
+      "width": 360,
+      "height": 610,
+      "bytes": 74220,
+      "sha256": "21f666bc98ad126bb02eb77c804a4a835970a0882297521df79d1a6623db2eaf"
+    }
+  }
+}

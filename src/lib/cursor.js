@@ -14,7 +14,7 @@ export function initCursor({ reduced }) {
   ring.innerHTML = ringSVG({ spikes: true, strokeScale: 2.6 });
   const canvas = document.querySelector('.cursor-trail');
   const ctx = canvas.getContext('2d');
-  let dpr = Math.min(devicePixelRatio || 1, 2);
+  let dpr = Math.min(devicePixelRatio || 1, 1.25);
 
   const resize = () => {
     canvas.width = innerWidth * dpr;
@@ -61,7 +61,7 @@ export function initCursor({ reduced }) {
   addEventListener('pointerdown', () => el.classList.add('is-down'));
   addEventListener('pointerup', () => el.classList.remove('is-down'));
 
-  const SEL = 'a, button, [data-cursor], input, label, summary, [role="button"]';
+  const SEL = 'a, button:not(:disabled), [data-cursor], input, select, label, summary, [role="button"]';
   document.addEventListener('pointerover', (e) => {
     if (e.target.closest(SEL)) el.classList.add('is-hover');
   });
@@ -72,10 +72,13 @@ export function initCursor({ reduced }) {
   });
 
   gsap.ticker.add((_, dtMs) => {
+    if (!shown || (pos.x === target.x && pos.y === target.y && !puffs.length)) return;
     const dt = Math.min(dtMs / 1000, 0.05);
     const k = 1 - Math.pow(0.0001, dt); // segue rápido, mas suave
     pos.x += (target.x - pos.x) * k;
     pos.y += (target.y - pos.y) * k;
+    if (Math.abs(target.x - pos.x) < 0.1) pos.x = target.x;
+    if (Math.abs(target.y - pos.y) < 0.1) pos.y = target.y;
     el.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
 
     // emite fumaça conforme o deslocamento
@@ -99,9 +102,9 @@ export function initCursor({ reduced }) {
       if (puffs.length > 140) puffs.splice(0, puffs.length - 140);
     }
 
+    if (!puffs.length) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    if (!puffs.length) return;
     ctx.globalCompositeOperation = 'lighter';
     for (let i = puffs.length - 1; i >= 0; i--) {
       const p = puffs[i];

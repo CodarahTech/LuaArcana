@@ -1,0 +1,223 @@
+@use '../../styles/tokens' as *;
+@use './ctaMoon';
+
+.cta {
+  position: relative;
+  height: 180vh;
+  background: $night;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 20%, #fff8, transparent),
+    radial-gradient(1px 1px at 32% 70%, #fff6, transparent),
+    radial-gradient(1.5px 1.5px at 72% 18%, #fffa, transparent),
+    radial-gradient(1px 1px at 88% 46%, #fff6, transparent),
+    radial-gradient(1px 1px at 52% 36%, #fff5, transparent),
+    radial-gradient(1px 1px at 22% 50%, #fff5, transparent),
+    radial-gradient(1.5px 1.5px at 62% 8%, #fff9, transparent),
+    radial-gradient(1px 1px at 8% 82%, #fff5, transparent);
+  opacity: 0.8;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  margin-top: 2vh;
+}
+
+.title {
+  margin: 0 auto 2.2rem;
+  max-width: 14ch;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 6.4vw, 6.2rem);
+  line-height: 0.98;
+  color: $night;
+  letter-spacing: -0.005em;
+
+  em {
+    font-style: italic;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Botões sempre opacos sobre a lua: primário escuro preenchido, secundário contornado. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem 2.2rem;
+  border-radius: 999px;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgb(10 12 20 / 45%);
+  background: transparent;
+  color: $night;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: $night;
+    border-color: $night;
+    color: $moon;
+  }
+}
+
+.btn-solid {
+  background: $night;
+  color: $moon;
+  border-color: $night;
+
+  &:hover,
+  &:focus-visible {
+    background: #287097;
+    border-color: #287097;
+    color: $moon;
+  }
+}
+
+.footer {
+  position: relative;
+  background: $night;
+  padding: 4rem clamp(1.25rem, 4vw, 4rem) 2rem;
+  border-top: 1px solid rgb(186 198 214 / 10%);
+}
+
+.ft-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.ft-logo {
+  height: 56px;
+  width: auto;
+}
+
+.ft-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+
+  a {
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: $sky;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 0.3rem;
+
+    span {
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: $sky;
+      margin-left: 0.4rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $moon;
+    }
+  }
+}
+
+.ft-bottom {
+  margin-top: 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: $sky;
+
+  p {
+    margin: 0;
+  }
+
+  em {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: $sky;
+  }
+}
+
+@media (max-width: 900px) {
+  .content {
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: clamp(2.1rem, 8.5vw, 3rem);
+    margin-bottom: 1.4rem;
+  }
+
+  .btn {
+    padding: 0.95rem 1.8rem;
+  }
+
+  .footer {
+    padding-bottom: 4.5rem;
+  }
+
+  .ft-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    height: auto;
+  }
+
+  .sticky {
+    position: relative;
+    min-height: 100svh;
+    height: auto;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 12svh 0 10svh;
+  }
+
+  .content {
+    position: relative;
+    top: auto;
+    transform: none;
+  }
+}

@@ -1,0 +1,355 @@
+@use '../../styles/tokens' as *;
+
+.rituais {
+  position: relative;
+  height: 280svh;
+  background: $night;
+}
+
+.anchors {
+  position: absolute;
+  inset: 0 0 100svh;
+  pointer-events: none;
+}
+
+.anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(0.8rem, 2.3vh, 1.6rem);
+  height: 100svh;
+  padding: clamp(5.5rem, 13vh, 8rem) clamp(5rem, 6.5vw, 6rem) clamp(1rem, 5vh, 3.1rem);
+  isolation: isolate;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background: radial-gradient(ellipse at 50% 48%, #203451 0%, transparent 65%);
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.04;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(1.4rem, 4vw, 4.5rem);
+  align-items: center;
+  min-width: 0;
+}
+
+.panels {
+  display: grid;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+
+  &[data-active='true'] {
+    visibility: visible;
+  }
+}
+
+.name {
+  margin: 0;
+  color: $moon;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.intent {
+  margin: 0.2rem 0 0.7rem;
+  color: $sky;
+  font:
+    italic 1.3rem 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+
+.text,
+.ritual {
+  max-width: 35ch;
+  margin: 0;
+  color: $sky;
+  font-size: 0.89rem;
+  line-height: 1.47;
+}
+
+.ritual {
+  margin-top: 0.7rem;
+}
+
+.moon {
+  position: relative;
+  width: min(100%, 45vh, 31rem);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.ring,
+.disk {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  will-change: transform;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-lit='true'] {
+    stroke: #e8a25c;
+  }
+}
+
+.disk {
+  width: 75%;
+  height: 75%;
+  inset: 12.5%;
+}
+
+.product {
+  min-width: 0;
+}
+
+.suggest {
+  margin: 0 0 0.55rem;
+  color: $sky;
+  font-size: 0.82rem;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #46556b;
+  border-radius: 0.55rem;
+  background: #101825;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $sky;
+  }
+}
+
+.card-art {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: clamp(11rem, 31vh, 18rem);
+  overflow: hidden;
+  place-items: center;
+}
+
+.card-scene,
+.card-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-art:has(canvas) .card-photo {
+  visibility: hidden;
+}
+
+.card-meta {
+  display: grid;
+  gap: 0.22rem;
+  color: $sky;
+  font-size: 0.84rem;
+  line-height: 1.35;
+
+  strong {
+    color: $moon;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+}
+
+.cta {
+  color: $moon;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 42rem);
+  padding-bottom: 0.5rem;
+  justify-self: center;
+}
+
+.tick {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.13rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  color: #b9c7da;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+
+  &[aria-current='step'] {
+    color: $moon;
+    border-color: #637389;
+  }
+
+  &:hover {
+    color: $moon;
+  }
+}
+
+.tick-moon {
+  display: block;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  overflow: hidden;
+  background: #536079;
+
+  i {
+    display: block;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: $moon;
+  }
+}
+
+@media (max-width: 900px) {
+  .sticky {
+    gap: 0.5rem;
+    padding: clamp(5.75rem, 11vh, 6.75rem) 1.15rem 3.25rem;
+  }
+
+  .title {
+    font-size: clamp(1.65rem, 7vw, 2.4rem);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    align-content: center;
+  }
+
+  .moon {
+    order: -1;
+    width: min(52vw, 23vh);
+  }
+
+  .panel {
+    text-align: center;
+  }
+
+  .name {
+    font-size: 2rem;
+  }
+
+  .intent {
+    margin-block: 0.1rem 0.35rem;
+  }
+
+  .text,
+  .ritual {
+    max-width: 40ch;
+    margin-inline: auto;
+    font-size: 0.79rem;
+    line-height: 1.35;
+  }
+
+  .ritual {
+    margin-top: 0.38rem;
+  }
+
+  .product {
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+
+  .suggest {
+    margin-bottom: 0.3rem;
+  }
+
+  .card {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    padding: 0.32rem 0.55rem;
+  }
+
+  .card-art {
+    height: clamp(7rem, 18vh, 10rem);
+  }
+
+  .tick {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 450px) and (max-height: 730px) {
+  .grid {
+    gap: 0.3rem;
+  }
+
+  .moon {
+    width: min(40vw, 20vh);
+  }
+
+  .card-art {
+    height: 6.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    will-change: auto;
+  }
+}

@@ -1,0 +1,33 @@
+@use '../styles/tokens' as *;
+
+.moon {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.9rem, 2vw, 1.8rem);
+  z-index: 90;
+  display: block;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-top: -1.6rem;
+  color: $sky;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .moon {
+    top: auto;
+    right: 0.9rem;
+    bottom: 1rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-top: 0;
+    padding: 4px;
+    border-radius: 50%;
+    background: rgb(10 12 20 / 80%);
+  }
+}

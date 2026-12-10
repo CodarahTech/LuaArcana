@@ -1,0 +1,27 @@
+{
+  "source": "CAT-T2.md:8-11 · Baunilha Black",
+  "encoder": "ktx2-encoder@0.6.0",
+  "recipeSha256": "4dd9af05fb4cd32d21d0f8117b754ad1ed4ba080fd3b148ff9349a76406e4ebf",
+  "profiles": [
+    {
+      "name": "moderado",
+      "size": 256,
+      "sides": 12,
+      "rings": 8
+    },
+    {
+      "name": "alto",
+      "size": 512,
+      "sides": 32,
+      "rings": 24
+    }
+  ],
+  "files": {
+    "baunilha-black-moderado.glb": "1f33afa56447d27f078d2ae1173ef533dd0a224a0244b7364a4ff68292feb13a",
+    "moderado-material-0.ktx2": "76c35f3c9549d9ea8813bfab3151e08b131a4b222592c49ee02b17b42899fe5d",
+    "moderado-material-1.ktx2": "b075574dd4353b14f0fb3854e4eee08662cfb0d065dea2d1bd35d287a71dcb39",
+    "baunilha-black-alto.glb": "47dcb5668ad7b762621611669840cdbfc400f456933776fcfa28ec7fc59c2259",
+    "alto-material-0.ktx2": "845b0018921198fec5870a1ad24f7100566d29acc04de8d1e80679697543cedf",
+    "alto-material-1.ktx2": "207b89f6a11226240e53d9adc20afed3975ae2d60cdb232e0fbe4e09915ee52b"
+  }
+}

@@ -81,6 +81,15 @@ em {
   }
 }
 
+:is(a, button, select):focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: default;
+}
+
 /* ---------- tipografia utilitária ---------- */
 .eyebrow {
   font-family: var(--sans);
@@ -340,7 +349,7 @@ em {
   color: var(--silver);
   transition: color 0.4s, background 0.4s;
 }
-.nav__links a:hover {
+.nav__links a:is(:hover, :focus-visible) {
   color: var(--night);
   background: var(--moon);
 }
@@ -391,6 +400,9 @@ em {
   background: rgba(236, 238, 242, 0.08);
   position: relative;
 }
+.nav__burger span {
+  padding-right: 1.75rem;
+}
 .nav__burger i {
   position: absolute;
   left: 12px;
@@ -399,10 +411,10 @@ em {
   background: var(--moon);
   transition: transform 0.5s var(--ease);
 }
-.nav__burger i:first-child { top: 16px; }
-.nav__burger i:last-child { top: 23px; }
-.nav.is-open .nav__burger i:first-child { transform: translateY(3.5px) rotate(45deg); }
-.nav.is-open .nav__burger i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.nav__burger i:first-of-type { top: 16px; }
+.nav__burger i:last-of-type { top: 23px; }
+.nav.is-open .nav__burger i:first-of-type { transform: translateY(3.5px) rotate(45deg); }
+.nav.is-open .nav__burger i:last-of-type { transform: translateY(-3.5px) rotate(-45deg); }
 
 @media (max-width: 900px) {
   .nav {
@@ -438,7 +450,13 @@ em {
     padding: 0.6rem 0.2rem;
     color: var(--moon);
   }
-  .nav__burger { display: block; }
+  .nav__burger {
+    display: block;
+    width: auto;
+    padding: 0 0.65rem;
+    font-size: 0.75rem;
+  }
+  .nav__burger i { left: auto; right: 0.65rem; width: 16px; }
   .nav__sound-label { display: none; }
   .nav__sound { margin-left: auto; }
 }
