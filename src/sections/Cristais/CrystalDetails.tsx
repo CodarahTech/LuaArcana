@@ -68,10 +68,11 @@ function CrystalViewer({ crystal }: { readonly crystal: Cristal }) {
       }
     };
     if (typeof loader.decode === 'function') {
-      void loader.decode().then(finish, finish);
+      void loader.decode().then(finish, () => {
+        // Keep the previously decoded sprite visible if loading or decoding fails.
+      });
     } else {
       loader.onload = finish;
-      loader.onerror = finish;
     }
     return () => {
       cancelled = true;
