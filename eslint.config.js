@@ -10,6 +10,7 @@ export default [
       'dist/**',
       'test-results/**',
       'playwright-report/**',
+      '.github/modernize/**',
       'src/lib/**',
       'src/sections/**/*.js',
       'src/data/{cartas,cristais,fases,produtos}.js',

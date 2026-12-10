@@ -1,0 +1,258 @@
+@use '../../styles/tokens' as *;
+
+.cta {
+  position: relative;
+  height: 120vh;
+  background: $night;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 20%, #fff8, transparent),
+    radial-gradient(1px 1px at 32% 70%, #fff6, transparent),
+    radial-gradient(1.5px 1.5px at 72% 18%, #fffa, transparent),
+    radial-gradient(1px 1px at 88% 46%, #fff6, transparent),
+    radial-gradient(1px 1px at 52% 36%, #fff5, transparent),
+    radial-gradient(1px 1px at 22% 50%, #fff5, transparent),
+    radial-gradient(1.5px 1.5px at 62% 8%, #fff9, transparent),
+    radial-gradient(1px 1px at 8% 82%, #fff5, transparent);
+  opacity: 0.8;
+}
+
+.moon {
+  position: absolute;
+  left: 50%;
+  bottom: -30vmin;
+  width: min(74vmin, 760px);
+  aspect-ratio: 1;
+  margin-left: calc(min(74vmin, 760px) / -2);
+  will-change: transform;
+}
+
+.moon-halo {
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(236 238 242 / 22%),
+    rgb(40 112 151 / 25%) 55%,
+    transparent 75%
+  );
+}
+
+.moon-disk {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(30% 22% at 38% 36%, rgb(126 153 183 / 35%), transparent 70%),
+    radial-gradient(18% 14% at 62% 58%, rgb(126 153 183 / 30%), transparent 70%),
+    radial-gradient(26% 16% at 56% 30%, rgb(126 153 183 / 22%), transparent 70%),
+    radial-gradient(14% 10% at 30% 66%, rgb(126 153 183 / 28%), transparent 70%),
+    radial-gradient(circle at 42% 38%, #fff 0%, #e8edf4 45%, #b7c5d8 80%, #7e99b7 100%);
+  box-shadow:
+    0 0 120px rgb(236 238 242 / 35%),
+    inset -40px -60px 120px rgb(40 112 151 / 45%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .38 0 0 0 0 .5 0 0 0 -1.6 1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: cover;
+    mix-blend-mode: multiply;
+    opacity: 0.2;
+  }
+}
+
+.moon-ring {
+  position: absolute;
+  inset: 4%;
+  border: 1px solid rgb(186 198 214 / 22%);
+  border-radius: 50%;
+}
+
+.content {
+  position: absolute;
+  top: clamp(6.5rem, 13svh, 8.5rem);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  text-align: center;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+}
+
+.title {
+  margin: 0 auto 1.8rem;
+  max-width: 14ch;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 6.2vw, 5.75rem);
+  line-height: 0.98;
+  color: $moon;
+  letter-spacing: -0.005em;
+
+  em {
+    font-style: italic;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Botões sempre opacos: sem transparência e sem animação de opacidade. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 2.2rem;
+  border-radius: 999px;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid $moon;
+  background: $night;
+  color: $moon;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #287097;
+    border-color: $moon;
+    color: $moon;
+  }
+}
+
+/* Primário e secundário com a mesma família; o secundário é claro para diferenciar. */
+.btn-solid {
+  background: $moon;
+  color: $night;
+  border-color: $night;
+
+  &:hover,
+  &:focus-visible {
+    background: $sky;
+    border-color: $night;
+    color: $night;
+  }
+}
+
+.footer {
+  position: relative;
+  background: $night;
+  padding: 4rem clamp(1.25rem, 4vw, 4rem) 2rem;
+  border-top: 1px solid rgb(186 198 214 / 10%);
+}
+
+.ft-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.ft-logo {
+  height: 56px;
+  width: auto;
+}
+
+.ft-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+
+  a {
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: $sky;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 0.3rem;
+
+    span {
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: $sky;
+      margin-left: 0.4rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $moon;
+    }
+  }
+}
+
+.ft-bottom {
+  margin-top: 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: $sky;
+
+  p {
+    margin: 0;
+  }
+
+  em {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: $sky;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    height: auto;
+  }
+
+  .sticky {
+    position: relative;
+    min-height: 100svh;
+    height: auto;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 12svh 0 10svh;
+  }
+
+  .content {
+    position: relative;
+    top: auto;
+  }
+}

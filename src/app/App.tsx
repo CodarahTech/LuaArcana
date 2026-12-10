@@ -11,6 +11,8 @@ import { Tarot } from '../sections/Tarot/Tarot.tsx';
 import { Cristais } from '../sections/Cristais/Cristais.tsx';
 import { Marquee } from '../sections/Marquee/Marquee.tsx';
 import { Cta } from '../sections/Cta/Cta.tsx';
+import { Navbar } from './Navbar';
+import { ScrollMoon } from './ScrollMoon';
 
 export function App() {
   const main = useRef<HTMLElement>(null);
@@ -21,16 +23,8 @@ export function App() {
   return (
     <>
       <Loader />
-      <header>
-        <nav id="menu-principal" className="site-nav" aria-label="Principal">
-          <a href="#topo">Lua Arcana</a>
-          <a href="#rituais">Rituais</a>
-          <a href="#produtos">Produtos</a>
-          <a href="#tarot">Tarot</a>
-          <a href="#cristais">Cristais</a>
-          <a href="#catalogo">Catálogo</a>
-        </nav>
-      </header>
+      <Navbar />
+      <ScrollMoon />
       <main id="topo" ref={main}>
         <Hero />
         <Manifesto />
