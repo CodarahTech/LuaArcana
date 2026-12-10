@@ -11,48 +11,72 @@ const links = [
 ] as const;
 
 const COMPACT_QUERY = '(max-width: 900px)';
-const SETTLE_FRAMES = 8;
-const SETTLE_RETRIES = 4;
+const NAVBAR_GAP = 16;
 
-function anchorOffset(): number {
-  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-  if (Number.isNaN(padding)) {
-    return 0;
-  }
-  return padding;
+function waitForFrame(): Promise<void> {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => resolve());
+  });
 }
 
-/**
- * Seções fixadas (pin) e imagens preguiçosas mudam a altura da página durante a rolagem
- * suave. Depois que a rolagem para, mede o alvo de novo e corrige o que faltou.
- */
-function settleOnTarget(target: HTMLElement) {
-  let retries = 0;
-  let last = -1;
-  let stable = 0;
+function scrollInstantly(target: HTMLElement, header: HTMLElement) {
+  let top = target.getBoundingClientRect().top + window.scrollY;
+  if (target.dataset.navOffset === 'trigger-end') {
+    top = target.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+  } else {
+    const offset = header.getBoundingClientRect().bottom + NAVBAR_GAP;
+    top -= offset;
+  }
+  window.scrollTo({ top, behavior: 'instant' });
+}
 
-  function frame() {
-    const current = window.scrollY;
-    if (Math.abs(current - last) < 0.5) {
-      stable += 1;
-    } else {
-      stable = 0;
-    }
-    last = current;
-    if (stable < SETTLE_FRAMES) {
-      requestAnimationFrame(frame);
-      return;
-    }
-    const delta = target.getBoundingClientRect().top - anchorOffset();
-    if (Math.abs(delta) > 2 && retries < SETTLE_RETRIES) {
-      retries += 1;
-      stable = 0;
-      window.scrollTo({ top: current + delta, behavior: 'instant' });
-      requestAnimationFrame(frame);
-    }
+async function scrollToSection(target: HTMLElement, header: HTMLElement): Promise<void> {
+  await waitForFrame();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    scrollInstantly(target, header);
+    return;
   }
 
-  requestAnimationFrame(frame);
+  const { getLenis, ScrollTrigger } = await import('../hooks/startMotion');
+  ScrollTrigger.refresh();
+  const lenis = getLenis();
+  let sectionRestingPosition: number | null = null;
+  for (const trigger of ScrollTrigger.getAll()) {
+    if (trigger.trigger !== target) {
+      continue;
+    }
+    if (target.dataset.navOffset === 'trigger-end') {
+      if (trigger.vars.end === 'bottom bottom' && trigger.vars.scrub) {
+        sectionRestingPosition = trigger.end;
+        break;
+      }
+      continue;
+    }
+    if (trigger.vars.pin || trigger.vars.scrub) {
+      if (sectionRestingPosition === null || trigger.end > sectionRestingPosition) {
+        sectionRestingPosition = trigger.end;
+      }
+    }
+  }
+  if (target.dataset.navOffset === 'trigger-end' && sectionRestingPosition === null) {
+    sectionRestingPosition = target.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+  }
+  if (!lenis) {
+    scrollInstantly(target, header);
+    return;
+  }
+  if (sectionRestingPosition !== null) {
+    lenis.scrollTo(sectionRestingPosition, { duration: 1.2, lock: true });
+    return;
+  }
+
+  let scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  if (Number.isNaN(scrollPadding)) {
+    scrollPadding = 0;
+  }
+  const offset = scrollPadding - header.getBoundingClientRect().bottom - NAVBAR_GAP;
+  lenis.scrollTo(target, { offset, duration: 1.2, lock: true });
 }
 
 function useDrawer(toggle: React.RefObject<HTMLButtonElement | null>) {
@@ -134,24 +158,68 @@ function SoundButton({ on, onClick }: { readonly on: boolean; readonly onClick: 
   );
 }
 
+function useHistoryNavigation(
+  header: React.RefObject<HTMLElement | null>,
+  setOpen: (open: boolean) => void,
+) {
+  useEffect(() => {
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    let initialFrame = 0;
+
+    function scrollToHistoryTarget() {
+      const targetId = window.location.hash.slice(1) || 'topo';
+      const target = document.getElementById(targetId) ?? document.getElementById('topo');
+      const currentHeader = header.current;
+      if (!target || !currentHeader) {
+        return;
+      }
+      setOpen(false);
+      void scrollToSection(target, currentHeader);
+    }
+
+    window.addEventListener('popstate', scrollToHistoryTarget);
+    if (window.location.hash) {
+      initialFrame = window.requestAnimationFrame(scrollToHistoryTarget);
+    }
+
+    return () => {
+      if (initialFrame !== 0) {
+        window.cancelAnimationFrame(initialFrame);
+      }
+      window.removeEventListener('popstate', scrollToHistoryTarget);
+      window.history.scrollRestoration = previousRestoration;
+    };
+  }, [header, setOpen]);
+}
+
 export function Navbar() {
+  const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
   const { open, setOpen, compact } = useDrawer(toggle);
   const { on, toggleSound } = useSound();
+  useHistoryNavigation(header, setOpen);
 
   function onAnchor(event: MouseEvent<HTMLAnchorElement>) {
-    const hash = event.currentTarget.getAttribute('href');
-    let target: HTMLElement | null = null;
-    if (hash) {
-      target = document.querySelector<HTMLElement>(hash);
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
     }
+    const hash = event.currentTarget.hash;
+    const target = document.getElementById(hash.slice(1));
+    const headerElement = header.current;
+    if (!target || !headerElement) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
     setOpen(false);
-    if (target) {
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-      settleOnTarget(target);
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, '', hash);
     }
+    void scrollToSection(target, headerElement);
   }
 
   function onToggle() {
@@ -170,35 +238,16 @@ export function Navbar() {
   }
 
   return (
-    <header className={styles.header} data-open={open}>
-      <a className={styles.logo} href="#topo" aria-label="Lua Arcana, voltar ao topo">
+    <header ref={header} className={styles.header} data-open={open}>
+      <a className={styles.logo} href="#topo" aria-label="Lua Arcana, voltar ao topo" onClick={onAnchor}>
         <img src={logoHorizontalClara} alt="" width="160" height="39" />
       </a>
-      <nav
-        ref={menu}
-        id="menu-principal"
-        className={styles.links}
-        aria-label="Principal"
-        inert={compact && !open}
-      >
-        {links.map(([href, label]) => (
-          <a key={href} href={href} onClick={onAnchor}>
-            {label}
-          </a>
-        ))}
-        <a className={styles.catalogo} href="#catalogo" onClick={onAnchor}>
-          Catálogo
-        </a>
+      <nav ref={menu} id="menu-principal" className={styles.links} aria-label="Principal" inert={compact && !open}>
+        {links.map(([href, label]) => <a key={href} href={href} onClick={onAnchor}>{label}</a>)}
+        <a className={styles.catalogo} href="#catalogo" onClick={onAnchor}>Catálogo</a>
       </nav>
       <SoundButton on={on} onClick={toggleSound} />
-      <button
-        ref={toggle}
-        type="button"
-        className={styles.burger}
-        aria-expanded={open}
-        aria-controls="menu-principal"
-        onClick={onToggle}
-      >
+      <button ref={toggle} type="button" className={styles.burger} aria-expanded={open} aria-controls="menu-principal" onClick={onToggle}>
         {toggleLabel}
       </button>
     </header>

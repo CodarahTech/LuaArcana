@@ -140,7 +140,13 @@ export function Cta() {
 
   return (
     <>
-      <section id="catalogo" ref={ctaRef} className={styles.cta} aria-labelledby="catalogo-titulo">
+      <section
+        id="catalogo"
+        ref={ctaRef}
+        className={styles.cta}
+        aria-labelledby="catalogo-titulo"
+        data-nav-offset="trigger-end"
+      >
         <div className={styles.sticky}>
           <div className={styles.stars} aria-hidden="true" />
           <div ref={moonRef} className={moonClassName} data-cta-tier={tier} aria-hidden="true">
