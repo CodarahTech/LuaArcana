@@ -1,6 +1,6 @@
 import { URL } from 'node:url';
 import { existsSync } from 'node:fs';
-const groups = ['hero', 'produtos', 'tarot', 'cristais', 'audio'];
+const groups = ['hero', 'produtos', 'tarot', 'cristais', 'audio', 'referencia-2c', 'catalogo'];
 const group = process.argv[2];
 if (group && !groups.includes(group)) {
   throw new Error('Grupo desconhecido. Use: ' + groups.join(', '));
