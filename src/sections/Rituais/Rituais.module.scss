@@ -54,13 +54,11 @@
   min-width: 0;
 }
 
-.panels,
-.products {
+.panels {
   display: grid;
 }
 
-.panel,
-.card {
+.panel {
   grid-area: 1 / 1;
   visibility: hidden;
 
@@ -162,16 +160,29 @@
 }
 
 .card-art {
+  position: relative;
   display: grid;
-  height: clamp(5rem, 16vh, 10rem);
+  min-width: 0;
+  height: clamp(11rem, 31vh, 18rem);
+  overflow: hidden;
   place-items: center;
+}
 
-  svg {
-    display: block;
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-  }
+.card-scene,
+.card-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-art:has(canvas) .card-photo {
+  visibility: hidden;
 }
 
 .card-meta {
@@ -308,13 +319,13 @@
 
   .card {
     grid-template-rows: auto;
-    grid-template-columns: 3.75rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     padding: 0.32rem 0.55rem;
   }
 
   .card-art {
-    height: 4.1rem;
+    height: clamp(7rem, 18vh, 10rem);
   }
 
   .tick {
@@ -333,7 +344,7 @@
   }
 
   .card-art {
-    height: 3.15rem;
+    height: 6.15rem;
   }
 }
 

@@ -1,3 +1,7 @@
+import { catalogo } from './catalogo.js';
+
+export type RitualProduct = (typeof catalogo)[number];
+
 export interface FaseRitual {
   readonly id: 'nova' | 'crescente' | 'cheia' | 'minguante';
   readonly nome: string;
@@ -5,21 +9,18 @@ export interface FaseRitual {
   readonly intencao: string;
   readonly texto: string;
   readonly ritual: string;
-  readonly incenso: string;
-  readonly incensoNome: string;
-  readonly incensoNotas: readonly string[];
-  readonly cor: string;
-  readonly whatsappUrl: string;
+  readonly incenso: RitualProduct;
 }
 
-const WHATSAPP = '556892627164';
-
-function buildWhatsAppUrl(incensoNome: string, faseNome: string): string {
-  const mensagem = `Olá! Quero o incenso ${incensoNome} para o ritual da ${faseNome}.`;
-  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+function produto(slug: string): RitualProduct {
+  const registro = catalogo.find((item) => item.slug === slug);
+  if (!registro) {
+    throw new Error('SKU de Rituais indisponível: ' + slug);
+  }
+  return registro;
 }
 
-// Rituais por fase da lua. `incenso` aponta para o slug estável do catálogo.
+// Pareamentos propostos pelo Maestro, pendentes de aprovação do cliente.
 export const fases: readonly FaseRitual[] = [
   {
     id: 'nova',
@@ -28,11 +29,7 @@ export const fases: readonly FaseRitual[] = [
     intencao: 'Começos',
     texto: 'O céu escuro é terra fértil. Escreva o que deseja plantar e acenda em silêncio.',
     ritual: 'Escreva 3 intenções · acenda · guarde o papel',
-    incenso: 'salvia-branca',
-    incensoNome: 'Sálvia Branca',
-    incensoNotas: ['sálvia', 'alecrim', 'cedro'],
-    cor: '#C9D3C2',
-    whatsappUrl: buildWhatsAppUrl('Sálvia Branca', 'Lua Nova'),
+    incenso: produto('salvia-e-roma'),
   },
   {
     id: 'crescente',
@@ -41,11 +38,7 @@ export const fases: readonly FaseRitual[] = [
     intencao: 'Expansão',
     texto: 'O que foi plantado ganha força. Mova o corpo, abra a janela, deixe a fumaça subir.',
     ritual: 'Uma ação pequena por dia · incenso pela manhã',
-    incenso: 'palo-santo',
-    incensoNome: 'Palo Santo',
-    incensoNotas: ['palo santo', 'baunilha', 'resina'],
-    cor: '#B98A5E',
-    whatsappUrl: buildWhatsAppUrl('Palo Santo', 'Crescente'),
+    incenso: produto('laranja-e-cravo'),
   },
   {
     id: 'cheia',
@@ -53,12 +46,8 @@ export const fases: readonly FaseRitual[] = [
     fase: 0.5,
     intencao: 'Gratidão',
     texto: 'Tudo fica visível. Agradeça o que floresceu e deixe a luz entrar pela casa toda.',
-    ritual: 'Lista de gratidão · cristais na janela · olíbano',
-    incenso: 'olibano',
-    incensoNome: 'Olíbano',
-    incensoNotas: ['olíbano', 'limão', 'incenso'],
-    cor: '#D8C08E',
-    whatsappUrl: buildWhatsAppUrl('Olíbano', 'Lua Cheia'),
+    ritual: 'Lista de gratidão · cristais na janela · acenda',
+    incenso: produto('rosas-e-sandalo'),
   },
   {
     id: 'minguante',
@@ -67,10 +56,6 @@ export const fases: readonly FaseRitual[] = [
     intencao: 'Limpeza',
     texto: 'Hora de soltar. A fumaça leva o que pesa: hábitos, palavras, cantos esquecidos.',
     ritual: 'Defume os cantos · abra as portas · deixe ir',
-    incenso: 'arruda',
-    incensoNome: 'Arruda',
-    incensoNotas: ['arruda', 'guiné', 'eucalipto'],
-    cor: '#6E8B6A',
-    whatsappUrl: buildWhatsAppUrl('Arruda', 'Minguante'),
+    incenso: produto('turmalina-negra'),
   },
 ];

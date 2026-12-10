@@ -72,39 +72,29 @@ export function SuggestedIncenseList({
   readonly fases: readonly FaseRitual[];
   readonly activeIndex: number;
 }) {
+  const product = fases[activeIndex]?.incenso;
+  if (!product) {
+    return null;
+  }
+
   return (
     <div className={styles.product}>
       <p className={styles.suggest}>Incenso sugerido</p>
-      <div className={styles.products}>
-        {fases.map((fase, index) => {
-          const active = index === activeIndex;
-          let tabIndex = -1;
-          if (active) {
-            tabIndex = 0;
-          }
-          return (
-            <a
-              key={fase.id}
-              className={styles.card}
-              data-active={active}
-              href={fase.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={tabIndex}
-              aria-hidden={!active}
-            >
-              <div className={styles['card-art']}>
-                <IncenseArt color={fase.cor} />
-              </div>
-              <div className={styles['card-meta']}>
-                <strong>{fase.incensoNome}</strong>
-                <span>{fase.incensoNotas.join(' · ')}</span>
-                <span className={styles.cta}>Pedir no WhatsApp</span>
-              </div>
-            </a>
-          );
-        })}
-      </div>
+      <a
+        className={styles.card}
+        aria-label={product.nome + ', ' + product.preco + '. Pedir no WhatsApp'}
+        data-incense-card
+        href={product.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <IncenseArt product={product} />
+        <div className={styles['card-meta']}>
+          <strong>{product.nome}</strong>
+          <span>{product.preco}</span>
+          <span className={styles.cta}>Pedir no WhatsApp</span>
+        </div>
+      </a>
     </div>
   );
 }

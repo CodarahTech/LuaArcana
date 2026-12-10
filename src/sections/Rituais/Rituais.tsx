@@ -48,7 +48,7 @@ export function Rituais() {
       </div>
       <div className={styles.sticky}>
         <div ref={lightRef} className={styles.bg} />
-        <h2 id="rituais-titulo" className={styles.title}>
+        <h2 id="rituais-titulo" className={styles.title} data-reveal="lines">
           Cada fase pede <em>um ritual.</em>
         </h2>
         <div className={styles.grid}>

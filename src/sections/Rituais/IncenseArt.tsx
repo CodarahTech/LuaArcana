@@ -1,62 +1,46 @@
-import { useId } from 'react';
+import { useRef } from 'react';
+import type { RitualProduct } from '../../data/fases';
+import { useThreeHost } from '../../hooks/useThreeHost';
+import type { LoadScene } from '../../three/hostTypes';
+import styles from './Rituais.module.scss';
 
-const STICK_ANGLES = [-22, -11, 0, 11, 22] as const;
+const photos = import.meta.glob<string>(
+  '../../assets/generated/catalogo/{salvia-e-roma,laranja-e-cravo,rosas-e-sandalo,turmalina-negra}.{avif,webp}',
+  { eager: true, import: 'default', query: '?url' },
+);
 
-export function IncenseArt({ color }: { readonly color: string }) {
-  const gradId = useId();
+const loadScene: LoadScene = async () =>
+  (await import('../../three/incenso/createRitualScene')).createRitualScene;
+
+export function IncenseArt({ product }: { readonly product: RitualProduct }) {
+  const host = useRef<HTMLDivElement>(null);
+  useThreeHost(host, { load: loadScene });
+  let observedHost;
+  if (typeof IntersectionObserver === 'function' && typeof ResizeObserver === 'function') {
+    observedHost = host;
+  }
+  const { arquivos, dimensoes, slug } = product;
+  const path = '../../assets/generated/catalogo/';
 
   return (
-    <svg viewBox="0 0 300 400" aria-hidden="true">
-      <defs>
-        <linearGradient id={gradId} x1="0" x2="1">
-          <stop offset="0" stopColor={color} stopOpacity="0.45" />
-          <stop offset="0.45" stopColor={color} />
-          <stop offset="1" stopColor={color} stopOpacity="0.35" />
-        </linearGradient>
-      </defs>
-      {STICK_ANGLES.map((angle, index) => {
-        const len = 300 - Math.abs(angle) * 1.6;
-        let tipColor = color;
-        if (index === 2) {
-          tipColor = '#E8A25C';
-        }
-        return (
-          <g key={angle} transform={`rotate(${angle * 0.45} 150 360)`}>
-            <rect
-              x="147"
-              y={360 - len}
-              width="6"
-              height={len - 70}
-              rx="3"
-              fill={`url(#${gradId})`}
-            />
-            <rect x="148.5" y={360 - 72} width="3" height="74" fill="#C9A170" />
-            <circle cx="150" cy={360 - len} r="3.2" fill={tipColor} />
-          </g>
-        );
-      })}
-      <rect x="118" y="250" width="64" height="34" rx="2" fill="#ECEEF2" />
-      <rect
-        x="118"
-        y="250"
-        width="64"
-        height="34"
-        rx="2"
-        fill="none"
-        stroke={color}
-        strokeWidth="0.8"
+    <div className={styles['card-art']} aria-hidden="true">
+      <picture className={styles['card-photo']}>
+        <source type="image/avif" srcSet={photos[path + arquivos.avif]} />
+        <img
+          src={photos[path + arquivos.webp]}
+          alt=""
+          width={dimensoes.largura}
+          height={dimensoes.altura}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <div
+        ref={observedHost}
+        data-incense-host
+        data-product={slug}
+        className={styles['card-scene']}
       />
-      <text
-        x="150"
-        y="271"
-        textAnchor="middle"
-        fontFamily="Cormorant Garamond, Georgia, serif"
-        fontSize="7"
-        letterSpacing="2"
-        fill="#231F20"
-      >
-        LUA ARCANA
-      </text>
-    </svg>
+    </div>
   );
 }
