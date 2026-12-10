@@ -132,18 +132,39 @@ function setupManifestoMotion(
 
   const context = gsap.context(() => {
     const split = SplitText.create(textEl, { type: 'words', wordsClass: styles.word });
-    gsap.set(split.words, { opacity: 0.15 });
+    gsap.set(split.words, { opacity: 0.35 });
     gsap.to(split.words, {
       opacity: 1,
       stagger: 0.1,
       ease: 'none',
-      scrollTrigger: { trigger: textEl, start: 'top 78%', end: 'bottom 42%', scrub: true },
+      scrollTrigger: { trigger: textEl, start: 'top 78%', end: 'bottom 58%', scrub: true },
     });
     gsap.to(textEl.querySelectorAll('em'), {
       color: '#ffffff',
-      textShadow: '0 0 30px rgba(40,112,151,.8)',
-      scrollTrigger: { trigger: textEl, start: 'bottom 60%', end: 'bottom 40%', scrub: true },
+      scrollTrigger: { trigger: textEl, start: 'bottom 68%', end: 'bottom 48%', scrub: true },
     });
+
+    const statEls = root.querySelectorAll<HTMLElement>('[data-stat-to]');
+    for (const el of statEls) {
+      const target = Number.parseFloat(el.dataset.statTo ?? '0');
+      const suffix = el.dataset.suffix ?? '';
+      const counter = { value: 0 };
+      gsap.to(counter, {
+        value: target,
+        duration: 0.6,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+        onStart() {
+          el.textContent = `0${suffix}`;
+        },
+        onUpdate() {
+          el.textContent = `${Math.round(counter.value)}${suffix}`;
+        },
+        onComplete() {
+          el.textContent = `${target}${suffix}`;
+        },
+      });
+    }
   }, root);
 
   const stopAsh = startAshCanvas(root, canvas, mobile);
@@ -177,7 +198,7 @@ export function Manifesto() {
     >
       <canvas ref={canvasRef} className={styles.ash} aria-hidden="true" />
       <div className={styles.inner}>
-        <h2 id="manifesto-titulo" className={styles.eyebrow}>
+        <h2 id="manifesto-titulo" className={styles['sr-only']}>
           Manifesto
         </h2>
         <p ref={textRef} className={styles.text}>
@@ -186,15 +207,15 @@ export function Manifesto() {
         </p>
         <div className={styles.stats}>
           <div>
-            <strong data-count-to="4">4</strong>
+            <strong data-stat-to="4">4</strong>
             <span>fases, quatro rituais</span>
           </div>
           <div>
-            <strong data-count-to="28">28</strong>
+            <strong data-stat-to="28">28</strong>
             <span>dias de um ciclo lunar</span>
           </div>
           <div>
-            <strong data-count-to="100" data-suffix="%">
+            <strong data-stat-to="100" data-suffix="%">
               100%
             </strong>
             <span>feito à mão, com calma</span>

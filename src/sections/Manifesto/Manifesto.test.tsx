@@ -17,9 +17,9 @@ describe('Manifesto', () => {
 
     const { container } = render(<Manifesto />);
 
-    const c4 = container.querySelector('[data-count-to="4"]');
-    const c28 = container.querySelector('[data-count-to="28"]');
-    const c100 = container.querySelector('[data-count-to="100"]');
+    const c4 = container.querySelector('[data-stat-to="4"]');
+    const c28 = container.querySelector('[data-stat-to="28"]');
+    const c100 = container.querySelector('[data-stat-to="100"]');
 
     expect(c4?.textContent).toBe('4');
     expect(c28?.textContent).toBe('28');

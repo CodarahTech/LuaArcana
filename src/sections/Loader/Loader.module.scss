@@ -45,9 +45,9 @@
 .label {
   margin: 0;
   font-family: Montserrat, system-ui, sans-serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: $sky;
 }
 
@@ -76,8 +76,8 @@
   background: rgb(236 238 242 / 8%);
   color: $moon;
   font-family: Montserrat, system-ui, sans-serif;
-  font-size: 0.64rem;
-  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -160,7 +160,7 @@
   .loader {
     left: 1rem;
     right: 1rem;
-    bottom: 1rem;
+    bottom: 4.25rem;
     max-width: none;
   }
 }

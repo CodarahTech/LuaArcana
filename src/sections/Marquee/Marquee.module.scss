@@ -2,7 +2,7 @@
 
 .marquee {
   position: relative;
-  padding: clamp(4rem, 10vh, 7rem) 0;
+  padding: clamp(1.75rem, 4.5vh, 3rem) 0;
   background: $night;
   overflow: hidden;
   border-top: 1px solid rgb(186 198 214 / 8%);
@@ -40,8 +40,8 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(3rem, 9vw, 8.5rem);
-  line-height: 1.1;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.08;
   padding: 0 0.3em;
   color: $moon;
 }
@@ -52,18 +52,12 @@
   font-style: normal;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: clamp(2.4rem, 7vw, 6.6rem);
-}
-
-.item-gradient {
-  background: linear-gradient(100deg, #287097 0%, #7e99b7 35%, #eceef2 75%, #fff 100%);
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(1.85rem, 4.2vw, 3.8rem);
 }
 
 .star {
-  font-size: clamp(1.2rem, 2.6vw, 2.4rem);
-  color: #e8a25c;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: rgb(186 198 214 / 50%);
   padding: 0 0.4em;
-  text-shadow: 0 0 20px rgb(232 162 92 / 70%);
+  text-shadow: none;
 }

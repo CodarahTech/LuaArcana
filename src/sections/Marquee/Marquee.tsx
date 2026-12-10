@@ -17,15 +17,12 @@ const AROMAS = [
 interface TrackItemProps {
   readonly aroma: string;
   readonly outline: boolean;
-  readonly gradient: boolean;
 }
 
-function TrackItem({ aroma, outline, gradient }: TrackItemProps) {
+function TrackItem({ aroma, outline }: TrackItemProps) {
   let itemClass = styles.item;
   if (outline) {
     itemClass = `${styles.item} ${styles['item-outline']}`;
-  } else if (gradient) {
-    itemClass = `${styles.item} ${styles['item-gradient']}`;
   }
   return (
     <>
@@ -37,27 +34,16 @@ function TrackItem({ aroma, outline, gradient }: TrackItemProps) {
 
 interface TrackListProps {
   readonly offset: number;
-  readonly gradient: boolean;
 }
 
-function TrackList({ offset, gradient }: TrackListProps) {
+function TrackList({ offset }: TrackListProps) {
   return (
     <>
       {AROMAS.map((aroma, index) => (
-        <TrackItem
-          key={`a-${aroma}`}
-          aroma={aroma}
-          outline={(index + offset) % 2 === 1}
-          gradient={gradient}
-        />
+        <TrackItem key={`a-${aroma}`} aroma={aroma} outline={(index + offset) % 2 === 1} />
       ))}
       {AROMAS.map((aroma, index) => (
-        <TrackItem
-          key={`b-${aroma}`}
-          aroma={aroma}
-          outline={(index + offset) % 2 === 1}
-          gradient={gradient}
-        />
+        <TrackItem key={`b-${aroma}`} aroma={aroma} outline={(index + offset) % 2 === 1} />
       ))}
     </>
   );
@@ -164,12 +150,12 @@ export function Marquee() {
       </h2>
       <div className={styles.row} aria-hidden="true">
         <div ref={trackARef} className={styles.track}>
-          <TrackList offset={0} gradient={false} />
+          <TrackList offset={0} />
         </div>
       </div>
       <div className={`${styles.row} ${styles['row-second']}`} aria-hidden="true">
         <div ref={trackBRef} className={styles.track}>
-          <TrackList offset={1} gradient />
+          <TrackList offset={1} />
         </div>
       </div>
     </section>
