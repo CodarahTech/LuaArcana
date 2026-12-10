@@ -48,7 +48,7 @@ export function buildStageLayout(count = STAGE_CARD_COUNT): readonly CardSlotLay
     }
     slots.push({
       ax: Math.cos(angle) * (0.36 + (i % 2) * 0.08),
-      ay: Math.sin(angle) * (0.3 + ((i + 1) % 2) * 0.06),
+      ay: Math.sin(angle),
       z,
       ry: -40 + seededUnit(i + 1) * 80 + flipOffset,
       rz: -14 + seededUnit(i + 21) * 28,
@@ -62,13 +62,22 @@ export function cardHomeTransform(layout: readonly CardSlotLayout[], index: numb
   if (!slot) {
     return { x: 0, y: 0, z: 0, rotationX: 0, rotationZ: 0, opacity: 1, scale: 1 };
   }
+  const mobile = isMobileViewport();
   let sx = 1;
-  if (isMobileViewport()) {
-    sx = 0.9;
+  let band = 0.36;
+  if (slot.ay > 0) {
+    band = 0.31;
   }
+  if (mobile) {
+    sx = 0.9;
+    band = 0.24;
+  }
+  // Match the scene perspective so rear cards cannot drift into the title.
+  const depthCompensation = 1 - slot.z / 1400;
+  const y = Math.sign(slot.ay) * (band + Math.abs(slot.ay) * 0.045);
   return {
     x: slot.ax * window.innerWidth * sx,
-    y: slot.ay * window.innerHeight,
+    y: y * window.innerHeight * depthCompensation,
     z: slot.z,
     rotationX: 0,
     rotationZ: slot.rz,

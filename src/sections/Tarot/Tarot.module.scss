@@ -73,7 +73,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid #e8a25c;
+    outline: 2px solid $moon;
     outline-offset: 6px;
     border-radius: 10px;
   }
@@ -98,7 +98,7 @@
 
 .card:not(:disabled):is(:hover, :focus-visible) .face {
   box-shadow:
-    0 0 0 2px #e8a25c,
+    0 0 0 2px $sky,
     0 18px 36px rgb(0 0 0 / 50%);
 }
 
