@@ -54,6 +54,55 @@ test('exibe opt-in de áudio no Loader e aciona play apenas ao escolher entrar c
 
   fireEvent.click(soundButton);
   expect(playSpy).toHaveBeenCalledTimes(1);
+
+  const toggle = await waitFor(() => screen.getByRole('button', { name: 'Ativar som ambiente' }));
+  expect(toggle.getAttribute('aria-pressed')).toBe('true');
+  expect(screen.queryByRole('button', { name: /Entrar em silêncio/i })).toBeNull();
+});
+
+test('colapsa para o botão de som ao sair do Hero sem escolher', async () => {
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener() {},
+    removeEventListener() {},
+  }));
+
+  let ioCallback: IntersectionObserverCallback | undefined;
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(cb: IntersectionObserverCallback) {
+        ioCallback = cb;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+
+  const hero = document.createElement('section');
+  hero.id = 'hero';
+  document.body.appendChild(hero);
+
+  try {
+    render(<Loader />);
+    expect(screen.getByRole('button', { name: /Entrar com som/i })).toBeTruthy();
+
+    ioCallback?.(
+      [
+        {
+          isIntersecting: false,
+          boundingClientRect: { bottom: -10 } as DOMRectReadOnly,
+        } as IntersectionObserverEntry,
+      ],
+      {} as IntersectionObserver,
+    );
+
+    const toggle = await waitFor(() => screen.getByRole('button', { name: 'Ativar som ambiente' }));
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.queryByRole('button', { name: /Entrar com som/i })).toBeNull();
+  } finally {
+    hero.remove();
+  }
 });
 
 test('entra em silêncio sem acionar áudio quando o usuário escolhe silêncio', async () => {

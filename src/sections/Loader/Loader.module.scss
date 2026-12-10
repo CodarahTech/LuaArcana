@@ -156,17 +156,70 @@
   }
 }
 
+.sound-toggle {
+  position: fixed;
+  top: calc(50% + 2.6rem);
+  right: clamp(0.9rem, 2vw, 1.8rem);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  padding: 0.35rem;
+  border: 1px solid rgb(186 198 214 / 32%);
+  border-radius: 50%;
+  background: rgb(10 12 20 / 84%);
+  color: $sky;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $moon;
+    color: $moon;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: $moon;
+    background: rgb(40 112 151 / 28%);
+    color: $moon;
+  }
+}
+
+.toggle-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
 @media (max-width: 640px) {
   .loader {
-    left: 1rem;
-    right: 1rem;
-    bottom: 4.25rem;
+    inset: auto 1rem 4.25rem;
     max-width: none;
+    padding: 0.75rem 1rem;
+  }
+
+  .sound-toggle {
+    inset: auto auto 0.75rem 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-enter {
+  .btn-enter,
+  .sound-toggle {
     transition: none;
   }
 

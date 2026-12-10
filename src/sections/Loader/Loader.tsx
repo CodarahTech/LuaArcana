@@ -65,6 +65,48 @@ function LoaderStage({ disabled, onEnter }: LoaderStageProps) {
   );
 }
 
+function SoundToggle({
+  playing,
+  onToggle,
+}: {
+  readonly playing: boolean;
+  readonly onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className={styles['sound-toggle']}
+      aria-label="Ativar som ambiente"
+      aria-pressed={playing}
+      title="Ativar som ambiente"
+      onClick={onToggle}
+    >
+      <span className={styles['toggle-ring']} aria-hidden="true">
+        <OrganicMoonRing gradient strokeScale={1.2} />
+      </span>
+    </button>
+  );
+}
+
+function observeHeroExit(onLeaveHero: () => void): () => void {
+  const hero = document.getElementById('hero');
+  if (!hero || typeof IntersectionObserver !== 'function') {
+    return () => {};
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting && entry.boundingClientRect.bottom <= 0) {
+          onLeaveHero();
+        }
+      }
+    },
+    { threshold: 0 },
+  );
+  observer.observe(hero);
+  return () => observer.disconnect();
+}
+
 export function Loader() {
   const shouldShowInitial = useSyncExternalStore(
     subscribeNoop,
@@ -72,18 +114,28 @@ export function Loader() {
     getServerShouldShow,
   );
   const [dismissed, setDismissed] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [entering, setEntering] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const exitCleanupRef = useRef<(() => void) | null>(null);
 
-  const visible = shouldShowInitial && !dismissed;
+  const showPanel = shouldShowInitial && !dismissed && !collapsed;
+  const showToggle = shouldShowInitial && (dismissed || collapsed);
 
   useEffect(() => {
-    if (!visible || !rootRef.current) {
+    if (!showPanel || !rootRef.current) {
       return;
     }
     return startIntroTimeline(rootRef.current, () => {});
-  }, [visible]);
+  }, [showPanel]);
+
+  useEffect(() => {
+    if (!showPanel) {
+      return;
+    }
+    return observeHeroExit(() => setCollapsed(true));
+  }, [showPanel]);
 
   useEffect(() => {
     return () => {
@@ -98,6 +150,7 @@ export function Loader() {
     }
     setEntering(true);
     if (withSound) {
+      setSoundOn(true);
       void getAmbient().play();
     }
     requestHeroGyro();
@@ -117,7 +170,22 @@ export function Loader() {
     );
   }
 
-  if (!visible) {
+  function handleToggleSound() {
+    const ambient = getAmbient();
+    if (soundOn) {
+      ambient.pause();
+      setSoundOn(false);
+      return;
+    }
+    setSoundOn(true);
+    void ambient.play();
+  }
+
+  if (showToggle) {
+    return <SoundToggle playing={soundOn} onToggle={handleToggleSound} />;
+  }
+
+  if (!showPanel) {
     return null;
   }
 
