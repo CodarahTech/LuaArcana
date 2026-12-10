@@ -1,4 +1,5 @@
 @use '../../styles/tokens' as *;
+@use './heroBackdrop';
 
 .hero {
   position: relative;
@@ -11,60 +12,6 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
-}
-
-.poster {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 63% center;
-  transition: opacity 0.5s ease;
-
-  @media (orientation: portrait) {
-    object-position: center;
-  }
-}
-
-.canvas-host {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-
-  canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-}
-
-.sticky:has(canvas) .poster {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hero-static .canvas-host {
-  background:
-    radial-gradient(circle closest-side at 50% 38%, $sky 39%, #5c7592 40%, transparent 75%),
-    linear-gradient(165deg, #121831, $night);
-}
-
-.vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(5 6 12 / 75%) 100%),
-    linear-gradient(
-      to bottom,
-      rgb(10 12 20 / 35%),
-      transparent 18%,
-      transparent 75%,
-      rgb(10 12 20 / 60%)
-    );
 }
 
 .content {
@@ -200,24 +147,6 @@
   color: #7e99b7;
 }
 
-.eclipse {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 280vmax;
-  height: 280vmax;
-  margin: -140vmax 0 0 -140vmax;
-  border-radius: 50%;
-  background: $night;
-  box-shadow:
-    0 0 0 1px rgb(186 198 214 / 50%),
-    0 0 60px 12px rgb(40 112 151 / 45%),
-    0 0 180px 60px rgb(126 153 183 / 15%);
-  transform: scale(0);
-  pointer-events: none;
-  visibility: hidden;
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -268,8 +197,7 @@
     animation: none;
   }
 
-  .hint,
-  .eclipse {
+  .hint {
     display: none;
   }
 }

@@ -5,7 +5,10 @@ import { HERO_COLORS } from './sky';
 
 export const HERO_WATER_Y = -1.28;
 
-export function createWaterMirror(uTime: THREE.IUniform<number>): Reflector {
+export function createWaterMirror(
+  uTime: THREE.IUniform<number>,
+  uExposure: THREE.IUniform<number>,
+): Reflector {
   const waterShader = {
     name: 'LuaWater',
     uniforms: {
@@ -13,6 +16,7 @@ export function createWaterMirror(uTime: THREE.IUniform<number>): Reflector {
       tDiffuse: { value: null },
       textureMatrix: { value: null },
       uTime: { value: 0 },
+      uExposure: { value: 1 },
     },
     vertexShader: /* glsl */ `
       uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vWorld;
@@ -25,6 +29,7 @@ export function createWaterMirror(uTime: THREE.IUniform<number>): Reflector {
     fragmentShader: /* glsl */ `
       ${glslNoise}
       uniform sampler2D tDiffuse; uniform vec3 color; uniform float uTime;
+      uniform float uExposure;
       varying vec4 vUv; varying vec3 vWorld;
       void main(){
         vec2 w = vWorld.xz;
@@ -40,7 +45,7 @@ export function createWaterMirror(uTime: THREE.IUniform<number>): Reflector {
         vec3 col = base + refl * color * (0.25 + 0.55 * fres);
         col += vec3(0.5, 0.6, 0.75) * smoothstep(0.62, 0.9, n2) * 0.05 * fres;
         col *= smoothstep(0.0, 6.0, dist);
-        gl_FragColor = vec4(col, 1.0);
+        gl_FragColor = vec4(col * uExposure, 1.0);
       }
     `,
   };
@@ -57,6 +62,7 @@ export function createWaterMirror(uTime: THREE.IUniform<number>): Reflector {
   mirror.position.y = HERO_WATER_Y;
   const mat = mirror.material as THREE.ShaderMaterial;
   mat.uniforms.uTime = uTime;
+  mat.uniforms.uExposure = uExposure;
   return mirror;
 }
 
@@ -70,6 +76,7 @@ const MIST_PLANES = [
 export function createMistPlanes(
   uTime: THREE.IUniform<number>,
   uIntro: THREE.IUniform<number>,
+  uExposure: THREE.IUniform<number>,
 ): THREE.Mesh[] {
   return MIST_PLANES.map(([z, hgt, alpha, speed, scale, width]) => {
     const mat = new THREE.ShaderMaterial({
@@ -79,6 +86,7 @@ export function createMistPlanes(
       uniforms: {
         uTime,
         uIntro,
+        uExposure,
         uAlpha: { value: alpha },
         uSpeed: { value: speed },
         uScaleN: { value: scale },
@@ -91,6 +99,7 @@ export function createMistPlanes(
       fragmentShader: /* glsl */ `
         ${glslNoise}
         uniform float uTime; uniform float uIntro; uniform float uAlpha; uniform float uSpeed; uniform float uScaleN; uniform vec3 uCol;
+        uniform float uExposure;
         varying vec2 vUv; varying vec3 vW;
         void main(){
           vec2 p = vec2(vW.x * 0.12 * uScaleN + uTime * uSpeed, vUv.y * 1.4);
@@ -98,7 +107,7 @@ export function createMistPlanes(
           float m = smoothstep(-0.15, 0.6, n);
           float v = smoothstep(0.0, 0.25, vUv.y) * (1.0 - smoothstep(0.35, 1.0, vUv.y));
           float hfade = smoothstep(0.0, 0.2, vUv.x) * (1.0 - smoothstep(0.8, 1.0, vUv.x));
-          gl_FragColor = vec4(uCol * m * v * hfade * uAlpha * (0.4 + 0.6 * uIntro), 1.0);
+          gl_FragColor = vec4(uCol * m * v * hfade * uAlpha * (0.4 + 0.6 * uIntro) * uExposure, 1.0);
         }
       `,
     });

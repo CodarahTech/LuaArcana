@@ -95,7 +95,7 @@ export function Hero() {
           Passe o cursor pela fumaça
         </p>
 
-        <div data-hero-eclipse className={styles.eclipse} aria-hidden="true" />
+        <div data-hero-exit className={styles['exit-fade']} aria-hidden="true" />
       </div>
     </section>
   );

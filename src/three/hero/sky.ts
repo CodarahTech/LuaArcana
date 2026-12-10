@@ -14,6 +14,7 @@ export function createSkyDome(
   uTime: THREE.IUniform<number>,
   uIntro: THREE.IUniform<number>,
   moonDir: THREE.Vector3,
+  uExposure: THREE.IUniform<number>,
 ): THREE.Mesh {
   return new THREE.Mesh(
     new THREE.SphereGeometry(180, 48, 24),
@@ -23,6 +24,7 @@ export function createSkyDome(
       uniforms: {
         uTime,
         uIntro,
+        uExposure,
         uMoonDir: { value: moonDir },
         uTop: { value: new THREE.Color('#06070d') },
         uHorizon: { value: new THREE.Color('#1a2250') },
@@ -35,6 +37,7 @@ export function createSkyDome(
       fragmentShader: /* glsl */ `
         ${glslNoise}
         uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uBrand; uniform vec3 uMoonDir; uniform float uTime; uniform float uIntro;
+        uniform float uExposure;
         varying vec3 vDir;
         void main(){
           vec3 d = normalize(vDir);
@@ -45,7 +48,7 @@ export function createSkyDome(
           float m = max(dot(d, uMoonDir), 0.0);
           col += uBrand * (pow(m, 18.0) * 0.55 + pow(m, 4.0) * 0.12) * uIntro;
           col += vec3(0.08, 0.1, 0.2) * exp(-abs(h) * 22.0) * 0.6;
-          gl_FragColor = vec4(col * (0.35 + 0.65 * uIntro), 1.0);
+          gl_FragColor = vec4(col * (0.35 + 0.65 * uIntro) * uExposure, 1.0);
         }
       `,
     }),

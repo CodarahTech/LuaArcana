@@ -9,9 +9,22 @@ import {
 import { createGyroAttacher } from './heroGyro';
 import styles from './Hero.module.scss';
 
+const EXIT_START = 0.8;
+
 function smooth(a: number, b: number, x: number): number {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
+}
+
+function exitProgress(progress: number): number {
+  return Math.min(1, Math.max(0, (progress - EXIT_START) / (1 - EXIT_START)));
+}
+
+function applySceneProgress(controls: HeroSceneControls, progress: number) {
+  controls.state.progress = progress;
+  controls.state.form = smooth(0.08, 0.34, progress) * (1 - smooth(0.58, 0.78, progress));
+  controls.state.dissolve = smooth(0.56, 0.84, progress);
+  controls.setExitProgress(exitProgress(progress));
 }
 
 function queryHeroDom(root: HTMLElement) {
@@ -24,7 +37,7 @@ function queryHeroDom(root: HTMLElement) {
     discover: root.querySelector<HTMLElement>('[data-hero-discover]'),
     caption: root.querySelector<HTMLElement>('[data-hero-caption]'),
     hint: root.querySelector<HTMLElement>('[data-hero-hint]'),
-    eclipse: root.querySelector<HTMLElement>('[data-hero-eclipse]'),
+    exitFade: root.querySelector<HTMLElement>('[data-hero-exit]'),
   };
 }
 
@@ -100,47 +113,41 @@ function playTitleIntro(
 function attachHeroScrollTrigger(
   root: HTMLElement,
   dom: ReturnType<typeof queryHeroDom>,
-  getControls: () => HeroSceneControls | null,
-  isRevealed: () => boolean,
+  onProgress: (progress: number) => void,
 ) {
+  const renderScroll = (self: ScrollTrigger) => {
+    const p = self.progress;
+    onProgress(p);
+    if (dom.content) {
+      gsap.set(dom.content, { autoAlpha: 1 - smooth(0.0, 0.12, p), y: -p * 160 });
+    }
+    gsap.set([dom.discover, dom.hint], { autoAlpha: 1 - smooth(0, 0.04, p) });
+    const cIn = smooth(0.24, 0.36, p) * (1 - smooth(0.6, 0.7, p));
+    if (dom.caption) {
+      gsap.set(dom.caption, { autoAlpha: cIn, y: (1 - cIn) * 20 });
+    }
+    if (dom.exitFade) {
+      dom.exitFade.style.opacity = String(smooth(0.1, 1, exitProgress(p)));
+    }
+  };
   ScrollTrigger.create({
     trigger: root,
     start: 'top top',
     end: 'bottom bottom',
     scrub: true,
-    onUpdate(self) {
-      const p = self.progress;
-      const ctrl = getControls();
-      if (ctrl) {
-        ctrl.state.progress = p;
-        ctrl.state.form = smooth(0.08, 0.34, p) * (1 - smooth(0.58, 0.78, p));
-        ctrl.state.dissolve = smooth(0.56, 0.84, p);
-      }
-      if (dom.content) {
-        gsap.set(dom.content, { autoAlpha: 1 - smooth(0.0, 0.12, p), y: -p * 160 });
-      }
-      let fadeAlpha = 0;
-      if (isRevealed()) {
-        fadeAlpha = 1 - smooth(0, 0.04, p);
-      }
-      gsap.set([dom.discover, dom.hint], { autoAlpha: fadeAlpha });
-      const cIn = smooth(0.24, 0.36, p) * (1 - smooth(0.6, 0.7, p));
-      if (dom.caption) {
-        gsap.set(dom.caption, { autoAlpha: cIn, y: (1 - cIn) * 20 });
-      }
-      const e = smooth(0.8, 1.0, p);
-      const pos = ctrl?.ringScreen() ?? {
-        x: window.innerWidth * 0.5,
-        y: window.innerHeight * 0.38,
-      };
-      let eclipseAlpha = 0;
-      if (e > 0.001) {
-        eclipseAlpha = 1;
-      }
-      if (dom.eclipse) {
-        gsap.set(dom.eclipse, { x: pos.x, y: pos.y, scale: e, autoAlpha: eclipseAlpha });
-      }
-    },
+    onUpdate: renderScroll,
+    onRefresh: renderScroll,
+  });
+}
+
+function attachReducedExit(root: HTMLElement, overlay: HTMLElement | null) {
+  if (!overlay) {
+    return;
+  }
+  gsap.to(overlay, {
+    opacity: 1,
+    ease: 'none',
+    scrollTrigger: { trigger: root, start: 'bottom 55%', end: 'bottom 10%', scrub: true },
   });
 }
 
@@ -152,12 +159,11 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement): () => 
   const dom = queryHeroDom(root);
 
   let controls: HeroSceneControls | null = null;
-  let revealed = true;
+  let progress = 0;
   let introPlayed = false;
   const gyro = createGyroAttacher(() => controls);
 
   const runIntro = () => {
-    revealed = true;
     if (introPlayed) {
       return;
     }
@@ -169,27 +175,32 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement): () => 
     if (dom.caption) {
       gsap.set(dom.caption, { autoAlpha: 0 });
     }
-    if (!reduced) {
-      attachHeroScrollTrigger(
-        root,
-        dom,
-        () => controls,
-        () => revealed,
-      );
-    }
     runIntro();
+    if (reduced) {
+      attachReducedExit(root, dom.exitFade);
+    } else {
+      attachHeroScrollTrigger(root, dom, (next) => {
+        progress = next;
+        if (controls) {
+          applySceneProgress(controls, progress);
+        }
+      });
+    }
   }, root);
 
   const unsubscribeControls = onHeroSceneControls(host, (ctrl) => {
+    applySceneProgress(ctrl, progress);
+    if (controls === ctrl) {
+      return;
+    }
+    const restoring = controls !== null || progress > 0;
     controls = ctrl;
-    if (revealed) {
-      if (reduced || direto) {
-        ctrl.uIntro.value = 1;
-        ctrl.state.heat = 1;
-      } else {
-        gsap.to(ctrl.uIntro, { value: 1, duration: 2.2, ease: 'power2.inOut' });
-        gsap.to(ctrl.state, { heat: 1, duration: 1.8, ease: 'power2.in' });
-      }
+    if (reduced || direto || restoring) {
+      ctrl.uIntro.value = 1;
+      ctrl.state.heat = 1;
+    } else {
+      gsap.to(ctrl.uIntro, { value: 1, duration: 2.2, ease: 'power2.inOut' });
+      gsap.to(ctrl.state, { heat: 1, duration: 1.8, ease: 'power2.in' });
     }
   });
 
@@ -214,5 +225,6 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement): () => 
     unsubscribeControls();
     gyro.detach();
     context.revert();
+    dom.exitFade?.style.removeProperty('opacity');
   };
 }

@@ -20,6 +20,7 @@ export function createHeroScene(options: SceneOptions) {
     moonDir,
     uTime: { value: 0 },
     uIntro: { value: 0 },
+    uExposure: { value: 1 },
     state: {
       progress: 0,
       form: 0,

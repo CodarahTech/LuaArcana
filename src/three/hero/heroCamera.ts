@@ -100,6 +100,7 @@ export interface HeroStepParams {
   readonly lookAt: THREE.Vector3;
   readonly camera: THREE.PerspectiveCamera;
   readonly uTime: THREE.IUniform<number>;
+  readonly uExposure: THREE.IUniform<number>;
   readonly incense: HeroIncenseAssembly;
   readonly pointer: THREE.Vector2;
   readonly pointerTarget: THREE.Vector2;
@@ -164,13 +165,14 @@ export function createHeroStep(params: HeroStepParams) {
     params.incense.root.rotation.z = Math.sin(elapsed * 0.45) * 0.015;
 
     const pulse = 0.82 + 0.18 * Math.sin(elapsed * 2.3) * Math.sin(elapsed * 3.7 + 1);
+    const heat = params.state.heat * params.uExposure.value;
     const heatUniform = params.incense.emberMat.uniforms.uHeat;
     if (heatUniform) {
-      heatUniform.value = params.state.heat;
+      heatUniform.value = heat;
     }
-    params.incense.glow.material.opacity = params.state.heat * (0.7 + 0.3 * pulse);
-    params.incense.glow.scale.setScalar(0.32 + 0.1 * pulse * params.state.heat);
-    params.incense.emberLight.intensity = params.state.heat * 1.3 * pulse;
+    params.incense.glow.material.opacity = heat * (0.7 + 0.3 * pulse);
+    params.incense.glow.scale.setScalar(0.32 + 0.1 * pulse * heat);
+    params.incense.emberLight.intensity = heat * 1.3 * pulse;
 
     params.incense.ember.getWorldPosition(emitterPos);
     const smoke = params.getSmoke();

@@ -16,7 +16,7 @@ export interface HeroSceneControls {
     gyro: { x: number; y: number } | null;
   };
   readonly moonScreen: () => MoonScreenTarget;
-  readonly ringScreen: () => { x: number; y: number };
+  readonly setExitProgress: (progress: number) => void;
   readonly setGyro: (x: number, y: number) => void;
 }
 
