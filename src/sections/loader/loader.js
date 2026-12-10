@@ -88,6 +88,7 @@ export function initLoader({ ready, moonTarget, onEnter, onReveal, reduced }) {
     }
 
     function enter(withSound) {
+      if (buttons[0].disabled) return;
       buttons.forEach((b) => (b.disabled = true));
       onEnter?.(withSound);
 
@@ -108,6 +109,7 @@ export function initLoader({ ready, moonTarget, onEnter, onReveal, reduced }) {
 
       const out = gsap.timeline({
         onComplete: () => {
+          gsap.killTweensOf(svg);
           root.remove();
           document.body.classList.remove('is-loading');
           resolve();

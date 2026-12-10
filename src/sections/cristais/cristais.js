@@ -18,15 +18,15 @@ export function initCristais({ reduced, mobile }) {
       <header class="cr__head">
         <p class="eyebrow">Cristais</p>
         <h2 class="section-title" data-reveal="lines">Tabela periódica<br/><em>mística</em></h2>
-        <p class="section-lead" data-reveal="fade">Pedra e fumaça trabalham juntas. Passe o cursor e escolha a sua.</p>
+        <p class="section-lead" data-reveal="fade">Pedra e fumaça trabalham juntas. Selecione um cristal para ver seus detalhes.</p>
       </header>
 
       <div class="cr__layout">
-        <div class="cr__table" role="list">
+        <div class="cr__table" role="group" aria-label="Cristais">
           ${cristais
             .map(
               (c, i) => `
-            <button class="cr__el" role="listitem" data-cr="${i}" style="--c:${c.cor}">
+            <button type="button" class="cr__el" aria-pressed="${i === 0}" data-cr="${i}" style="--c:${c.cor}">
               <span class="cr__n">${String(c.n).padStart(2, '0')}</span>
               <span class="cr__mohs">${c.dureza}</span>
               <span class="cr__sym">${c.simbolo}</span>
@@ -71,7 +71,9 @@ export function initCristais({ reduced, mobile }) {
   `;
 
   // ---- visualizador 3D ----
-  const viewer = createCrystalViewer(root.querySelector('[data-cr-canvas]'), { mobile });
+  const canvas3d = root.querySelector('[data-cr-canvas]');
+  let viewer;
+  let viewerAttempted = false;
   const els = [...root.querySelectorAll('[data-cr]')];
   const halo = root.querySelector('[data-cr-halo]');
   const q = (s) => root.querySelector(s);
@@ -80,8 +82,11 @@ export function initCristais({ reduced, mobile }) {
     if (i === current) return;
     current = i;
     const c = cristais[i];
-    els.forEach((e, k) => e.classList.toggle('is-active', k === i));
-    viewer.set(c);
+    els.forEach((button, k) => {
+      button.classList.toggle('is-active', k === i);
+      button.setAttribute('aria-pressed', String(k === i));
+    });
+    viewer?.set(c);
     halo.style.background = `radial-gradient(closest-side, ${c.cor}55, transparent 70%)`;
     q('[data-cr-sym]').textContent = c.simbolo;
     q('[data-cr-n]').textContent = String(c.n).padStart(2, '0');
@@ -94,7 +99,6 @@ export function initCristais({ reduced, mobile }) {
   }
   els.forEach((e, i) => {
     e.addEventListener('pointerenter', () => select(i));
-    e.addEventListener('focus', () => select(i));
     e.addEventListener('click', () => select(i));
   });
   // luz que segue o cursor dentro do bloco
@@ -107,16 +111,29 @@ export function initCristais({ reduced, mobile }) {
   );
   select(0);
 
-  gsap.ticker.add(viewer.frame);
-  ScrollTrigger.create({
-    trigger: root,
-    start: 'top bottom',
-    end: 'bottom top',
-    onToggle: (s) => {
-      viewer.state.running = s.isActive;
-      if (s.isActive) viewer.resize();
-    },
-  });
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || viewerAttempted) return;
+    viewerAttempted = true;
+    visibility.disconnect();
+    try {
+      viewer = createCrystalViewer(canvas3d, { mobile });
+      viewer.set(cristais[current]);
+      ScrollTrigger.create({
+        trigger: canvas3d,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: ({ isActive }) => {
+          viewer.state.running = isActive;
+          if (isActive) gsap.ticker.add(viewer.frame);
+          else gsap.ticker.remove(viewer.frame);
+        },
+      });
+    } catch (error) {
+      console.warn('Visualizador 3D dos cristais indisponível.', error);
+      canvas3d.hidden = true;
+    }
+  }, { rootMargin: '200px 0px' });
+  visibility.observe(canvas3d);
 
   // blocos entram em cascata
   gsap.from(els, {

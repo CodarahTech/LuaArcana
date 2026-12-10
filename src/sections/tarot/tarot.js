@@ -11,7 +11,6 @@ const byId = Object.fromEntries(produtos.map((p) => [p.id, p]));
 /** Tarot (Grail): cartas flutuando em 3D na frente e atrás do título; tire sua carta. */
 export function initTarot({ reduced, mobile, ambient }) {
   const root = document.querySelector('[data-tarot]');
-  const back = ringSVG({ gradient: true, strokeScale: 1.4 });
   root.innerHTML = `
     ${goldDefs}
     <div class="tr__bg" data-eclipse="circle"></div>
@@ -25,19 +24,19 @@ export function initTarot({ reduced, mobile, ambient }) {
         ${cartas
           .map(
             (c, i) => `
-          <div class="tc" data-tc="${i}" data-cursor>
-            <div class="tc__inner">
-              <div class="tc__face tc__face--front">${frontSVG(c)}</div>
-              <div class="tc__face tc__face--back"><div class="tc__back-ring">${back}</div></div>
-            </div>
-          </div>`
+          <button type="button" class="tc" data-tc="${i}" aria-label="Tirar carta ${i + 1}">
+            <span class="tc__inner" aria-hidden="true">
+              <span class="tc__face tc__face--front">${frontSVG(c)}</span>
+              <span class="tc__face tc__face--back"><span class="tc__back-ring">${ringSVG({ gradient: true, strokeScale: 1.4 })}</span></span>
+            </span>
+          </button>`
           )
           .join('')}
       </div>
     </div>
     <aside class="tr__reveal" data-tr-reveal aria-live="polite">
       <p class="eyebrow" data-tr-num></p>
-      <h3 class="tr__card-name" data-tr-name></h3>
+      <h3 class="tr__card-name" tabindex="-1" data-tr-name></h3>
       <p class="tr__msg" data-tr-msg></p>
       <div class="tr__rec">
         <span class="eyebrow">Incenso recomendado</span>
@@ -51,13 +50,14 @@ export function initTarot({ reduced, mobile, ambient }) {
     </aside>
   `;
 
-  const scene = root.querySelector('[data-tr-scene]');
   const stage = root.querySelector('[data-tr-stage]');
   const title = root.querySelector('[data-tr-title]');
   const cards = [...root.querySelectorAll('[data-tc]')];
   const inners = cards.map((c) => c.querySelector('.tc__inner'));
   const reveal = root.querySelector('[data-tr-reveal]');
   const drawBtn = root.querySelector('[data-tr-draw]');
+  const againBtn = root.querySelector('[data-tr-again]');
+  const cardName = reveal.querySelector('[data-tr-name]');
 
   // ---- posições flutuantes em profundidade (na frente e atrás do título) ----
   const spread = () => ({ w: innerWidth, h: innerHeight });
@@ -72,28 +72,27 @@ export function initTarot({ reduced, mobile, ambient }) {
       rz: -14 + Math.random() * 28,
     };
   });
-  function home(i, dur = 0) {
+  function home(i) {
     const { w, h } = spread();
     const L = layout[i];
     const sx = mobile ? 0.9 : 1;
-    const vars = {
+    return {
       x: L.ax * w * sx,
       y: L.ay * h,
       z: L.z,
+      rotationX: 0,
       rotationZ: L.rz,
       opacity: 1,
       scale: 1,
     };
-    if (dur) gsap.to(cards[i], { ...vars, duration: dur, ease: 'expo.inOut' });
-    else gsap.set(cards[i], vars);
-    gsap.set(inners[i], { rotationY: L.ry });
   }
-  cards.forEach((_, i) => home(i));
+  gsap.set(cards, { x: (i) => home(i).x, y: (i) => home(i).y, z: (i) => layout[i].z, rotationZ: (i) => layout[i].rz });
+  gsap.set(inners, { rotationY: (i) => layout[i].ry });
 
   // flutuação + giro lento
   const idle = [];
   function startIdle() {
-    if (reduced) return;
+    if (reduced || idle.length || busy || drawn) return;
     cards.forEach((c, i) => {
       idle.push(
         gsap.to(inners[i], { rotationY: `+=${i % 2 ? 360 : -360}`, duration: 26 + i * 2, ease: 'none', repeat: -1 }),
@@ -105,13 +104,15 @@ export function initTarot({ reduced, mobile, ambient }) {
     idle.forEach((t) => t.kill());
     idle.length = 0;
   }
-  startIdle();
 
   // ---- parallax de mouse na cena ----
+  let busy = false;
+  let drawn = false;
+
   const rx = gsap.quickTo(stage, 'rotationX', { duration: 1.2, ease: 'power3.out' });
   const ry = gsap.quickTo(stage, 'rotationY', { duration: 1.2, ease: 'power3.out' });
   root.addEventListener('pointermove', (e) => {
-    if (reduced) return;
+    if (reduced || mobile || busy || drawn) return;
     const nx = e.clientX / innerWidth - 0.5;
     const ny = e.clientY / innerHeight - 0.5;
     ry(nx * 14);
@@ -119,7 +120,7 @@ export function initTarot({ reduced, mobile, ambient }) {
   });
 
   // entrada com scroll: as cartas vêm do fundo
-  gsap.from(cards, {
+  const entrance = reduced ? null : gsap.from(cards, {
     z: -1600,
     opacity: 0,
     duration: 2,
@@ -129,97 +130,112 @@ export function initTarot({ reduced, mobile, ambient }) {
   });
 
   // ---- tirar a carta ----
-  let busy = false;
-  let drawn = false;
   function draw(forced) {
     if (busy) return;
     busy = true;
+    const isRedraw = drawn;
+    const moveFocus = root.contains(document.activeElement);
     stopIdle();
+    entrance?.scrollTrigger?.kill(false, true);
+    entrance?.kill();
+    title.inert = true;
+    reveal.inert = true;
+    cards.forEach((card) => { card.disabled = true; });
     const chosen = forced ?? Math.floor(Math.random() * cards.length);
     const c = cartas[chosen];
     const p = byId[c.incenso];
     ambient?.playing && ambient.chime(220);
 
-    gsap.to(title, { opacity: 0, scale: 0.85, z: -300, duration: 0.8, ease: 'power3.in', pointerEvents: 'none' });
-    gsap.to(stage, { rotationX: 0, rotationY: 0, duration: 0.8 });
+    const duration = (seconds) => reduced ? Math.min(seconds, 0.2) : seconds;
+    const tl = gsap.timeline({
+      onComplete: () => {
+        busy = false;
+        reveal.inert = false;
+        if (moveFocus && (document.activeElement === document.body || root.contains(document.activeElement))) {
+          cardName.focus({ preventScroll: true });
+        }
+      },
+    });
+    tl.to(stage, { rotationX: 0, rotationY: 0, duration: duration(0.55), overwrite: true }, 0);
+    if (isRedraw) {
+      tl.to(reveal, { autoAlpha: 0, duration: duration(0.3) }, 0)
+        .call(() => {
+          root.classList.remove('is-revealed');
+          cards.forEach((card) => card.classList.remove('is-chosen'));
+        });
+      cards.forEach((card, i) => {
+        tl.to(card, { ...home(i), duration: duration(0.6), ease: 'power2.inOut' }, 'return');
+        tl.to(inners[i], { rotationY: layout[i].ry, duration: duration(0.6), ease: 'power2.inOut' }, 'return');
+      });
+    } else {
+      tl.to(title, { autoAlpha: 0, scale: 0.85, z: -300, duration: duration(0.6), ease: 'power3.in' }, 0);
+    }
+    tl.addLabel('shuffle');
 
     // redemoinho
     const spin = { t: 0 };
     const base = cards.map((_, i) => (i / cards.length) * Math.PI * 2);
     const R = Math.min(innerWidth, innerHeight) * (mobile ? 0.34 : 0.3);
-    cards.forEach((card, i) => gsap.to(inners[i], { rotationY: 180 * Math.round(Math.random()) + 360, duration: 1.8, ease: 'power2.inOut' }));
-    const tl = gsap.timeline({ onComplete: () => (busy = false) });
+    const setCards = cards.map((card) => ({
+      x: gsap.quickSetter(card, 'x', 'px'),
+      y: gsap.quickSetter(card, 'y', 'px'),
+      z: gsap.quickSetter(card, 'z', 'px'),
+      rotation: gsap.quickSetter(card, 'rotationZ', 'deg'),
+    }));
+    tl.set(cards, { opacity: 1 }, 'shuffle');
+    tl.to(inners, { rotationY: () => 180 * Math.round(Math.random()) + 360, duration: duration(1.5), ease: 'power2.inOut' }, 'shuffle');
     tl.to(spin, {
       t: 1,
-      duration: reduced ? 0.6 : 2.4,
+      duration: reduced ? 0.25 : 1.55,
       ease: 'power2.inOut',
       onUpdate: () => {
         const turn = spin.t * Math.PI * 5;
         const r = R * (1 - Math.sin(spin.t * Math.PI) * 0.45);
-        cards.forEach((card, i) => {
+        setCards.forEach((set, i) => {
           const a = base[i] + turn;
-          gsap.set(card, {
-            x: Math.cos(a) * r,
-            y: Math.sin(a) * r * 0.55,
-            z: Math.sin(a) * 200 - 100,
-            rotationZ: (a * 180) / Math.PI + 90,
-            opacity: 1,
-          });
+          set.x(Math.cos(a) * r);
+          set.y(Math.sin(a) * r * 0.55);
+          set.z(Math.sin(a) * 200 - 100);
+          set.rotation((a * 180) / Math.PI + 90);
         });
       },
-    });
+    }, 'shuffle');
     // a escolhida vem para frente e vira
     const targetX = mobile ? 0 : -innerWidth * 0.17;
     const targetY = mobile ? -innerHeight * 0.18 : 0;
-    tl.add(() => {
-      cards.forEach((card, i) => {
-        if (i === chosen) return;
-        const a = base[i] + Math.PI * 5;
-        gsap.to(card, { x: Math.cos(a) * R * 1.8, y: Math.sin(a) * R, z: -900, rotationZ: 0, opacity: 0.25, duration: 1.4, ease: 'expo.out' });
-      });
-    })
-      .set(inners[chosen], { rotationY: 0 })
-      .to(cards[chosen], { x: targetX, y: targetY, z: 320, rotationZ: 0, rotationX: 0, scale: mobile ? 1 : 1.15, duration: 1.4, ease: 'expo.inOut' }, '<')
-      .to(inners[chosen], { rotationY: 180, duration: 1.4, ease: 'expo.inOut' }, '-=0.4')
-      .add(() => cards[chosen].classList.add('is-chosen'), '<0.5')
-      .add(() => {
+    tl.addLabel('flip');
+    cards.forEach((card, i) => {
+      if (i === chosen) return;
+      const a = base[i] + Math.PI * 5;
+      tl.to(card, { x: Math.cos(a) * R * 1.8, y: Math.sin(a) * R, z: -900, rotationZ: 0, opacity: 0.25, duration: duration(0.85), ease: 'expo.out' }, 'flip');
+    });
+    tl.set(inners[chosen], { rotationY: 0 }, 'flip')
+      .to(cards[chosen], { x: targetX, y: targetY, z: 320, rotationZ: 0, rotationX: 0, scale: mobile ? 1 : 1.15, duration: duration(0.85), ease: 'expo.inOut' }, 'flip')
+      .to(inners[chosen], { rotationY: 180, duration: duration(0.85), ease: 'expo.inOut' }, 'flip')
+      .addLabel('result')
+      .call(() => {
+        cards[chosen].classList.add('is-chosen');
         root.querySelector('[data-tr-num]').textContent = `Arcano ${c.numero}`;
-        root.querySelector('[data-tr-name]').textContent = c.nome;
+        cardName.textContent = c.nome;
         root.querySelector('[data-tr-msg]').textContent = c.mensagem;
         root.querySelector('[data-tr-incense]').textContent = p.nome;
         root.querySelector('[data-tr-notes]').textContent = p.notas.join(' · ');
         root.querySelector('[data-tr-cta]').href = whatsLink(`Olá! Tirei a carta ${c.nome} no site da Lua Arcana e quero o ritual com ${p.nome}.`);
         root.classList.add('is-revealed');
-        gsap.fromTo(reveal.children, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08, ease: 'expo.out' });
-        gsap.set(reveal, { autoAlpha: 1 });
-      }, '-=0.5');
-    drawn = chosen;
-  }
-
-  function reset() {
-    if (busy) return;
-    root.classList.remove('is-revealed');
-    cards.forEach((c) => c.classList.remove('is-chosen'));
-    gsap.to(reveal, { autoAlpha: 0, duration: 0.4 });
-    gsap.to(title, { opacity: 1, scale: 1, z: 0, duration: 1.2, ease: 'expo.out', pointerEvents: 'auto' });
-    cards.forEach((_, i) => {
-      home(i, 1.4);
-      gsap.set(cards[i], { scale: 1 });
-    });
-    setTimeout(startIdle, 1400);
-    drawn = false;
+      }, [], 'result')
+      .fromTo(reveal, { autoAlpha: 0, y: reduced ? 0 : 16 }, { autoAlpha: 1, y: 0, duration: duration(0.45), ease: 'power2.out', immediateRender: false }, 'result');
+    drawn = true;
   }
 
   gsap.set(reveal, { autoAlpha: 0 });
+  reveal.inert = true;
   drawBtn.addEventListener('click', () => draw());
-  cards.forEach((c, i) => c.addEventListener('click', () => (drawn === false ? draw(i) : null)));
-  root.querySelector('[data-tr-again]').addEventListener('click', () => {
-    reset();
-    setTimeout(() => draw(), 1500);
-  });
+  cards.forEach((card, i) => card.addEventListener('click', () => draw(i)));
+  againBtn.addEventListener('click', () => draw());
 
   addEventListener('resize', () => {
-    if (drawn === false && !busy) cards.forEach((_, i) => home(i));
+    if (drawn || busy) return;
+    cards.forEach((card, i) => gsap.set(card, { x: home(i).x, y: home(i).y }));
   });
 
   // pausa a flutuação fora da tela
@@ -227,6 +243,13 @@ export function initTarot({ reduced, mobile, ambient }) {
     trigger: root,
     start: 'top bottom',
     end: 'bottom top',
-    onToggle: (s) => idle.forEach((t) => (s.isActive ? t.resume() : t.pause())),
+    onToggle: (self) => {
+      if (self.isActive) {
+        startIdle();
+        idle.forEach((tween) => tween.resume());
+      } else {
+        idle.forEach((tween) => tween.pause());
+      }
+    },
   });
 }

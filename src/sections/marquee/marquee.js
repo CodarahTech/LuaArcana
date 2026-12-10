@@ -18,6 +18,10 @@ export function initMarquee({ reduced }, lenis) {
     track: el.querySelector('.mq__track'),
     x: 0,
   }));
+  if (reduced) return;
+  const measure = () => rows.forEach((row) => { row.half = row.track.scrollWidth / 2; });
+  measure();
+  addEventListener('resize', measure);
   let boost = 0;
   let active = false;
   ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onToggle: (s) => (active = s.isActive) });
@@ -28,8 +32,8 @@ export function initMarquee({ reduced }, lenis) {
     const v = lenis?.velocity ?? 0;
     boost += (v * 2.2 - boost) * Math.min(1, dt * 6);
     rows.forEach((r) => {
-      const half = r.track.scrollWidth / 2;
-      const speed = (reduced ? 20 : 60) + Math.abs(boost) * 40;
+      const half = r.half;
+      const speed = 60 + Math.abs(boost) * 40;
       const sign = boost < -0.5 ? -1 : 1; // rolar para cima inverte o sentido
       r.x -= r.dir * sign * speed * dt;
       if (r.x <= -half) r.x += half;

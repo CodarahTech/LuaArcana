@@ -20,9 +20,12 @@ export function initVitrine({ reduced, mobile }) {
 
       <header class="vt__head">
         <p class="eyebrow">Vitrine</p>
-        <nav class="vt__tabs" aria-label="Categorias">
-          ${categorias.map((c, i) => `<button class="vt__tab ${i === 0 ? 'is-active' : ''}" data-vt-tab="${c.id}" data-magnetic=".2">${c.nome}<small>${c.sub}</small></button>`).join('')}
-        </nav>
+        <div class="vt__category">
+          <label for="categoria-produtos">Categoria dos produtos</label>
+          <select id="categoria-produtos" data-vt-category>
+            ${categorias.map((c) => `<option value="${c.id}">${c.nome}</option>`).join('')}
+          </select>
+        </div>
       </header>
 
       <div class="vt__stage" data-vt-stage>
@@ -30,7 +33,7 @@ export function initVitrine({ reduced, mobile }) {
         ${produtos
           .map(
             (p, i) => `
-          <div class="vt__item" data-vt-item="${i}" data-cursor>
+          <div class="vt__item" data-vt-item="${i}">
             <div class="vt__float">
               <div class="vt__shadow"></div>
               <div class="vt__art">${productArt(p)}</div>
@@ -47,7 +50,7 @@ export function initVitrine({ reduced, mobile }) {
         </div>
       </div>
 
-      <div class="vt__info" data-vt-info>
+      <div class="vt__info">
         ${produtos
           .map(
             (p, i) => `
@@ -61,36 +64,38 @@ export function initVitrine({ reduced, mobile }) {
       </div>
 
       <div class="vt__seal">${sealSVG('ROLE PARA DESCOBRIR • VITRINE LUA ARCANA • ', '<circle cx="100" cy="100" r="3" fill="#E8A25C"/>')}</div>
-      <div class="vt__hint">Passe o cursor no produto</div>
+      <div class="vt__hint">Role para ver mais produtos</div>
     </div>
   `;
 
   const items = [...root.querySelectorAll('[data-vt-item]')];
   const names = [...root.querySelectorAll('[data-vt-name]')];
   const details = [...root.querySelectorAll('[data-vt-detail]')];
-  const tabs = [...root.querySelectorAll('[data-vt-tab]')];
+  const category = root.querySelector('[data-vt-category]');
   const word = root.querySelector('[data-vt-word]');
   const count = root.querySelector('[data-vt-count]');
-  const info = root.querySelector('[data-vt-info]');
   const stage = root.querySelector('[data-vt-stage]');
-  const puff = createPuff(root.querySelector('[data-vt-puff]'));
+  const puff = reduced || mobile ? null : createPuff(root.querySelector('[data-vt-puff]'));
 
-  // flutuação contínua (cada produto com seu próprio ritmo)
-  items.forEach((it, i) => {
-    const f = it.querySelector('.vt__float');
-    gsap.set(f, { rotate: -16 + (i % 3) * 6 });
-    if (!reduced) {
-      gsap.to(f, { y: -18, duration: 2.6 + (i % 3) * 0.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-      gsap.to(f, { rotate: '+=7', rotateY: 14, duration: 4.2 + (i % 4) * 0.5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    }
+  const floats = items.map((item, i) => {
+    const float = item.querySelector('.vt__float');
+    gsap.set(float, { rotate: -16 + (i % 3) * 6 });
+    return float;
   });
+  let floating;
+  function updateFloat(active) {
+    floating?.revert();
+    floating = active && !reduced && current >= 0
+      ? gsap.to(floats[current], { y: -14, rotate: '+=4', duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+      : null;
+  }
   gsap.set(items, { autoAlpha: 0, xPercent: 60, rotate: 30, scale: 0.7 });
   gsap.set(names, { autoAlpha: 0, yPercent: 40 });
   gsap.set(details, { autoAlpha: 0 });
+  details.forEach((detail) => { detail.inert = true; });
 
   let current = -1;
-  let hovering = false;
-  function go(i) {
+  function go(i, active) {
     if (i === current) return;
     const dir = i > current ? 1 : -1;
     const prev = current;
@@ -98,69 +103,62 @@ export function initVitrine({ reduced, mobile }) {
     count.textContent = String(i + 1).padStart(2, '0');
     const p = produtos[i];
     const cat = categorias.find((c) => c.id === p.categoria);
-    tabs.forEach((t) => t.classList.toggle('is-active', t.dataset.vtTab === p.categoria));
-    if (word.textContent !== cat.nome) {
+    if (category.value !== p.categoria) category.value = p.categoria;
+    updateFloat(active);
+    if (word.textContent !== cat.nome || gsap.isTweening(word)) {
       gsap.to(word, {
-        yPercent: -30 * dir, autoAlpha: 0, duration: 0.4, ease: 'power2.in',
+        yPercent: -30 * dir, autoAlpha: 0, duration: reduced ? 0 : 0.25, ease: 'power2.in', overwrite: true,
         onComplete: () => {
           word.textContent = cat.nome;
           word.style.fontSize = `min(17vw, ${(150 / cat.nome.length).toFixed(1)}vw)`;
-          gsap.fromTo(word, { yPercent: 30 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1, ease: 'expo.out' });
+          gsap.fromTo(word, { yPercent: 30 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: reduced ? 0 : 0.5, ease: 'expo.out', overwrite: true });
         },
       });
     }
     if (prev >= 0) {
-      gsap.to(items[prev], { xPercent: -70 * dir, yPercent: -10, rotate: -40 * dir, scale: 0.7, autoAlpha: 0, duration: 1.1, ease: 'expo.inOut', overwrite: true });
-      gsap.to(names[prev], { yPercent: -40 * dir, autoAlpha: 0, duration: 0.6, ease: 'power2.in', overwrite: true });
-      gsap.to(details[prev], { autoAlpha: 0, duration: 0.3, overwrite: true });
+      if (details[prev].contains(document.activeElement)) category.focus({ preventScroll: true });
+      details[prev].inert = true;
+      gsap.to(items[prev], { xPercent: -70 * dir, yPercent: -10, rotate: -40 * dir, scale: 0.7, autoAlpha: 0, duration: reduced ? 0 : 0.55, ease: 'expo.inOut', overwrite: true });
+      gsap.to(names[prev], { yPercent: -40 * dir, autoAlpha: 0, duration: reduced ? 0 : 0.25, ease: 'power2.in', overwrite: true });
+      gsap.to(details[prev], { autoAlpha: 0, duration: reduced ? 0 : 0.2, overwrite: true });
     }
     gsap.fromTo(
       items[i],
       { xPercent: 70 * dir, yPercent: 10, rotate: 40 * dir, scale: 0.7, autoAlpha: 0 },
-      { xPercent: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: 1.3, ease: 'expo.inOut', overwrite: true }
+      { xPercent: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: reduced ? 0 : 0.65, ease: 'expo.inOut', overwrite: true }
     );
-    gsap.fromTo(names[i], { yPercent: 40 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2, ease: 'expo.out', delay: 0.35, overwrite: true });
-    gsap.to(details[i], { autoAlpha: 1, duration: 0.6, delay: 0.3, overwrite: true });
-    if (hovering) emitFrom(i, 26);
+    gsap.fromTo(names[i], { yPercent: 40 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: reduced ? 0 : 0.45, ease: 'expo.out', overwrite: true });
+    details[i].inert = false;
+    gsap.to(details[i], { autoAlpha: 1, duration: reduced ? 0 : 0.25, overwrite: true });
   }
 
   const st = ScrollTrigger.create({
     trigger: root,
     start: 'top top',
     end: 'bottom bottom',
-    onUpdate: (self) => go(Math.min(N - 1, Math.floor(self.progress * N * 0.999))),
+    onUpdate: (self) => go(Math.min(N - 1, Math.floor(self.progress * N)), self.isActive),
+    onToggle: (self) => updateFloat(self.isActive),
   });
-  go(0);
+  go(Math.min(N - 1, Math.floor(st.progress * N)), st.isActive);
 
   // ---- hover: lufada de fumaça + detalhes ----
   function emitFrom(i, amount = 40) {
+    if (!puff) return;
     const art = items[i].querySelector('.vt__art');
     const r = art.getBoundingClientRect();
     const s = stage.getBoundingClientRect();
     puff.burst(r.left - s.left + r.width / 2, r.top - s.top + r.height * 0.15, amount, r.width * 0.3);
   }
-  items.forEach((it, i) => {
-    it.addEventListener('pointerenter', () => {
-      if (i !== current) return;
-      hovering = true;
-      root.classList.add('is-hover');
-      emitFrom(i);
-    });
-    it.addEventListener('pointerleave', () => {
-      hovering = false;
-      setTimeout(() => !hovering && root.classList.remove('is-hover'), 250);
-    });
-  });
-  info.addEventListener('pointerenter', () => { hovering = true; root.classList.add('is-hover'); });
-  info.addEventListener('pointerleave', () => { hovering = false; root.classList.remove('is-hover'); });
-  if (mobile) root.classList.add('is-touch');
+  if (puff) {
+    items.forEach((item, i) => item.addEventListener('pointerenter', () => {
+      if (i === current) emitFrom(i);
+    }));
+  }
 
-  // ---- abas: pulam para a categoria ----
-  tabs.forEach((t) =>
-    t.addEventListener('click', () => {
-      const idx = produtos.findIndex((p) => p.categoria === t.dataset.vtTab);
-      const y = st.start + ((st.end - st.start) * (idx + 0.5)) / N;
-      window.__lenis?.scrollTo(y, { duration: 1.6 });
-    })
-  );
+  category.addEventListener('change', () => {
+    const index = produtos.findIndex((product) => product.categoria === category.value);
+    if (index < 0) return;
+    const y = st.start + ((st.end - st.start) * (index + 0.5)) / N;
+    window.__lenis.scrollTo(y, { immediate: true });
+  });
 }

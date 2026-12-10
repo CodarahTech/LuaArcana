@@ -37,6 +37,7 @@ export function createPuff(canvas) {
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
       p.life += dt;
+      if (p.life < 0) continue;
       const a = p.life / p.max;
       if (a >= 1) { parts.splice(i, 1); continue; }
       p.vx += Math.sin(t * 2 + p.ph + p.y * 0.02) * 30 * dt;
