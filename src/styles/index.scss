@@ -1,0 +1,101 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: $moon;
+  background: $night;
+  font-family: Montserrat, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid $sky;
+  outline-offset: 4px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 78svh;
+  background: $night;
+}
+
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 63% center;
+}
+
+.hero-content {
+  position: relative;
+  padding: clamp(1.5rem, 7vw, 6rem);
+}
+
+h1,
+h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  line-height: 0.9;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin: 0 0 1rem;
+}
+
+.section {
+  padding: clamp(2rem, 7vw, 6rem);
+}
+
+.pointer-ring {
+  display: none;
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  pointer-events: none;
+  z-index: 5;
+  color: $sky;
+}
+
+.pointer-ring[data-active] {
+  display: block;
+}
+
+.pointer-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
