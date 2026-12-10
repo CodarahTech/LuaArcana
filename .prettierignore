@@ -1,0 +1,15 @@
+dist/
+node_modules/
+playwright-report/
+test-results/
+assets/
+public/mobile-preview.html
+public/favicon.svg
+src/lib/
+src/data/*.js
+src/sections/**/*.js
+src/sections/**/*.css
+src/styles/base.css
+AGENTS.md
+PROMPT.md
+README.md
