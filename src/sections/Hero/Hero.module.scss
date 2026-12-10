@@ -21,6 +21,10 @@
   object-fit: cover;
   object-position: 63% center;
   transition: opacity 0.5s ease;
+
+  @media (orientation: portrait) {
+    object-position: center;
+  }
 }
 
 .canvas-host {

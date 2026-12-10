@@ -41,16 +41,23 @@ export function Hero() {
   return (
     <section id="hero" ref={rootRef} className={styles.hero} aria-labelledby="hero-titulo">
       <div className={styles.sticky}>
-        <img
-          className={styles.poster}
-          src="/hero-1024.webp"
-          srcSet="/hero-640.webp 640w, /hero-1024.webp 1024w, /hero-1600.webp 1600w"
-          sizes="100vw"
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          alt=""
-        />
+        <picture>
+          <source
+            media="(orientation: portrait)"
+            srcSet="/hero-portrait-390.webp 390w, /hero-portrait-780.webp 780w"
+            sizes="100vw"
+          />
+          <img
+            className={styles.poster}
+            src="/hero-1024.webp"
+            srcSet="/hero-640.webp 640w, /hero-1024.webp 1024w, /hero-1600.webp 1600w"
+            sizes="100vw"
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            alt=""
+          />
+        </picture>
         <div ref={hostRef} className={styles['canvas-host']} aria-hidden="true" />
         <div className={styles.vignette} aria-hidden="true" />
 
