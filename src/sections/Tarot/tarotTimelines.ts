@@ -9,6 +9,16 @@ import {
   type StageNodes,
 } from './tarotLayout';
 
+function waitForFace(timeline: gsap.core.Timeline, ready: Promise<void>) {
+  timeline.addPause(undefined, () => {
+    void ready.then(() => {
+      if (timeline.parent) {
+        timeline.resume();
+      }
+    });
+  });
+}
+
 export function runReducedDraw(
   nodes: StageNodes,
   options: DrawAnimationOptions,
@@ -35,6 +45,7 @@ export function runReducedDraw(
       timeline.to(card, { autoAlpha: 0, duration: 0.18 }, 0);
     }
   });
+  waitForFace(timeline, options.faceReady);
   timeline.add(() => {
     if (chosenCard && chosenInner) {
       gsap.set(chosenInner, { rotationY: 180 });
@@ -115,6 +126,7 @@ function appendFlipAndResult(
   baseAngles: readonly number[],
 ) {
   const { chosenSlot, onResult } = options;
+  waitForFace(timeline, options.faceReady);
   timeline.addLabel('flip');
   nodes.cards.forEach((card, index) => {
     if (index === chosenSlot) {

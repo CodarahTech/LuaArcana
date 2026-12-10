@@ -11,6 +11,7 @@ export interface CardSlotLayout {
 export interface DrawAnimationOptions {
   readonly chosenSlot: number;
   readonly isRedraw: boolean;
+  readonly faceReady: Promise<void>;
   readonly onResult: () => void;
   readonly onComplete: () => void;
 }

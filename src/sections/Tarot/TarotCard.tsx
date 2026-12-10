@@ -1,58 +1,33 @@
 import { useState } from 'react';
 import type { CartaTarot } from '../../data/cartas.ts';
 import type { Tier } from '../../three/tiers';
-import {
-  getBackFallbackFile,
-  getBackImageFile,
-  getCardFaceMedia,
-  useTarotAssetUrl,
-} from './tarotData';
+import { getBackFallbackUrl, getBackImageUrl, getCardFaceUrl } from './tarotData';
 import styles from './Tarot.module.scss';
 
-function CardFrontImage({ cardId, tier }: { readonly cardId: string; readonly tier: Tier }) {
-  const [domFallback, setDomFallback] = useState(false);
-  const media = getCardFaceMedia(cardId, tier, domFallback);
-  const src = useTarotAssetUrl(media.relativeFile);
-
+function CardFrontImage({ cardId }: { readonly cardId: string }) {
+  const src = getCardFaceUrl(cardId);
   if (!src) {
     return null;
   }
 
-  if (media.kind === 'dom') {
-    return (
-      <img className={styles['card-img']} src={src} alt="" decoding="async" draggable={false} />
-    );
-  }
-
   return (
     <img
-      className={styles.sprite}
+      className={styles['card-img']}
+      data-tarot-front
       src={src}
       alt=""
       decoding="async"
       draggable={false}
-      style={{
-        width: `${media.widthPct}%`,
-        height: `${media.heightPct}%`,
-        left: `${media.leftPct}%`,
-        top: `${media.topPct}%`,
-      }}
-      onError={() => {
-        if (media.fallbackFile) {
-          setDomFallback(true);
-        }
-      }}
     />
   );
 }
 
 function CardBackImage({ tier }: { readonly tier: Tier }) {
   const [svgFallback, setSvgFallback] = useState(false);
-  let targetFile = getBackImageFile(tier);
+  let src = getBackImageUrl(tier);
   if (svgFallback) {
-    targetFile = getBackFallbackFile();
+    src = getBackFallbackUrl();
   }
-  const src = useTarotAssetUrl(targetFile);
 
   if (!src) {
     return null;
@@ -106,7 +81,7 @@ export function TarotCard({
   let frontFace: React.ReactNode = null;
   let backFace: React.ReactNode = null;
   if (hydrated) {
-    frontFace = <CardFrontImage key={`${carta.id}-${tier}`} cardId={carta.id} tier={tier} />;
+    frontFace = <CardFrontImage cardId={carta.id} />;
     backFace = <CardBackImage key={tier} tier={tier} />;
   }
 

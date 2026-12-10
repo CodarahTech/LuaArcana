@@ -1,30 +1,12 @@
-import { useEffect, useState } from 'react';
 import { cartas, tarotAtlasManifest, type CartaTarot } from '../../data/cartas.ts';
 import { catalogo } from '../../data/catalogo.js';
 import { initialTier, type Tier } from '../../three/tiers';
 
 export type ProdutoTarot = (typeof catalogo)[number];
 
-export interface AtlasSpriteMedia {
-  readonly kind: 'atlas';
-  readonly relativeFile: string;
-  readonly fallbackFile: string;
-  readonly widthPct: number;
-  readonly heightPct: number;
-  readonly leftPct: number;
-  readonly topPct: number;
-}
-
-export interface DomCardMedia {
-  readonly kind: 'dom';
-  readonly relativeFile: string;
-}
-
-export type CardFaceMedia = AtlasSpriteMedia | DomCardMedia;
-
 export const STAGE_CARD_COUNT = 11;
 
-// 11 arcanos maiores (todos na página 0 do atlas) para hidratação determinística.
+// 11 arcanos maiores para hidratação determinística.
 const INITIAL_STAGE_IDS = [
   '00-o-louco',
   '01-o-mago',
@@ -57,63 +39,17 @@ const NAIPE_LABEL: Readonly<Record<string, string>> = {
 
 const WHATSAPP_NUMBER = '556892627164';
 
-const tarotAssetLoaders = import.meta.glob<string>(
-  '../../assets/generated/tarot/{atlas-*.webp,verso-*.webp,verso.svg,dom/*.webp}',
-  { import: 'default' },
+const tarotAssetUrls = import.meta.glob<string>(
+  '../../assets/generated/tarot/{verso-*.webp,verso.svg,dom/*.webp}',
+  { eager: true, import: 'default', query: '?url' },
 );
-
-const resolvedAssetUrls = new Map<string, string>();
-const pendingAssetLoads = new Map<string, Promise<string>>();
 
 const CATALOGO_BY_SLUG: Readonly<Record<string, ProdutoTarot>> = Object.fromEntries(
   catalogo.map((item) => [item.slug, item]),
 );
 
-function loadTarotAssetUrl(relativeFile: string): Promise<string> {
-  const cached = resolvedAssetUrls.get(relativeFile);
-  if (cached !== undefined) {
-    return Promise.resolve(cached);
-  }
-  const existing = pendingAssetLoads.get(relativeFile);
-  if (existing) {
-    return existing;
-  }
-  const loader = tarotAssetLoaders[`../../assets/generated/tarot/${relativeFile}`];
-  if (!loader) {
-    return Promise.resolve('');
-  }
-  const promise = loader().then((url) => {
-    resolvedAssetUrls.set(relativeFile, url);
-    pendingAssetLoads.delete(relativeFile);
-    return url;
-  });
-  pendingAssetLoads.set(relativeFile, promise);
-  return promise;
-}
-
-export function useTarotAssetUrl(relativeFile: string): string {
-  const [url, setUrl] = useState<string>(() => resolvedAssetUrls.get(relativeFile) ?? '');
-
-  useEffect(() => {
-    if (!relativeFile) {
-      return;
-    }
-    const cached = resolvedAssetUrls.get(relativeFile);
-    if (cached !== undefined) {
-      return;
-    }
-    let cancelled = false;
-    void loadTarotAssetUrl(relativeFile).then((loaded) => {
-      if (!cancelled) {
-        setUrl(loaded);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [relativeFile]);
-
-  return resolvedAssetUrls.get(relativeFile) ?? url;
+function getTarotAssetUrl(relativeFile: string): string {
+  return tarotAssetUrls[`../../assets/generated/tarot/${relativeFile}`] ?? '';
 }
 
 function readTierOverride(): Tier | undefined {
@@ -203,52 +139,33 @@ export function formatArcanaLabel(carta: CartaTarot): string {
   return 'Arcano Menor';
 }
 
-export function getBackImageFile(tier: Tier): string {
+export function getBackImageUrl(tier: Tier): string {
   if (tier === 'alto') {
-    return tarotAtlasManifest.tiers.alto.back.file;
+    return getTarotAssetUrl(tarotAtlasManifest.tiers.alto.back.file);
   }
   if (tier === 'moderado') {
-    return tarotAtlasManifest.tiers.moderado.back.file;
+    return getTarotAssetUrl(tarotAtlasManifest.tiers.moderado.back.file);
   }
-  return tarotAtlasManifest.backDom;
+  return getTarotAssetUrl(tarotAtlasManifest.backDom);
 }
 
-export function getBackFallbackFile(): string {
-  return tarotAtlasManifest.backSvg;
+export function getBackFallbackUrl(): string {
+  return getTarotAssetUrl(tarotAtlasManifest.backSvg);
 }
 
-export function getCardFaceMedia(
-  cardId: string,
-  tier: Tier,
-  forceDomFallback: boolean,
-): CardFaceMedia {
-  const domEntry = tarotAtlasManifest.dom[cardId];
-  let domFile = '';
-  if (domEntry) {
-    domFile = domEntry.file;
-  }
+export function getCardFaceUrl(cardId: string): string {
+  const file = tarotAtlasManifest.dom[cardId]?.file;
+  return getTarotAssetUrl(file ?? '');
+}
 
-  if (tier === 'estatico' || forceDomFallback) {
-    return { kind: 'dom', relativeFile: domFile };
+export async function prepareCardFace(cardId: string): Promise<void> {
+  const src = getCardFaceUrl(cardId);
+  if (!src) {
+    return;
   }
-
-  const tierInfo = tarotAtlasManifest.tiers[tier];
-  const coords = tierInfo.cards.find((entry) => entry.id === cardId);
-  if (!coords) {
-    return { kind: 'dom', relativeFile: domFile };
+  const image = new Image();
+  if (typeof image.decode === 'function') {
+    image.src = src;
+    await image.decode().catch(() => {});
   }
-  const page = tierInfo.pages[coords.pagina];
-  if (!page) {
-    return { kind: 'dom', relativeFile: domFile };
-  }
-
-  return {
-    kind: 'atlas',
-    relativeFile: page.file,
-    fallbackFile: domFile,
-    widthPct: (page.width / coords.largura) * 100,
-    heightPct: (page.height / coords.altura) * 100,
-    leftPct: -(coords.x / coords.largura) * 100,
-    topPct: -(coords.y / coords.altura) * 100,
-  };
 }

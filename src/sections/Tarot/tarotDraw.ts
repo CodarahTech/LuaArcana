@@ -2,7 +2,12 @@ import type { Dispatch, RefObject, SetStateAction } from 'react';
 import { getAmbient } from '../../app/audio';
 import { cartas, type CartaTarot } from '../../data/cartas.ts';
 import type { Tier } from '../../three/tiers';
-import { STAGE_CARD_COUNT, getInitialStageCards, pickRandomCardIndex } from './tarotData';
+import {
+  STAGE_CARD_COUNT,
+  getInitialStageCards,
+  pickRandomCardIndex,
+  prepareCardFace,
+} from './tarotData';
 import type { TarotMotionController } from './tarotMotion';
 
 export interface TarotDeckState {
@@ -120,6 +125,7 @@ export function performTarotDraw(req: DrawRequest) {
   const started = req.controller.draw({
     chosenSlot: targetSlot,
     isRedraw,
+    faceReady: prepareCardFace(nextCard.id),
     onResult: () => {
       req.setState((prev) => ({
         ...prev,
