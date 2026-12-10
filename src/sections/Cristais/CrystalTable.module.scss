@@ -1,0 +1,107 @@
+@use '../../styles/tokens' as *;
+
+.table {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.tile {
+  --crystal-x: 50%;
+  --crystal-y: 50%;
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(7.5rem, 11vw, 10.6rem);
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: clamp(0.48rem, 1vw, 0.85rem);
+  overflow: clip;
+  border: 1px solid #748faa52;
+  background: #10182b;
+  color: $moon;
+  cursor: pointer;
+  text-align: left;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      8rem circle at var(--crystal-x) var(--crystal-y),
+      color-mix(in srgb, var(--crystal-color) 31%, transparent),
+      transparent 78%
+    );
+    opacity: 0;
+    pointer-events: none;
+    content: '';
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: color-mix(in srgb, var(--crystal-color) 52%, $sky);
+    background: #192439;
+  }
+
+  &:focus-visible {
+    z-index: 1;
+    outline: 2px solid $moon;
+    outline-offset: 2px;
+  }
+
+  > span {
+    position: relative;
+    pointer-events: none;
+  }
+}
+
+.tile .number,
+.tile .hardness {
+  position: absolute;
+  top: 0.46rem;
+  color: $sky;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  left: 0.52rem;
+}
+
+.hardness {
+  right: 0.52rem;
+}
+
+.symbol {
+  margin: 0.9rem 0 auto;
+  font:
+    normal clamp(1.7rem, 3.8vw, 3.3rem) / 1 'Cormorant Garamond',
+    serif;
+}
+
+.name {
+  margin-top: 0.2rem;
+  font-size: clamp(0.68rem, 1vw, 0.88rem);
+  line-height: 1.18;
+}
+
+.energy {
+  margin-top: 0.25rem;
+  color: $sky;
+  font-size: 0.67rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 850px) {
+  .table {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tile {
+    min-height: 7.4rem;
+  }
+}

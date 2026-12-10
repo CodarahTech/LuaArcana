@@ -1,0 +1,107 @@
+.cave {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  padding: clamp(6rem, 13vw, 10rem) clamp(1.2rem, 6vw, 6rem) clamp(4rem, 11vh, 8rem);
+  background:
+    radial-gradient(ellipse at 85% 45%, #142343, transparent 65%),
+    linear-gradient(#05070d, #0a1426 28%, #060812);
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, 105svh);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.entry,
+.dust,
+.rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.entry {
+  background: radial-gradient(ellipse at 30% 0%, #1e5071, transparent 68%);
+}
+
+.rays i {
+  position: absolute;
+  top: -28%;
+  width: clamp(1.4rem, 10vw, 10rem);
+  height: 136%;
+  background: radial-gradient(ellipse at 50% 15%, #64a9f657, #4a95d621 40%, transparent 68%);
+  transform-origin: top center;
+  animation: crystal-ray 9s ease-in-out infinite alternate paused;
+}
+
+.rays i:nth-child(1) {
+  left: 12%;
+  rotate: -22deg;
+  animation-delay: -2s;
+}
+
+.rays i:nth-child(2) {
+  left: 26%;
+  width: 5vw;
+  rotate: -18deg;
+  animation-delay: -5s;
+}
+
+.rays i:nth-child(3) {
+  left: 40%;
+  rotate: -24deg;
+}
+
+.rays i:nth-child(4) {
+  left: 58%;
+  width: 6vw;
+  rotate: -16deg;
+  animation-delay: -7s;
+}
+
+.rays i:nth-child(5) {
+  left: 74%;
+  rotate: -20deg;
+  animation-delay: -3s;
+}
+
+.atmosphere[data-active='true'] .rays i {
+  animation-play-state: running;
+}
+
+.content {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atmosphere[data-entered='true'] .entry {
+    animation: crystal-phase 950ms ease-out both;
+  }
+}
+
+@keyframes crystal-phase {
+  from {
+    clip-path: ellipse(0% 70% at 100% 50%);
+  }
+
+  to {
+    clip-path: ellipse(150% 150% at 50% 50%);
+  }
+}
+
+@keyframes crystal-ray {
+  from {
+    opacity: 0.3;
+    translate: -1.25vw 0;
+  }
+
+  to {
+    opacity: 0.82;
+    translate: 1.25vw 0;
+  }
+}

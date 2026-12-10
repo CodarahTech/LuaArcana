@@ -1,0 +1,111 @@
+@use '../../styles/tokens' as *;
+
+.pairings {
+  width: min(100%, 53rem);
+  margin: clamp(3.5rem, 9vh, 7rem) auto 0;
+
+  h3 {
+    margin: 0 0 0.9rem;
+    font:
+      normal clamp(1.7rem, 3.7vw, 2.6rem) / 1.1 'Cormorant Garamond',
+      serif;
+  }
+
+  h4 {
+    margin: 0;
+    font: inherit;
+  }
+}
+
+.item {
+  border-top: 1px solid #bac6d639;
+
+  &:last-child {
+    border-bottom: 1px solid #bac6d639;
+  }
+}
+
+.button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.25rem;
+  color: $moon;
+  cursor: pointer;
+  font:
+    normal clamp(1.24rem, 2.4vw, 1.7rem) / 1.25 'Cormorant Garamond',
+    serif;
+  text-align: left;
+
+  &:hover {
+    color: $sky;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $moon;
+  }
+}
+
+.icon {
+  position: relative;
+  display: block;
+  width: 0.85rem;
+  flex: 0 0 0.85rem;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: currentcolor;
+    content: '';
+  }
+
+  &::after {
+    transform: rotate(90deg);
+    transition: transform 200ms ease;
+  }
+}
+
+.button[aria-expanded='true'] .icon::after {
+  transform: rotate(0);
+}
+
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 250ms ease;
+
+  &[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+}
+
+.clip {
+  overflow: hidden;
+
+  p {
+    max-width: 57ch;
+    margin: 0;
+    padding: 0 0.25rem 1.1rem;
+    color: $sky;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  a {
+    display: block;
+    margin-top: 0.5rem;
+    color: $moon;
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .icon::after {
+    transition: none;
+  }
+}
