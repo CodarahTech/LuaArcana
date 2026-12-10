@@ -4,7 +4,7 @@
   --pad: clamp(1.25rem, 5vw, 4.5rem);
 
   position: relative;
-  height: calc(var(--n, 18) * 100vh);
+  height: calc(var(--n, 18) * 55vh + 45vh);
   background: linear-gradient(180deg, $night, #121831 30%, #121831 70%, $night);
 }
 
@@ -37,28 +37,9 @@
   overflow: hidden;
 }
 
-.word {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  z-index: 1;
-
-  span {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(3rem, 9vw, 9rem);
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(186 198 214 / 7%);
-  }
-}
-
 .head {
   position: absolute;
-  top: clamp(5rem, 11vh, 7.25rem);
+  top: clamp(6.25rem, 12.5vh, 8rem);
   left: var(--pad);
   right: var(--pad);
   display: flex;
@@ -82,28 +63,39 @@
   }
 }
 
-.category {
-  display: grid;
-  gap: 0.4rem;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid rgb(186 198 214 / 30%);
+  border-radius: 999px;
+  background: rgb(18 24 49 / 72%);
   color: $sky;
-  font-size: 0.875rem;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 0.8125rem;
   font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
 
-  select {
-    min-height: 2.75rem;
-    padding: 0.55rem 0.95rem;
-    border: 1px solid rgb(186 198 214 / 36%);
-    border-radius: 999px;
-    background: rgb(18 24 49 / 90%);
+  &:hover,
+  &:focus-visible {
+    border-color: $moon;
     color: $moon;
-    font: inherit;
-    color-scheme: dark;
-    cursor: pointer;
+  }
 
-    &:hover,
-    &:focus-visible {
-      border-color: $moon;
-    }
+  &[aria-pressed='true'] {
+    border-color: $moon;
+    background: rgb(236 238 242 / 12%);
+    color: $moon;
   }
 }
 
@@ -183,16 +175,34 @@
 }
 
 .media-fallback {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
   width: 100%;
   height: 100%;
   padding: 1.5rem;
   text-align: center;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.5rem;
-  color: $sky;
   background: linear-gradient(145deg, #121831, #0a0c14);
+}
+
+.fallback-icon {
+  color: $sky;
+  flex: none;
+}
+
+.fallback-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  color: $moon;
+}
+
+.fallback-hint {
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: $sky;
 }
 
 .shadow {
@@ -208,9 +218,6 @@
 
 .is-hover .art {
   transform: scale(1.04) rotate(3deg);
-  filter:
-    drop-shadow(0 36px 36px rgb(0 0 0 / 55%))
-    drop-shadow(0 0 28px rgb(126 153 183 / 34%));
 }
 
 .meta {
@@ -430,7 +437,7 @@
     display: grid;
     grid-template-rows: auto 1fr auto auto;
     align-items: center;
-    padding: 4.5rem var(--pad) 1.5rem;
+    padding: 5.5rem var(--pad) 1.5rem;
     gap: 0.65rem;
   }
 
@@ -443,6 +450,16 @@
     align-items: center;
     text-align: center;
     gap: 0.6rem;
+  }
+
+  .chips {
+    justify-content: center;
+  }
+
+  .chip {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.75rem;
   }
 
   .title {
@@ -495,15 +512,21 @@
     bottom: auto;
     width: 100%;
     min-height: 7.5rem;
+    display: grid;
   }
 
   .detail {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+    align-self: end;
     align-items: center;
     text-align: center;
     gap: 0.7rem;
   }
 
   .desc {
+    max-height: 16svh;
     font-size: 0.82rem;
   }
 }

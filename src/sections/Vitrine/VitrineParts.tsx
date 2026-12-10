@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import {
   vitrineAnchorId,
@@ -10,8 +10,27 @@ import styles from './Vitrine.module.scss';
 
 export function WhatsAppIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />
+    </svg>
+  );
+}
+
+function FallbackIcon() {
+  return (
+    <svg
+      className={styles['fallback-icon']}
+      width={36}
+      height={36}
+      viewBox="0 0 36 36"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="18" r="14" />
+      <path d="M18 9v18M12 23c3-2 9-2 12 0" />
+      <circle cx="18" cy="12" r="1.5" />
     </svg>
   );
 }
@@ -26,13 +45,24 @@ export function ProductMedia({
   readonly decodeFull: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (decodeFull && img && img.complete && img.naturalWidth === 0) {
+      setFailed(true);
+    }
+  }, [decodeFull, foto]);
+
   if (!decodeFull) {
     return null;
   }
   if (!foto || failed) {
     return (
       <div className={styles['media-fallback']} role="img" aria-label={`Foto indisponível de ${item.nome}`}>
-        <span>{item.nome}</span>
+        <FallbackIcon />
+        <span className={styles['fallback-name']}>{item.nome}</span>
+        <span className={styles['fallback-hint']}>Imagem indisponível</span>
       </div>
     );
   }
@@ -40,6 +70,7 @@ export function ProductMedia({
     <picture className={styles.picture}>
       <source srcSet={foto.avif} type="image/avif" />
       <img
+        ref={imgRef}
         className={styles.image}
         src={foto.webp}
         alt={`Incenso ${item.nome} — ${item.linha} (${item.colecao})`}
@@ -99,11 +130,16 @@ export function StageItems({
   readonly exitingIndex: number;
 }) {
   return itens.map((item, index) => {
-    const isVisible = index === activeIndex || index === exitingIndex;
+    const isActive = index === activeIndex;
+    const isVisible = isActive || index === exitingIndex;
+    let shadowEl = null;
+    if (isActive) {
+      shadowEl = <div className={styles.shadow} />;
+    }
     return (
       <div key={item.slug} data-vt-item={index} className={styles.item}>
         <div data-vt-float={index} className={styles.float}>
-          <div className={styles.shadow} />
+          {shadowEl}
           <div data-vt-art={index} className={styles.art}>
             <ProductMedia item={item} foto={fotos[item.slug]} decodeFull={isVisible} />
           </div>
@@ -182,7 +218,7 @@ function Description({ text }: { readonly text: string }) {
   );
 }
 
-export function CollectionSelect({
+export function CollectionChips({
   colecoes,
   activeCollection,
   onSelect,
@@ -191,24 +227,23 @@ export function CollectionSelect({
   readonly activeCollection: string;
   readonly onSelect: (collectionId: string) => void;
 }) {
-  const selectId = useId();
   return (
-    <div className={styles.category}>
-      <label className={styles['sr-only']} htmlFor={selectId}>
-        Coleção dos produtos
-      </label>
-      <select
-        id={selectId}
-        data-vt-select
-        value={activeCollection}
-        onChange={(event) => onSelect(event.target.value)}
-      >
-        {colecoes.map((colecao) => (
-          <option key={colecao.id} value={colecao.id}>
+    <div className={styles.chips} role="group" aria-label="Coleção dos produtos">
+      {colecoes.map((colecao) => {
+        const isActive = colecao.id === activeCollection;
+        return (
+          <button
+            key={colecao.id}
+            type="button"
+            data-vt-chip
+            className={styles.chip}
+            aria-pressed={isActive}
+            onClick={() => onSelect(colecao.id)}
+          >
             {colecao.rotulo}
-          </option>
-        ))}
-      </select>
+          </button>
+        );
+      })}
     </div>
   );
 }

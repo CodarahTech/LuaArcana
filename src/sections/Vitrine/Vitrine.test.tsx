@@ -71,18 +71,21 @@ describe('Vitrine', () => {
     ).toBeTruthy();
   });
 
-  it('oferece seletor com as duas coleções reais e navegação por teclado até outro produto', () => {
+  it('oferece chips com as duas coleções reais, sem marca d’água, e navegação por teclado até outro produto', () => {
     const { container } = render(<Vitrine />);
 
-    const select = screen.getByLabelText('Coleção dos produtos') as HTMLSelectElement;
-    const options = Array.from(select.options).map((option) => option.textContent);
-    expect(options).toEqual([
+    expect(container.querySelector('[data-vt-word]')).toBeNull();
+
+    const chipGroup = screen.getByRole('group', { name: 'Coleção dos produtos' });
+    const chips = Array.from(chipGroup.querySelectorAll('button')).map((btn) => btn.textContent);
+    expect(chips).toEqual([
       'Incensos Lua Arcana · R$ 15,00',
       'Incensos Naturais Artesanais · R$ 18,00',
     ]);
 
-    fireEvent.change(select, { target: { value: 'Incensos Naturais Artesanais' } });
-    expect(select.value).toBe('Incensos Naturais Artesanais');
+    const artesanaisChip = screen.getByText('Incensos Naturais Artesanais · R$ 18,00');
+    fireEvent.click(artesanaisChip);
+    expect(artesanaisChip.getAttribute('aria-pressed')).toBe('true');
 
     const imgAfterSelect = container.querySelector('picture img');
     expect(imgAfterSelect?.getAttribute('alt')).toContain('Incensos Naturais Artesanais');
@@ -125,8 +128,8 @@ describe('Vitrine', () => {
       </StrictMode>,
     );
 
-    const select = screen.getByLabelText('Coleção dos produtos') as HTMLSelectElement;
-    fireEvent.change(select, { target: { value: 'Incensos Naturais Artesanais' } });
+    const artesanaisChip = screen.getByText('Incensos Naturais Artesanais · R$ 18,00');
+    fireEvent.click(artesanaisChip);
 
     expect(clickSpy).toHaveBeenCalled();
     const anchor = view.container.querySelector('a[href^="#vitrine-produto-"]');

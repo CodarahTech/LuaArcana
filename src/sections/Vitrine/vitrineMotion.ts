@@ -5,9 +5,7 @@ import { attachHoverPuff } from './puff';
 export interface VitrineMotionOptions {
   readonly root: HTMLElement;
   readonly hoverClass: string;
-  readonly watermarks: readonly string[];
   readonly onActiveChange: (nextIndex: number, prevIndex: number) => void;
-  readonly onWatermarkChange: (text: string) => void;
   readonly onExitComplete: (exitedIndex: number) => void;
 }
 
@@ -16,8 +14,7 @@ interface StageDom {
   readonly sticky: HTMLElement | null;
   readonly stage: HTMLElement | null;
   readonly puffCanvas: HTMLCanvasElement | null;
-  readonly selectEl: HTMLSelectElement | null;
-  readonly wordEl: HTMLElement | null;
+  readonly chipEl: HTMLButtonElement | null;
   readonly items: readonly HTMLElement[];
   readonly floats: readonly HTMLElement[];
   readonly arts: readonly HTMLElement[];
@@ -31,8 +28,7 @@ function queryStageDom(root: HTMLElement): StageDom {
     sticky: root.querySelector<HTMLElement>('[data-vt-sticky]'),
     stage: root.querySelector<HTMLElement>('[data-vt-stage]'),
     puffCanvas: root.querySelector<HTMLCanvasElement>('[data-vt-puff]'),
-    selectEl: root.querySelector<HTMLSelectElement>('[data-vt-select]'),
-    wordEl: root.querySelector<HTMLElement>('[data-vt-word]'),
+    chipEl: root.querySelector<HTMLButtonElement>('[data-vt-chip]'),
     items: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-item]')),
     floats: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-float]')),
     arts: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-art]')),
@@ -72,7 +68,7 @@ function animateExit(
 ): void {
   const prevDetail = dom.details[prevIndex];
   if (prevDetail && prevDetail.contains(document.activeElement)) {
-    dom.selectEl?.focus({ preventScroll: true });
+    dom.chipEl?.focus({ preventScroll: true });
   }
   if (prevDetail) {
     prevDetail.inert = true;
@@ -116,42 +112,10 @@ function animateEnter(dom: StageDom, nextIndex: number, dir: number, reduced: bo
   }
 }
 
-function swapWatermark(
-  wordEl: HTMLElement | null,
-  text: string,
-  dir: number,
-  reduced: boolean,
-  hasPrev: boolean,
-  onWatermarkChange: (text: string) => void,
-): void {
-  if (!wordEl || reduced || !hasPrev) {
-    onWatermarkChange(text);
-    return;
-  }
-  gsap.to(wordEl, {
-    yPercent: -30 * dir,
-    autoAlpha: 0,
-    duration: 0.25,
-    ease: 'power2.in',
-    overwrite: true,
-    onComplete: () => {
-      onWatermarkChange(text);
-      gsap.fromTo(
-        wordEl,
-        { yPercent: 30 * dir, autoAlpha: 0 },
-        { yPercent: 0, autoAlpha: 1, duration: 0.5, ease: 'expo.out', overwrite: true },
-      );
-    },
-  });
-}
-
 function collectKillTargets(dom: StageDom): Array<HTMLElement> {
   const targets = [...dom.items, ...dom.names, ...dom.details, ...dom.floats];
   if (dom.sticky) {
     targets.push(dom.sticky);
-  }
-  if (dom.wordEl) {
-    targets.push(dom.wordEl);
   }
   return targets;
 }
@@ -192,7 +156,6 @@ export function bindVitrineMotion(options: VitrineMotionOptions): () => void {
   gsap.registerPlugin(ScrollTrigger);
   const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = -1;
-  let currentWatermark = options.watermarks[0] ?? '';
   let floatingTween: gsap.core.Tween | null = null;
   initStageElements(dom);
 
@@ -217,11 +180,6 @@ export function bindVitrineMotion(options: VitrineMotionOptions): () => void {
     current = index;
     options.onActiveChange(index, prev);
     updateFloat(active);
-    const nextWatermark = options.watermarks[index] ?? '';
-    if (nextWatermark !== currentWatermark) {
-      currentWatermark = nextWatermark;
-      swapWatermark(dom.wordEl, nextWatermark, dir, reducedQuery.matches, prev >= 0, options.onWatermarkChange);
-    }
     if (prev >= 0) {
       animateExit(dom, prev, dir, reducedQuery.matches, options.onExitComplete);
     }
