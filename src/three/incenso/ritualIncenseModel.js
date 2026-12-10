@@ -21,15 +21,24 @@ const reference = {
 const length = 1.23;
 const socket = 0.069;
 
-function makeGrain() {
-  const width = 48;
-  const height = 128;
+function makeGrain(fibres = false, seed = 5042) {
+  const width = 128;
+  const height = 256;
   const pixels = new Uint8Array(width * height * 4);
-  const random = makeRandom(5042);
+  const random = makeRandom(seed);
+  const strands = Array.from({ length: width }, () => random());
   for (let index = 0; index < pixels.length; index += 4) {
+    const col = (index / 4) % width;
     const row = Math.floor(index / (width * 4));
-    const band = Math.sin(row * 1.57) * 21 + Math.sin(row * 0.43) * 13;
-    const shade = Math.round(Math.min(255, 145 + band + random() * 101));
+    let shade = 190 + random() * 48;
+    if (fibres) {
+      shade = 190 + strands[col] * 48 + random() * 13;
+    } else if (random() < 0.09) {
+      shade -= 65 + random() * 30;
+    } else {
+      shade += Math.sin(row * 0.13 + col * 0.31) * 7;
+    }
+    shade = Math.round(Math.max(0, Math.min(255, shade)));
     pixels.set([shade, shade, shade, 255], index);
   }
   const grain = new DataTexture(pixels, width, height);
@@ -58,7 +67,7 @@ export function makeHolder(radialSegments) {
       profile.map(([radius, y]) => new Vector2(radius, y)),
       radialSegments,
     ),
-    new MeshStandardMaterial({ color: 0x3e4551, roughness: 0.78 }),
+    new MeshStandardMaterial({ color: 0x3e4551, roughness: 0.85, roughnessMap: makeGrain(false, 763) }),
   );
 }
 
@@ -67,7 +76,7 @@ export function makeVareta(radialSegments) {
   pivot.position.y = socket;
   const bamboo = new Mesh(
     new CylinderGeometry(0.82, 1, 1, radialSegments),
-    new MeshStandardMaterial({ roughness: 0.87, transparent: true }),
+    new MeshStandardMaterial({ map: makeGrain(true, 194), roughness: 0.87, transparent: true }),
   );
   const coating = [
     [0, 0],
@@ -80,12 +89,13 @@ export function makeVareta(radialSegments) {
     [0.7, 1],
     [0, 1],
   ];
+  const grain = makeGrain();
   const paste = new Mesh(
     new LatheGeometry(
       coating.map(([radius, y]) => new Vector2(radius, y)),
       radialSegments,
     ),
-    new MeshStandardMaterial({ map: makeGrain(), roughness: 0.96, transparent: true }),
+    new MeshStandardMaterial({ map: grain, bumpMap: grain, bumpScale: 0.004, roughness: 0.96, transparent: true }),
   );
   const ash = new Mesh(
     new SphereGeometry(1, radialSegments, 5),

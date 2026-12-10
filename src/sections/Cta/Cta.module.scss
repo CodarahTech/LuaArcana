@@ -64,16 +64,6 @@
     0 0 120px rgb(236 238 242 / 35%),
     inset -40px -60px 120px rgb(40 112 151 / 45%);
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .38 0 0 0 0 .5 0 0 0 -1.6 1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: cover;
-    mix-blend-mode: multiply;
-    opacity: 0.2;
-  }
 }
 
 .moon-ring {
@@ -234,6 +224,11 @@
   .footer {
     padding-bottom: 4.5rem;
   }
+
+  .ft-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -254,5 +249,6 @@
   .content {
     position: relative;
     top: auto;
+    transform: none;
   }
 }

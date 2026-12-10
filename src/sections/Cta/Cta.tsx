@@ -12,16 +12,43 @@ const INSTAGRAM_HANDLE = '@_luaarcana';
 function setupCtaMotion(
   root: HTMLElement,
   moon: HTMLDivElement,
+  content: HTMLDivElement,
   revealTargets: readonly HTMLElement[],
 ): () => void {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
+  if (root.getBoundingClientRect().height === 0) {
     return () => {};
   }
 
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   gsap.registerPlugin(ScrollTrigger);
 
   const context = gsap.context(() => {
+    const fadeTrigger = {
+      trigger: root,
+      start: 'bottom bottom',
+      scrub: true,
+      invalidateOnRefresh: true,
+    };
+
+    if (reduced) {
+      gsap.to(content, {
+        autoAlpha: 0,
+        ease: 'none',
+        scrollTrigger: { ...fadeTrigger, end: 'bottom 97%' },
+      });
+    } else {
+      gsap.to(content, {
+        autoAlpha: 0,
+        y: () => window.innerHeight * 0.2,
+        ease: 'none',
+        scrollTrigger: { ...fadeTrigger, end: 'bottom 80%' },
+      });
+    }
+
+    if (reduced) {
+      return;
+    }
+
     gsap.fromTo(
       moon,
       { yPercent: 62, scale: 0.8 },
@@ -77,16 +104,18 @@ function CtaFooter() {
 export function Cta() {
   const ctaRef = useRef<HTMLElement>(null);
   const moonRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const root = ctaRef.current;
     const moon = moonRef.current;
+    const content = contentRef.current;
     const title = titleRef.current;
-    if (!root || !moon || !title) {
+    if (!root || !moon || !content || !title) {
       return;
     }
-    return setupCtaMotion(root, moon, [title]);
+    return setupCtaMotion(root, moon, content, [title]);
   }, []);
 
   return (
@@ -99,7 +128,7 @@ export function Cta() {
             <div className={styles['moon-disk']} />
             <div className={styles['moon-ring']} />
           </div>
-          <div className={styles.content}>
+          <div ref={contentRef} className={styles.content}>
             <h2 id="catalogo-titulo" ref={titleRef} className={styles.title}>
               Sua próxima intenção <em>começa aqui.</em>
             </h2>
