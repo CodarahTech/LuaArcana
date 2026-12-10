@@ -1,0 +1,386 @@
+{
+  "encoder": "sharp 0.34.5",
+  "quality": 75,
+  "maxWidth": 640,
+  "sourceJsonSha256": "2c7a18c961ebea08184db4b860fc3eed34e1bfff3dff4a7ff4c366a8407d06a6",
+  "produtos": [
+    {
+      "slug": "baunilha-black",
+      "source": "baunilha-black.jpg",
+      "sourceSha256": "4a222b1fd8e7325da0932508cc28bbf81c7a35174b4a92af010dc2c76e92e83f",
+      "files": {
+        "avif": {
+          "name": "baunilha-black.avif",
+          "sha256": "4ab5196a02c3988c043863a07186c78e2450c77792a0b1c4f6d6b228513b5676",
+          "bytes": 89569,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "baunilha-black.webp",
+          "sha256": "d91cf30992f06ce28bee386582c6675e530f29856f6cf742882e54ce4eb0bb4f",
+          "bytes": 62534,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "patchouli-e-ylang-ylang",
+      "source": "patchouli-e-ylang-ylang.jpg",
+      "sourceSha256": "9e0f53ab1e2db54fe235c80e8b14f326a850673b11561b53d387987bb5974881",
+      "files": {
+        "avif": {
+          "name": "patchouli-e-ylang-ylang.avif",
+          "sha256": "b64e71463e8ef941eafd85eb74cf9c86430bb61b01385d16516639419fbe23b6",
+          "bytes": 80707,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "patchouli-e-ylang-ylang.webp",
+          "sha256": "a61fc44f78dfef8d4e9ed0b00ff595a5ccad6ecc63398f8f98898ff9ba391c3f",
+          "bytes": 61880,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "laranja-e-cravo",
+      "source": "laranja-e-cravo.jpg",
+      "sourceSha256": "1b539e4b7b98f7a3adfc694594659ad4eb8201f4ea4781c7b9947f656011e18e",
+      "files": {
+        "avif": {
+          "name": "laranja-e-cravo.avif",
+          "sha256": "c3f316b03f1965597cf8d220bd6e1cb2a5a43bd95348fe0b06fd41ea6a964c54",
+          "bytes": 87146,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "laranja-e-cravo.webp",
+          "sha256": "16bc26f565b89132d2ef39cd0a6c540e81d4464d5ad6f484f1a201a1f429800c",
+          "bytes": 62702,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "laranja-pimenta",
+      "source": "laranja-pimenta.jpg",
+      "sourceSha256": "b7ab6f05adb925549ea87bb05baedc1599cec62873b06b203887184186cd0a7d",
+      "files": {
+        "avif": {
+          "name": "laranja-pimenta.avif",
+          "sha256": "8525a944204a2818cba024e205a5560e0a1478264b0bc7f167e36d4506a5505f",
+          "bytes": 65958,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "laranja-pimenta.webp",
+          "sha256": "544ec166f7697fd6fa729092a5febdc713194d1cb4cdc17cb357114f69d6c730",
+          "bytes": 42126,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "gardenia",
+      "source": "gardenia.jpg",
+      "sourceSha256": "f87e4291cd77b74c2768895b29ae091953b143c7ea5156c103cb78b9124d3c88",
+      "files": {
+        "avif": {
+          "name": "gardenia.avif",
+          "sha256": "be648b68f640b497f07b06cbc7f5493b58092d7ce5220de48f9c820afd7026e2",
+          "bytes": 75600,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "gardenia.webp",
+          "sha256": "6ab6f41d9cc0d2bb5d66888c6ac184e28ee05f8288bbe9e89071cc4e71721fda",
+          "bytes": 48052,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "sandalo",
+      "source": "sandalo.jpg",
+      "sourceSha256": "e5f337dd03eb69f9878ea5eeae42a21efe0af05c2a7a464344dd47257903566b",
+      "files": {
+        "avif": {
+          "name": "sandalo.avif",
+          "sha256": "cb925ac1bfe8bf7373be445d932c04a29f3b17d1907675dace931a6950f7ac6a",
+          "bytes": 78653,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "sandalo.webp",
+          "sha256": "0260a3052639eac77de20f91117177b09b4b87001e05fd6f5f4b882fc25f45ae",
+          "bytes": 51188,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "noite-mistica",
+      "source": "noite-mistica.jpg",
+      "sourceSha256": "c0fe2b511068bf69857a25a86dc9183eae5f4d802d062a731a30b04b8a0b1c1d",
+      "files": {
+        "avif": {
+          "name": "noite-mistica.avif",
+          "sha256": "3cd04faf7d51b88d8c0cafe19deee3ac518543eac099ad90f56bebc7b56049e7",
+          "bytes": 78851,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "noite-mistica.webp",
+          "sha256": "9c7ca4e04f4f7c0c54ee9c89c7262385f1b9ff5cc0826bc36fb003a4cf7b691e",
+          "bytes": 52518,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "palo-santo",
+      "source": "palo-santo.jpg",
+      "sourceSha256": "85a5d1fcc1b1b3708f2f5f0efadc04ef2f8f04b08f1a4a38a3a62ad47a92af28",
+      "files": {
+        "avif": {
+          "name": "palo-santo.avif",
+          "sha256": "feb85be53a10b00d14c3a8e0c88a3e255d7257740e1bae7d3f2f9435309cfacb",
+          "bytes": 77766,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "palo-santo.webp",
+          "sha256": "a19d472570c9d036f13d05625d8ec6102aeb9a8be33c3f472691654a027a9a43",
+          "bytes": 52812,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "rosas",
+      "source": "rosas.jpg",
+      "sourceSha256": "c629fdb57bd3f1a56ba3a2d75337a078e2209cf9946c402277bc7c68e7ea3a78",
+      "files": {
+        "avif": {
+          "name": "rosas.avif",
+          "sha256": "857a6defe21d5a1a39e9dcc820476036fe59b536bace8abb64a64557895740e9",
+          "bytes": 83740,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "rosas.webp",
+          "sha256": "c55d766bed8be9c4ed5d5f482ba2d1d0c6cad9560a49ffca34c0e30971194ea6",
+          "bytes": 52868,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "turmalina-negra",
+      "source": "turmalina-negra.jpg",
+      "sourceSha256": "ca795a2f33cfe0590e0233c4cae9924cd96f2a63f2c4721143b14d543c926058",
+      "files": {
+        "avif": {
+          "name": "turmalina-negra.avif",
+          "sha256": "c31dfbcdb16a680d914d13348a9854bf98340cc12b6b89f998e1bb4b89b645ca",
+          "bytes": 52270,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "turmalina-negra.webp",
+          "sha256": "49213f12492acdabe4d8b0cc70127cecd0bba024157a3856b4d932ceed71cd44",
+          "bytes": 37958,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "mil-flores",
+      "source": "mil-flores.jpg",
+      "sourceSha256": "2b797d8e796e61733554ce6d2bb77d20c678fd261d6045a6270dbbf8a8fec95a",
+      "files": {
+        "avif": {
+          "name": "mil-flores.avif",
+          "sha256": "9bcd2d00247417ebc7aa90a23392fd56c8070db4a8b54808d623054f0bae959b",
+          "bytes": 71844,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "mil-flores.webp",
+          "sha256": "6051a7772ce54af9c8b501e6ea2bad52c9e891c670cbaf41eb03d87573db0dbb",
+          "bytes": 48036,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "figo-e-magnolia",
+      "source": "figo-e-magnolia.jpg",
+      "sourceSha256": "6b9654fbb9c4131c10ac075921831780e9e9f80f72eb06bdc416611f3772fae9",
+      "files": {
+        "avif": {
+          "name": "figo-e-magnolia.avif",
+          "sha256": "b6f726cfdb37f16442d2aabfae9a8268ae975e061028d30e7315d43184300b2b",
+          "bytes": 80698,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "figo-e-magnolia.webp",
+          "sha256": "122d731a2213f0fce309eca0775e4ac74139dafdb8fd2139d4308ddbd29763ee",
+          "bytes": 60274,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "cha-verde-e-jasmim",
+      "source": "cha-verde-e-jasmim.jpg",
+      "sourceSha256": "01fccbddb5655100e96bbcc0f799730b04d39d9bc535fa9721d62b06b9bd5089",
+      "files": {
+        "avif": {
+          "name": "cha-verde-e-jasmim.avif",
+          "sha256": "9cc7e1cec3b4d5a2f69af0a8d94baa6dbc9fdd15256cce3d521c6b47756d9be7",
+          "bytes": 100632,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "cha-verde-e-jasmim.webp",
+          "sha256": "1d4868830c84fdbe499ddffdca9c16cceb7abb82b22e4e8a1fa06a52ee0f9d87",
+          "bytes": 70254,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "sete-ervas",
+      "source": "sete-ervas.jpg",
+      "sourceSha256": "9572285505c1be88f2a13ae64cf73b5f0d789d85aead6128f0622fdb848d8a48",
+      "files": {
+        "avif": {
+          "name": "sete-ervas.avif",
+          "sha256": "84cce404319b271d630699ccf4e7520df217b9088da40f7b581dd95bfcf1facd",
+          "bytes": 83825,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "sete-ervas.webp",
+          "sha256": "b5b90ff7442e62e07ef58d1c6ce017624abfab608278c19f094f74c905b57099",
+          "bytes": 61828,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "sandalo-para-acalmar",
+      "source": "sandalo-para-acalmar.jpg",
+      "sourceSha256": "03065830b68a7e6f65283e792635705ccfc6f77de43d2ba986257616b0547fcc",
+      "files": {
+        "avif": {
+          "name": "sandalo-para-acalmar.avif",
+          "sha256": "6995a98d1f4ba11eb392cca9007ae108ad17e5a6eb927fda978111343a6b07bd",
+          "bytes": 92651,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "sandalo-para-acalmar.webp",
+          "sha256": "77144bd67cc8fead82acaeb8b67f83b84a0f0cfb08efa8faf7be6ceb2706089f",
+          "bytes": 68154,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "salvia-e-roma",
+      "source": "salvia-e-roma.jpg",
+      "sourceSha256": "9cb302526453f63409e54287fbe1e84f1bb96ec21c7b271305b1bb0cc07f1e3c",
+      "files": {
+        "avif": {
+          "name": "salvia-e-roma.avif",
+          "sha256": "5dc8a39ed0d9a1495b7f4afd561e47f6aa3b735a3261ed28fd22dc63af72bed5",
+          "bytes": 81825,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "salvia-e-roma.webp",
+          "sha256": "9211ce28eed47df590fefa6eddf2399bf3cb0a0562b1894167f19fca4915c40f",
+          "bytes": 60226,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "rosas-e-sandalo",
+      "source": "rosas-e-sandalo.jpg",
+      "sourceSha256": "e3a8ec5c2313d59b6ec91230d863cdb22f55804b14330b8ed2e14686ad213eff",
+      "files": {
+        "avif": {
+          "name": "rosas-e-sandalo.avif",
+          "sha256": "a287421f0311fe85d11c14517dbd122ce5e4880627cc917d53cebd1910e88170",
+          "bytes": 93024,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "rosas-e-sandalo.webp",
+          "sha256": "56e3ad35b9c28eb887d0649727c119a4ab4b3a4665cf10b3c17dc8b1b35091a1",
+          "bytes": 67154,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "pera-e-fresia",
+      "source": "pera-e-fresia.jpg",
+      "sourceSha256": "6e1c3c72608820bd8e7119908b4b01fc858724760f122abcddc33dd91449f47d",
+      "files": {
+        "avif": {
+          "name": "pera-e-fresia.avif",
+          "sha256": "c9fa53e13530dd4a726c96d3ce87f89c8a55748aafb7844bbd36e78c540e73d0",
+          "bytes": 108030,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "pera-e-fresia.webp",
+          "sha256": "1e44b81163c681f29ca5640bda30b2efe4553d39bd933ac88e98881704921972",
+          "bytes": 75096,
+          "width": 640,
+          "height": 853
+        }
+      }
+    }
+  ]
+}
