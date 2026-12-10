@@ -1,6 +1,7 @@
 import { StrictMode, useRef } from 'react';
-import { cleanup, render, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import { useCursor } from '../hooks/useCursor';
 import { useMotion } from '../hooks/useMotion';
 
 function MotionFixture() {
@@ -148,5 +149,149 @@ test('remove recursos do app ao desmontar e remontar em StrictMode', async () =>
     expect(advanceFrame).not.toHaveBeenCalled();
     expectResources(0);
     logResources(cycle, 'desmontado');
+  }
+});
+
+function GlobalsFixture() {
+  const root = useRef<HTMLElement>(null);
+  const cursor = useRef<HTMLDivElement>(null);
+  useMotion(root);
+  useCursor(cursor);
+  return (
+    <>
+      <main ref={root}>
+        <h2 data-reveal="lines">Lua Arcana</h2>
+        <p data-reveal="fade">Ritual</p>
+        <div data-eclipse="circle" />
+        <div data-eclipse="phase" />
+        <strong data-count-to="28">28</strong>
+        <button type="button" data-magnetic="0.3">
+          Explorar
+        </button>
+      </main>
+      <div ref={cursor} className="pointer-ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200" />
+      </div>
+    </>
+  );
+}
+
+test('remove listeners do cursor, grão, eclipses, contadores e botões magnéticos em StrictMode', async () => {
+  const getBounds = HTMLElement.prototype.getBoundingClientRect;
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    if (this.hasAttribute('data-magnetic')) {
+      return new DOMRect(100, 100, 120, 44);
+    }
+    if (this.hasAttribute('data-reveal') || this.hasAttribute('data-count-to')) {
+      return new DOMRect(0, 2000, 300, 80);
+    }
+    return getBounds.call(this);
+  });
+
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('pointer: fine'),
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  }));
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+
+  const trackedEvents = new Set([
+    'pointermove',
+    'pointerdown',
+    'pointerup',
+    'pointerover',
+    'pointerout',
+    'pointerleave',
+    'pointerenter',
+  ]);
+  const activeListeners = new Map<string, number>();
+  const bump = (key: string, delta: number) => {
+    const next = (activeListeners.get(key) ?? 0) + delta;
+    if (next <= 0) {
+      activeListeners.delete(key);
+    } else {
+      activeListeners.set(key, next);
+    }
+  };
+
+  const winAdd = window.addEventListener.bind(window);
+  const winRem = window.removeEventListener.bind(window);
+  const docAdd = document.addEventListener.bind(document);
+  const docRem = document.removeEventListener.bind(document);
+  vi.spyOn(window, 'addEventListener').mockImplementation((type, fn, opts) => {
+    if (trackedEvents.has(type)) {
+      bump(`win:${type}`, 1);
+    }
+    winAdd(type, fn, opts);
+  });
+  vi.spyOn(window, 'removeEventListener').mockImplementation((type, fn, opts) => {
+    if (trackedEvents.has(type)) {
+      bump(`win:${type}`, -1);
+    }
+    winRem(type, fn, opts);
+  });
+  vi.spyOn(document, 'addEventListener').mockImplementation((type, fn, opts) => {
+    if (trackedEvents.has(type)) {
+      bump(`doc:${type}`, 1);
+    }
+    docAdd(type, fn, opts);
+  });
+  vi.spyOn(document, 'removeEventListener').mockImplementation((type, fn, opts) => {
+    if (trackedEvents.has(type)) {
+      bump(`doc:${type}`, -1);
+    }
+    docRem(type, fn, opts);
+  });
+
+  const { ScrollTrigger, getLenis } = await import('../hooks/startMotion');
+
+  for (const cycle of [1, 2]) {
+    const page = render(
+      <StrictMode>
+        <GlobalsFixture />
+      </StrictMode>,
+    );
+
+    await waitFor(() => {
+      expect(getLenis()).not.toBeNull();
+      expect(ScrollTrigger.getAll().length).toBeGreaterThanOrEqual(5);
+    });
+
+    expect(document.documentElement.classList.contains('has-cursor')).toBe(true);
+    expect(document.querySelector('.grain')).not.toBeNull();
+    expect(document.querySelector('.cursor-trail')).not.toBeNull();
+    expect(document.querySelector('.cursor-dot')).not.toBeNull();
+
+    const button = page.getByRole('button', { name: 'Explorar' });
+    fireEvent.pointerMove(window, { clientX: 140, clientY: 120 });
+    fireEvent.pointerMove(button, { clientX: 160, clientY: 122 });
+    fireEvent.pointerOver(button);
+    expect(page.container.querySelector('.cursor')?.classList.contains('is-hover')).toBe(true);
+    fireEvent.pointerDown(window);
+    expect(page.container.querySelector('.cursor')?.classList.contains('is-down')).toBe(true);
+    fireEvent.pointerUp(window);
+    expect(button.style.getPropertyValue('--hx')).toBe('50%');
+
+    page.unmount();
+
+    expect(getLenis()).toBeNull();
+    expect(ScrollTrigger.getAll()).toHaveLength(0);
+    expect(document.documentElement.classList.contains('has-cursor')).toBe(false);
+    expect(document.querySelector('.grain')).toBeNull();
+    expect(document.querySelector('.cursor-trail')).toBeNull();
+    expect(document.querySelector('.cursor-dot')).toBeNull();
+    expect(Array.from(activeListeners.entries()), `StrictMode ciclo ${cycle}`).toEqual([]);
   }
 });

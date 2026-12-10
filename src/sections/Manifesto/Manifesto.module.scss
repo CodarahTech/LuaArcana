@@ -1,0 +1,88 @@
+@use '../../styles/tokens' as *;
+
+.manifesto {
+  position: relative;
+  min-height: 130vh;
+  display: grid;
+  place-items: center;
+  padding: 22vh clamp(1.25rem, 4vw, 4rem);
+  background: radial-gradient(70% 50% at 50% 50%, rgb(18 24 49 / 90%), transparent 70%), $night;
+  overflow: hidden;
+}
+
+.ash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  max-width: 1180px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 3rem;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #7e99b7;
+}
+
+.text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 5.2vw, 5rem);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: $moon;
+  margin: 0;
+
+  em {
+    font-style: italic;
+    color: $sky;
+  }
+}
+
+.word {
+  will-change: opacity;
+}
+
+.stats {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  border-top: 1px solid rgb(186 198 214 / 15%);
+  padding-top: 2.5rem;
+
+  strong {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 1;
+    color: $moon;
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: $sky;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

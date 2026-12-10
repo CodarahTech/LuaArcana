@@ -7,6 +7,11 @@ export function useMotion(ref: RefObject<HTMLElement | null>) {
       return;
     }
 
+    const grain = document.createElement('div');
+    grain.className = 'grain';
+    grain.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(grain);
+
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let cancelled = false;
     let dispose: (() => void) | undefined;
@@ -37,6 +42,7 @@ export function useMotion(ref: RefObject<HTMLElement | null>) {
       cancelled = true;
       preference.removeEventListener('change', syncPreference);
       dispose?.();
+      grain.remove();
     };
   }, [ref]);
 }

@@ -17,10 +17,12 @@ export function Cristais() {
     <section id="cristais" className={styles.section} aria-labelledby="cristais-titulo">
       <CrystalCave>
         <header className={styles.header}>
-          <h2 id="cristais-titulo">
+          <h2 id="cristais-titulo" data-reveal="lines">
             Tabela periódica <em>mística</em>
           </h2>
-          <p>Pedra e fumaça trabalham juntas. Selecione um cristal para ver seus detalhes.</p>
+          <p data-reveal="fade">
+            Pedra e fumaça trabalham juntas. Selecione um cristal para ver seus detalhes.
+          </p>
         </header>
         <div className={styles.layout}>
           <CrystalTable selected={selected} select={select} />

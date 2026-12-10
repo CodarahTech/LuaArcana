@@ -22,11 +22,8 @@ a {
   outline-offset: 4px;
 }
 
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  padding: 1rem clamp(1rem, 5vw, 4rem);
+html {
+  scroll-padding-top: 6.5rem;
 }
 
 .hero {
@@ -92,7 +89,148 @@ h2 {
   height: 100%;
 }
 
+/* ---------- cursor de brasa e rastro ---------- */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.pointer-ring.cursor {
+  display: block;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  z-index: 301;
+  pointer-events: none;
+  opacity: 0;
+
+  > svg {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    color: $moon;
+    scale: 0.2;
+    opacity: 0;
+    transition:
+      scale 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+      opacity 0.4s;
+    animation: cursor-spin 10s linear infinite;
+  }
+
+  &.is-hover > svg {
+    scale: 1;
+    opacity: 1;
+  }
+
+  &.is-down > svg {
+    scale: 0.8;
+  }
+}
+
+.cursor-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #ffd9a8;
+  box-shadow:
+    0 0 6px 2px rgb(232 162 92 / 90%),
+    0 0 18px 6px rgb(232 162 92 / 35%);
+  transition:
+    transform 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.4s;
+}
+
+.pointer-ring.cursor.is-hover .cursor-dot {
+  transform: scale(0.6);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pointer-ring.cursor,
+  .cursor-trail {
+    display: none;
+  }
+}
+
+/* ---------- grão de filme ---------- */
+.grain {
+  position: fixed;
+  inset: -100%;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0.075;
+  will-change: transform;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(6) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(5%, -7%); }
+  60% { transform: translate(-3%, 9%); }
+  80% { transform: translate(8%, 2%); }
+  100% { transform: translate(-2%, -4%); }
+}
+
+@keyframes cursor-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- revelações, eclipses e botões magnéticos ---------- */
+.split-line {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+[data-eclipse] {
+  will-change: clip-path;
+}
+
+[data-magnetic] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(186 198 214 / 24%);
+    clip-path: circle(0% at var(--hx, 50%) var(--hy, 50%));
+    transition: clip-path 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  &:is(:hover, :focus-visible)::before {
+    clip-path: circle(150% at var(--hx, 50%) var(--hy, 50%));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+
+  .pointer-ring.cursor,
+  .cursor-trail {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
