@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import logoHorizontalClara from '../../assets/logo/logo-horizontal-clara.svg';
 import { getAmbient } from './audio';
+import { SECTION_SCROLL_ENABLED } from '../hooks/sectionScrollConfig';
+import { getSectionScroll } from '../hooks/sectionScrollAccess';
 import styles from './Navbar.module.scss';
 
 const links = [
@@ -163,6 +165,9 @@ function useHistoryNavigation(
   setOpen: (open: boolean) => void,
 ) {
   useEffect(() => {
+    if (SECTION_SCROLL_ENABLED) {
+      return;
+    }
     const previousRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
     let initialFrame = 0;
@@ -214,6 +219,9 @@ export function Navbar() {
     event.preventDefault();
     event.stopPropagation();
     setOpen(false);
+    if (getSectionScroll()?.navigate(hash)) {
+      return;
+    }
     target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
     if (window.location.hash !== hash) {

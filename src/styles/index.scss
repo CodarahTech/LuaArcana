@@ -237,3 +237,16 @@ h2 {
     scroll-behavior: auto !important;
   }
 }
+
+html[data-section-scroll-snap] {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--section-snap-offset, 0px);
+}
+
+[data-section-scroll-stop] {
+  scroll-snap-align: start;
+}
+
+[data-section-rebound] {
+  translate: 0 var(--section-rebound-y, 0);
+}
