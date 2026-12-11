@@ -16,12 +16,31 @@
 
 .content {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(5.5rem, 14vh, 10rem);
-  text-align: center;
+  z-index: 1;
+  isolation: isolate;
+  top: clamp(7rem, 16vh, 10rem);
+  right: clamp(1.5rem, 3vw, 2.5rem);
+  width: min(31vw, 28rem);
+  text-align: left;
   pointer-events: none;
-  padding: 0 1rem;
+  padding: 1rem 1.25rem;
+  text-shadow: 0 2px 16px rgb(5 7 13 / 85%);
+}
+
+.content::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1.5rem -2rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(5 7 13 / 58%) 0%,
+    rgb(5 7 13 / 28%) 56%,
+    transparent 82%
+  );
+  filter: blur(16px);
+  content: '';
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -38,11 +57,11 @@
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 300;
-  font-size: clamp(2.8rem, 6.4vw, 7.4rem);
   line-height: 0.9;
   letter-spacing: 0.18em;
   display: grid;
-  grid-template-columns: 1fr 13vw 1fr;
+  grid-template-columns: 1fr;
+  font-size: clamp(2.8rem, 5vw, 5.4rem);
   align-items: end;
   text-transform: uppercase;
   color: $moon;
@@ -52,12 +71,12 @@
 }
 
 .word:first-child {
-  text-align: right;
+  text-align: left;
 }
 
 .word:last-child {
   text-align: left;
-  margin-right: -0.18em;
+  margin-right: 0;
 }
 
 .char {
@@ -159,7 +178,27 @@
   }
 
   .content {
-    bottom: 18vh;
+    top: clamp(6rem, 12vh, 7.25rem);
+    right: 0;
+    left: 0;
+    width: auto;
+    text-align: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .content::before {
+    inset: -0.5rem 0.25rem;
+    filter: blur(12px);
+    background: radial-gradient(
+      ellipse at center,
+      rgb(5 7 13 / 62%) 0%,
+      rgb(5 7 13 / 32%) 62%,
+      transparent 88%
+    );
+  }
+
+  .eyebrow {
+    margin-bottom: 0.65rem;
   }
 
   .hint,
@@ -168,9 +207,8 @@
   }
 
   .title {
-    letter-spacing: 0.12em;
-    grid-template-columns: 1fr;
-    font-size: 15vw;
+    letter-spacing: 0.1em;
+    font-size: clamp(2.25rem, 11.5vw, 3.4rem);
   }
 
   .word:first-child,
@@ -178,8 +216,13 @@
     text-align: center;
   }
 
-  .word:last-child {
-    margin-right: -0.12em;
+  .sub {
+    margin-top: 0.65rem;
+  }
+
+  .phrase {
+    margin-top: 0.75rem;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
   }
 }
 
