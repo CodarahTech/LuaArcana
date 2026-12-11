@@ -2,10 +2,10 @@
 
 .manifesto {
   position: relative;
-  min-height: 130vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: clamp(7rem, 16vh, 10rem) clamp(1.25rem, 4vw, 4rem) 18vh;
+  padding: var(--section-content-inset) clamp(1.25rem, 4vw, 4rem) clamp(1.25rem, 5vh, 4rem);
   background: radial-gradient(70% 50% at 50% 50%, rgb(18 24 49 / 90%), transparent 70%), $night;
   overflow: hidden;
 }
@@ -51,8 +51,14 @@
   }
 }
 
-.word {
-  will-change: opacity;
+@media (prefers-reduced-motion: no-preference) {
+  .word[data-manifesto-word='false'] {
+    opacity: 0.15;
+  }
+
+  .text[data-manifesto-animate='true'] .word {
+    transition: opacity 300ms ease-out;
+  }
 }
 
 .stats {
