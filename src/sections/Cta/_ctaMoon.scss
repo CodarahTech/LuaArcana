@@ -6,7 +6,8 @@
   aspect-ratio: 1;
   margin-left: calc(min(116vmin, 1060px) / -2);
   margin-top: calc(min(116vmin, 1060px) / -2);
-  will-change: transform;
+  transform: translateY(calc(62% - 58% * var(--cta-reading, 0)))
+    scale(calc(0.8 + 0.2 * var(--cta-reading, 0)));
 }
 
 .moon-halo {
@@ -74,6 +75,7 @@
   position: absolute;
   inset: 0;
   opacity: 0.55;
+  transform: rotate(calc(120deg * var(--cta-reading, 0)));
 
   svg {
     width: 100%;
@@ -90,5 +92,15 @@
     width: min(144vw, 560px);
     margin-left: calc(min(144vw, 560px) / -2);
     margin-top: calc(min(144vw, 560px) / -2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon {
+    transform: translateY(4%);
+  }
+
+  .moon-ring {
+    transform: rotate(120deg);
   }
 }
