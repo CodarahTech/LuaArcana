@@ -4,13 +4,12 @@
 
 .rituais {
   position: relative;
-  height: 280svh;
   background: $night;
 }
 
 .anchors {
   position: absolute;
-  inset: 0 0 100svh;
+  inset: 0 0 auto;
   pointer-events: none;
 }
 
@@ -22,12 +21,11 @@
 }
 
 .sticky {
-  position: sticky;
-  top: 0;
+  position: relative;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
   gap: clamp(0.8rem, 2.3vh, 1.6rem);
-  height: 100svh;
+  min-height: 100svh;
   padding: clamp(5.5rem, 13vh, 8rem) clamp(5rem, 6.5vw, 6rem) clamp(1rem, 5vh, 3.1rem);
   isolation: isolate;
 }
@@ -38,6 +36,7 @@
   z-index: -1;
   pointer-events: none;
   opacity: 0.28;
+  transition: opacity 0.4s ease;
   background: radial-gradient(ellipse at 50% 48%, #203451 0%, transparent 65%);
 }
 
@@ -117,6 +116,7 @@
 }
 
 .ring {
+  transition: transform 0.45s ease;
   will-change: transform;
 
   svg {
@@ -212,6 +212,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ring {
+  transition: transform 0.45s ease;
     will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .bg {
+    transition: none;
   }
 }

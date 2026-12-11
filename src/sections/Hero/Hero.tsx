@@ -1,13 +1,13 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore, type RefObject } from 'react';
 import hero640 from '../../assets/hero/hero-640.webp';
 import hero1024 from '../../assets/hero/hero-1024.webp';
 import hero1600 from '../../assets/hero/hero-1600.webp';
 import heroPortrait390 from '../../assets/hero/hero-portrait-390.webp';
 import heroPortrait780 from '../../assets/hero/hero-portrait-780.webp';
 import { moonPhaseToday } from '../../components/MoonPhase/moonPhaseToday';
-import { useThreeHost } from '../../hooks/useThreeHost';
 import { OrganicMoonRing } from '../Loader/OrganicMoonRing';
-import { setupHeroMotion } from './heroMotion';
+import { useHeroAdapter } from './useHeroAdapter';
+import { useThreeHost } from '../../hooks/useThreeHost';
 import styles from './Hero.module.scss';
 
 async function loadHeroScene() {
@@ -27,44 +27,54 @@ function getServerMoonLabel(): string {
   return 'Hoje no céu';
 }
 
+function HeroPoster({ className }: { readonly className?: string }) {
+  return (
+    <picture className={className}>
+      <source
+        media="(orientation: portrait)"
+        srcSet={`${heroPortrait390} 390w, ${heroPortrait780} 780w`}
+        sizes="100vw"
+      />
+      <img
+        className={styles.poster}
+        src={hero1024}
+        srcSet={`${hero640} 640w, ${hero1024} 1024w, ${hero1600} 1600w`}
+        sizes="100vw"
+        width={1600}
+        height={900}
+        fetchPriority="high"
+        alt=""
+      />
+    </picture>
+  );
+}
+
+function HeroScene({ hostRef }: { readonly hostRef: RefObject<HTMLDivElement | null> }) {
+  useThreeHost(hostRef, { load: loadHeroScene });
+  return null;
+}
+
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
-  const hostRef = useRef<HTMLDivElement>(null);
   const moonLabel = useSyncExternalStore(subscribeNoop, getClientMoonLabel, getServerMoonLabel);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const { mounted } = useHeroAdapter(rootRef, hostRef);
 
-  useThreeHost(hostRef, { load: loadHeroScene });
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const host = hostRef.current;
-    if (!root || !host) {
-      return;
-    }
-    return setupHeroMotion(root, host);
-  }, []);
+  let sceneHost;
+  if (mounted) {
+    sceneHost = <HeroScene hostRef={hostRef} />;
+  }
 
   return (
     <section id="hero" ref={rootRef} className={styles.hero} aria-labelledby="hero-titulo">
       <div className={styles.sticky}>
-        <picture>
-          <source
-            media="(orientation: portrait)"
-            srcSet={`${heroPortrait390} 390w, ${heroPortrait780} 780w`}
-            sizes="100vw"
-          />
-          <img
-            className={styles.poster}
-            src={hero1024}
-            srcSet={`${hero640} 640w, ${hero1024} 1024w, ${hero1600} 1600w`}
-            sizes="100vw"
-            width={1600}
-            height={900}
-            fetchPriority="high"
-            alt=""
-          />
-        </picture>
-        <div ref={hostRef} className={styles['canvas-host']} aria-hidden="true" />
-        <div className={styles.vignette} aria-hidden="true" />
+        <div className={styles.backdrop}>
+          <HeroPoster className={styles['poster-sea']} />
+          <HeroPoster className={styles['poster-sky']} />
+          <div ref={hostRef} className={styles['canvas-host']} aria-hidden="true" />
+          {sceneHost}
+          <div className={styles.vignette} aria-hidden="true" />
+        </div>
 
         <div data-hero-content className={styles.content}>
           <p data-hero-eyebrow className={styles.eyebrow}>

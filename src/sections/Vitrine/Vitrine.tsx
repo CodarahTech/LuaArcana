@@ -9,6 +9,7 @@ import {
   type FotoCatalogo,
   type VitrineProps,
 } from './vitrineCatalog';
+import { useVitrineAdapter } from './useVitrineAdapter';
 import { bindVitrineMotion } from './vitrineMotion';
 import styles from './Vitrine.module.scss';
 
@@ -21,17 +22,18 @@ function ShowcaseSection({
   readonly colecoes: readonly ColecaoVitrine[];
   readonly fotos: Readonly<Record<string, FotoCatalogo>>;
 }) {
+  const { mounted, selected } = useVitrineAdapter(colecoes);
   const rootRef = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState<ReadonlySet<string>>(() => new Set());
 
   useEffect(() => {
     const root = rootRef.current;
-    if (root) {
+    if (root && mounted) {
       return bindVitrineMotion(root, (slugs) => {
         setSeen((previous) => new Set([...previous, ...slugs]));
       });
     }
-  }, [colecoes]);
+  }, [colecoes, mounted]);
 
   return (
     <section
@@ -62,7 +64,8 @@ function ShowcaseSection({
                   key={item.slug}
                   item={item}
                   foto={fotos[item.slug]}
-                  loadPhoto={seen.has(item.slug)}
+                  loadPhoto={mounted && seen.has(item.slug)}
+                  selected={item.slug === selected}
                 />
               ))}
             </div>

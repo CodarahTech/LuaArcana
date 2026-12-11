@@ -1,4 +1,4 @@
-import { type MouseEvent, type RefObject } from 'react';
+import { type MouseEvent } from 'react';
 import type { FaseRitual } from '../../data/fases';
 import { MoonPhase } from '../../components/MoonPhase/MoonPhase';
 import { IncenseArt } from './IncenseArt';
@@ -55,24 +55,24 @@ export function SuggestedIncenseList({
   );
 }
 
-function delegateToLenis(event: MouseEvent<HTMLAnchorElement>) {
+function activatePhase(event: MouseEvent<HTMLAnchorElement>, select: () => void) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return;
   }
-  if (document.documentElement.classList.contains('lenis')) {
-    // Lenis handles hash links on window with anchors enabled. Leave the event bubbling.
-    event.preventDefault();
-  }
+  event.preventDefault();
+  select();
 }
 
 export function RitualTimeline({
   fases,
   activeIndex,
-  barRef,
+  turn,
+  select,
 }: {
   readonly fases: readonly FaseRitual[];
   readonly activeIndex: number;
-  readonly barRef: RefObject<HTMLElement | null>;
+  readonly turn: number;
+  readonly select: (index: number) => void;
 }) {
   return (
     <nav className={styles.timeline} aria-label="Fases da lua">
@@ -87,7 +87,7 @@ export function RitualTimeline({
             className={styles.tick}
             href={'#ritual-' + fase.id}
             aria-current={index === activeIndex && 'step'}
-            onClick={delegateToLenis}
+            onClick={(event) => activatePhase(event, () => select(index))}
           >
             <span className={styles['tick-moon']}>
               <MoonPhase phase={iconPhase} />
@@ -97,7 +97,7 @@ export function RitualTimeline({
         );
       })}
       <div className={styles.bar} aria-hidden="true">
-        <i ref={barRef} />
+        <i style={{ transform: `scaleX(${turn})` }} />
       </div>
     </nav>
   );

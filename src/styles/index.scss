@@ -240,7 +240,7 @@ h2 {
 
 html[data-section-scroll-snap] {
   scroll-snap-type: y proximity;
-  scroll-padding-top: var(--section-snap-offset, 0px);
+  scroll-padding-top: var(--section-snap-offset, 0);
 }
 
 [data-section-scroll-stop] {

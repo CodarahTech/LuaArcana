@@ -12,6 +12,8 @@ const motion = vi.hoisted(() => ({
   }>),
 }));
 
+vi.mock('../hooks/sectionScrollConfig', () => ({ SECTION_SCROLL_ENABLED: false }));
+
 vi.mock('../hooks/startMotion', () => ({
   getLenis: () => ({ scrollTo: motion.scrollTo }),
   ScrollTrigger: { refresh: motion.refresh, getAll: motion.getAll },

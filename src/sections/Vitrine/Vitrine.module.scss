@@ -100,11 +100,13 @@
   }
 
   &:focus-within,
-  &:target {
+  &:target,
+  &[data-vt-selected='true'] {
     animation: none;
   }
 
-  &:target {
+  &:target,
+  &[data-vt-selected='true'] {
     border-radius: 0.35rem;
     outline: 1px solid $sky;
     outline-offset: 0.24rem;

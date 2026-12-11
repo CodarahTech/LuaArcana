@@ -3,14 +3,12 @@
 
 .hero {
   position: relative;
-  height: 340vh;
   background: $night;
 }
 
 .sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  min-height: 100svh;
   overflow: hidden;
 }
 
@@ -173,10 +171,6 @@
 }
 
 @media (max-width: 820px) {
-  .hero {
-    height: 300vh;
-  }
-
   .content {
     top: clamp(6rem, 12vh, 7.25rem);
     right: 0;
@@ -227,15 +221,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero {
-    height: auto;
-    min-height: 100svh;
-  }
-
-  .sticky {
-    position: relative;
-  }
-
   .discover-ring {
     animation: none;
   }

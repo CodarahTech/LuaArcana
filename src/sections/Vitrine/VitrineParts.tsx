@@ -84,14 +84,16 @@ export function ProductCard({
   item,
   foto,
   loadPhoto,
+  selected,
 }: {
   readonly item: ProdutoVitrine;
   readonly foto: FotoCatalogo | undefined;
   readonly loadPhoto: boolean;
+  readonly selected: boolean;
 }) {
   const id = vitrineAnchorId(item.slug);
   return (
-    <article id={id} data-slug={item.slug} className={styles.card} aria-labelledby={`${id}-nome`}>
+    <article id={id} data-slug={item.slug} data-vt-selected={selected} className={styles.card} aria-labelledby={`${id}-nome`}>
       <div data-vt-media className={styles.media}>
         <ProductMedia key={foto?.webp} item={item} foto={foto} loadPhoto={loadPhoto} />
       </div>

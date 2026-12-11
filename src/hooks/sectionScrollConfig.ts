@@ -1,4 +1,4 @@
-export const SECTION_SCROLL_ENABLED = false;
+export const SECTION_SCROLL_ENABLED = true;
 
 export const sectionScrollConfig = {
   edgePx: 8,
@@ -13,7 +13,7 @@ export const sectionScrollConfig = {
   cooldownMs: 220,
   touchPx: 56,
   touchPxPerMs: 0.28,
-  touchVelocityMs: 80,
+  touchVelocityMs: 110,
   verticalRatio: 1.4,
   reboundPx: 12,
   reboundMs: 140,

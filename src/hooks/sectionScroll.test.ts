@@ -90,7 +90,7 @@ function fixture(hash = '') {
 
 test('arma a curta, retorna abaixo do limiar e cruza as bordas da alta nos dois sentidos', async () => {
   const view = fixture();
-  expect(SECTION_SCROLL_ENABLED).toBe(false);
+  expect(SECTION_SCROLL_ENABLED).toBe(true);
   expect(view.wheel(2)).toBe(true);
   expect(view.controller.getSnapshot().state).toBe('edge-armed');
   expect(document.querySelector('[data-section-rebound]')).not.toBeNull();
@@ -201,7 +201,7 @@ test('deep link seleciona conteúdo local e Back/Forward restauram fração e fo
   expect(document.activeElement?.textContent).toBe('Final');
 });
 
-test('resize preserva leitura e movimento reduzido deixa entrada e snap nativos', async () => {
+test('resize preserva leitura e movimento reduzido deixa a rolagem livre', async () => {
   const view = fixture();
   view.controller.navigate('#tall');
   view.scroll(850);
@@ -211,9 +211,9 @@ test('resize preserva leitura e movimento reduzido deixa entrada e snap nativos'
   view.reduce(true);
   expect(view.wheel(20)).toBe(false);
   expect(view.key('PageDown')).toBe(false);
-  expect(document.documentElement.hasAttribute('data-section-scroll-snap')).toBe(true);
+  expect(document.documentElement.hasAttribute('data-section-scroll-snap')).toBe(false);
   expect(document.querySelector('#tall')?.hasAttribute('data-section-scroll-stop')).toBe(false);
-  expect(document.querySelector('#short')?.hasAttribute('data-section-scroll-stop')).toBe(true);
+  expect(document.querySelector('#short')?.hasAttribute('data-section-scroll-stop')).toBe(false);
   view.controller.navigate('#short');
   expect(window.scrollY).toBe(0);
   view.reduce(false);
@@ -221,4 +221,23 @@ test('resize preserva leitura e movimento reduzido deixa entrada e snap nativos'
   view.advance(config.cooldownMs + 10);
   expect(view.key('PageDown')).toBe(true);
   expect(window.scrollY).toBe(500);
+});
+
+test('a navigation command supersedes a queued history restoration', async () => {
+  const view = fixture();
+  let finish: (() => void) | undefined;
+  const scroll = vi.fn((top: number, _instant: boolean, complete?: () => void) => {
+    finish = () => {
+      view.scroll(top);
+      complete?.();
+    };
+  });
+  view.controller.setDriver({ scroll, cancel: vi.fn() });
+  history.replaceState(null, '', '/#inner');
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  expect(view.controller.navigate('#last')).toBe(true);
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  expect(scroll).toHaveBeenCalledTimes(1);
+  finish?.();
+  expect(location.hash).toBe('#last');
 });

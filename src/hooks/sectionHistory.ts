@@ -13,10 +13,15 @@ export function createSectionHistory(navigate: (hash: string, restore?: SectionL
   const restoration = history.scrollRestoration;
   history.scrollRestoration = 'manual';
 
-  function request() {
+  function cancelRequest() {
     if (frame !== undefined) {
       cancelAnimationFrame(frame);
+      frame = undefined;
     }
+  }
+
+  function request() {
+    cancelRequest();
     frame = requestAnimationFrame(() => {
       frame = undefined;
       const key = locationKey();
@@ -34,6 +39,7 @@ export function createSectionHistory(navigate: (hash: string, restore?: SectionL
   return {
     request,
     remember(section: SectionBounds | undefined) {
+      cancelRequest();
       if (!section) {
         return;
       }
@@ -55,9 +61,7 @@ export function createSectionHistory(navigate: (hash: string, restore?: SectionL
       handled = locationKey();
     },
     dispose() {
-      if (frame !== undefined) {
-        cancelAnimationFrame(frame);
-      }
+      cancelRequest();
       history.scrollRestoration = restoration;
       window.removeEventListener('popstate', request);
       window.removeEventListener('hashchange', request);

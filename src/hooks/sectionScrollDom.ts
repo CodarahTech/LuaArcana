@@ -37,7 +37,7 @@ export function bindAnchors(
       return;
     }
     const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!link || link.closest('header') || link.target || link.hasAttribute('download')) {
+    if (!link || (link.closest('header') && !root.contains(link)) || link.target || link.hasAttribute('download')) {
       return;
     }
     const anchor = document.getElementById(anchorId(link.hash));

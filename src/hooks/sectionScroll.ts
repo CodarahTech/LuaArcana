@@ -175,7 +175,7 @@ class SectionScroll {
     const position = window.scrollY;
     this.cancel();
     this.sections = measured;
-    this.registry.snap(this.motion.matches);
+    this.registry.snap(false);
     const next = this.sections.find((section) => section.id === previous?.id);
     if (preserve && next?.adapter && (moving || previous?.tall) && fraction !== undefined) {
       const top = next.start + fraction * (next.end - next.start);
@@ -205,7 +205,9 @@ class SectionScroll {
         boundary: this.boundary, advance: this.advance, homeEnd: this.homeEnd, escape: this.cancel,
         preview: (delta) => {
           if (this.target < 0) {
-            this.rebound.preview(this.sections[this.active]?.adapter?.presentation, delta);
+            const current = this.sections[this.active];
+            const layer = current?.adapter?.presentation ?? current?.element.querySelector<HTMLElement>(':scope > div');
+            this.rebound.preview(layer ?? undefined, delta);
           }
         },
         rebound: this.rebound.returnToRest,

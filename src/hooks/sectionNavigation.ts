@@ -66,7 +66,10 @@ export function createSectionNavigation(options: NavigationOptions) {
     const driver = options.driver();
     const current = operation;
     const hash = request.hash ?? '#' + encodeURIComponent(section.id);
-    const top = landing(section, anchor, request);
+    let top = landing(section, anchor, request);
+    if (local && oldIndex === index && !request.byHistory) {
+      top = position;
+    }
     options.begin(index);
     if (local) {
       section.adapter?.selectAnchor?.(anchor.id);
