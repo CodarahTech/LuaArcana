@@ -1,0 +1,203 @@
+@use '../../styles/tokens' as *;
+
+.picture,
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 47%;
+
+  &:not([src]) {
+    visibility: hidden;
+  }
+}
+
+.media-fallback {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem;
+  color: $sky;
+  text-align: center;
+}
+
+.fallback-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.fallback-name,
+.fallback-hint {
+  font:
+    500 0.625rem Montserrat,
+    system-ui,
+    sans-serif;
+}
+
+html:has(.product-dialog[open]),
+body:has(.product-dialog[open]) {
+  overflow: hidden;
+}
+
+.product-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: transparent;
+  color: $moon;
+
+  &[open] {
+    display: grid;
+    place-items: safe center;
+  }
+
+  &::backdrop {
+    background: rgb(10 12 20 / 83%);
+  }
+}
+
+html[class~='has-cursor'] .product-dialog,
+html[class~='has-cursor'] .product-dialog * {
+  cursor: auto !important;
+}
+
+html[class~='has-cursor'] .product-dialog :is(a, button) {
+  cursor: pointer !important;
+}
+
+.dialog-panel {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 54rem;
+  padding: 1.25rem;
+  border: 1px solid rgb(126 153 183 / 45%);
+  border-radius: 0.6rem;
+  background: #121831;
+  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 55%);
+}
+
+.dialog-close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.8rem;
+  inset-inline-end: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #7e99b7;
+  border-radius: 50%;
+  background: #121831;
+  color: $moon;
+  font:
+    400 1.5rem / 1 Montserrat,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #e8a25c;
+  }
+}
+
+.dialog-media {
+  display: grid;
+  place-items: center;
+  height: clamp(10rem, 40dvh, 19rem);
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: $night;
+
+  .image {
+    object-fit: contain;
+  }
+}
+
+.dialog-content {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.dialog-title {
+  margin: 0;
+  font:
+    300 clamp(2.15rem, 5vw, 4rem) / 0.95 'Cormorant Garamond',
+    Georgia,
+    serif;
+  letter-spacing: 0.04em;
+}
+
+.dialog-description {
+  max-width: 36ch;
+  color: $sky;
+  font:
+    400 0.82rem / 1.6 Montserrat,
+    system-ui,
+    sans-serif;
+}
+
+.dialog-price {
+  color: #e8a25c;
+  font:
+    italic 500 1.4rem / 1.2 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+
+.dialog-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid $moon;
+  border-radius: 999px;
+  background: $moon;
+  color: $night;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    border-color: #287097;
+    background: #287097;
+    color: $moon;
+  }
+}
+
+@media (min-width: 700px) {
+  .dialog-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: 1.8rem;
+  }
+
+  .dialog-media {
+    height: clamp(15rem, 60dvh, 30rem);
+  }
+
+  .dialog-content {
+    justify-items: start;
+    padding-inline-end: 1.5rem;
+    text-align: left;
+  }
+}

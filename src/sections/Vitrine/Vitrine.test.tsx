@@ -74,15 +74,14 @@ describe('Vitrine', () => {
     expect(images[0]?.getAttribute('src')).toMatch(/\.webp/);
   });
 
-  it('substitui uma foto que falha e oferece a descrição original', async () => {
+  it('mantém o botão de detalhes quando a miniatura falha', async () => {
     const { container } = render(<Vitrine />);
     const img = await screen.findByAltText(/Incenso Baunilha Black/);
     fireEvent.error(img);
     expect(screen.getByLabelText('Foto indisponível de Baunilha Black')).toBeTruthy();
-    const card = container.querySelector('#vitrine-produto-baunilha-black');
-    const details = card?.querySelector('details');
-    expect(details?.querySelector('summary')?.textContent).toBe('Ler mais');
-    expect(details?.textContent).toContain(catalogo[0]?.descricao);
+    expect(screen.getByRole('button', { name: /Ver detalhes de Baunilha Black/ }).getAttribute('aria-haspopup')).toBe('dialog');
+    expect(container.querySelector('details')).toBeNull();
+    expect(container.querySelector('[data-vt-puff]')).toBeNull();
   });
 
   it('exibe o fallback de erro com acesso ao catálogo geral', () => {
