@@ -1,30 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { fases } from '../../data/fases';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
-import { PhaseMoonDisk, PhasePanel, RitualTimeline, SuggestedIncenseList } from './RituaisParts';
-import { bindRitualProgress } from './ritualProgress';
+import { PhasePanel, RitualTimeline, SuggestedIncenseList } from './RituaisParts';
+import { PhaseMoonDisk } from './PhaseMoonDisk';
+import { bindRitualProgress, ritualAnchorProgress } from './ritualProgress';
 import styles from './Rituais.module.scss';
 
 const LIT_MOON_INDICES = [2, 5, 6, 9] as const;
 
 export function Rituais() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [moonFrame, setMoonFrame] = useState(0);
   const rootRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const phasePathRef = useRef<SVGPathElement>(null);
   const lightRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (root) {
+    const sticky = stickyRef.current;
+    if (root && sticky) {
       return bindRitualProgress({
         root,
+        sticky,
         ring: ringRef.current,
-        moonPath: phasePathRef.current,
         light: lightRef.current,
         bar: barRef.current,
         onPhaseChange: setActiveIndex,
+        onMoonFrameChange: setMoonFrame,
       });
     }
   }, []);
@@ -40,13 +44,13 @@ export function Rituais() {
             style={{
               top:
                 'calc(' +
-                (index * 100) / (fases.length - 1) +
+                ritualAnchorProgress(index) * 100 +
                 '% + var(--ritual-anchor-offset, 0px))',
             }}
           />
         ))}
       </div>
-      <div className={styles.sticky}>
+      <div ref={stickyRef} className={styles.sticky}>
         <div ref={lightRef} className={styles.bg} />
         <h2 id="rituais-titulo" className={styles.title} data-reveal="lines">
           Cada fase pede <em>um ritual.</em>
@@ -61,7 +65,7 @@ export function Rituais() {
             <div ref={ringRef} className={styles.ring}>
               <OrganicMoonRing activeMoon={LIT_MOON_INDICES[activeIndex] ?? 2} />
             </div>
-            <PhaseMoonDisk phasePathRef={phasePathRef} />
+            <PhaseMoonDisk frame={moonFrame} />
           </div>
           <SuggestedIncenseList fases={fases} activeIndex={activeIndex} />
         </div>

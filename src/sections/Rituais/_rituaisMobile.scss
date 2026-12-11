@@ -1,0 +1,94 @@
+@mixin layout {
+  @media (max-width: 900px) {
+    .sticky {
+      gap: 0.5rem;
+      padding: clamp(5.75rem, 11svh, 6.75rem) 1.15rem 3.25rem;
+    }
+
+    .title {
+      font-size: clamp(1.65rem, 7vw, 2.4rem);
+    }
+
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+      align-content: center;
+    }
+
+    .moon {
+      order: -1;
+      width: min(52vw, 23svh);
+    }
+
+    .panel {
+      text-align: center;
+    }
+
+    .name {
+      font-size: 2rem;
+    }
+
+    .intent {
+      margin-block: 0.1rem 0.35rem;
+    }
+
+    .text,
+    .ritual {
+      max-width: 40ch;
+      margin-inline: auto;
+      font-size: 0.79rem;
+      line-height: 1.35;
+    }
+
+    .ritual {
+      margin-top: 0.38rem;
+    }
+
+    .product {
+      width: min(100%, 22rem);
+      justify-self: center;
+    }
+
+    .suggest {
+      margin-bottom: 0.3rem;
+    }
+
+    .card {
+      grid-template-rows: auto;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      padding: 0.32rem 0.55rem;
+    }
+
+    .card-art {
+      height: clamp(6rem, 16svh, 9rem);
+    }
+
+    .tick {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+
+  @media (max-width: 600px) and (max-height: 800px) {
+    .sticky {
+      padding-bottom: 2rem;
+    }
+
+    .grid {
+      gap: 0.35rem;
+    }
+
+    .moon {
+      width: min(44vw, 23svh);
+    }
+
+    .card {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .card-art {
+      height: clamp(4.5rem, 12svh, 6.15rem);
+    }
+  }
+}

@@ -44,7 +44,7 @@ test('liga os controles às quatro âncoras e delega o clique ao Lenis sem perde
   expect(nova.getAttribute('aria-current')).toBe('step');
 });
 
-test('atualiza o disco em cada progresso e muda o cartão só ao passar o limite', () => {
+test('renderiza o disco responsivo e sincroniza os controles com o progresso', () => {
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
     addEventListener() {},
@@ -56,10 +56,10 @@ test('atualiza o disco em cada progresso e muda o cartão só ao passar o limite
   } as unknown as ScrollTrigger);
   const { container } = render(<Rituais />);
   const config = vi.mocked(ScrollTrigger.create).mock.calls.at(-1)?.[0];
-  const path = container.querySelector('svg mask path');
-  const initial = path?.getAttribute('d');
+  const image = container.querySelector('img[src*="/rituais/luas/"]');
+  expect(image?.getAttribute('srcset')).toContain('nova-384.webp 384w');
+  expect(image?.getAttribute('srcset')).toContain('nova-640.webp 640w');
   act(() => config?.onUpdate?.({ progress: 0.02 } as ScrollTrigger));
-  expect(path?.getAttribute('d')).not.toBe(initial);
   expect(screen.getByRole('link', { name: 'Lua Nova' }).getAttribute('aria-current')).toBe('step');
   act(() => config?.onUpdate?.({ progress: 0.66 } as ScrollTrigger));
   expect(screen.getByRole('link', { name: 'Lua Cheia' }).getAttribute('aria-current')).toBe('step');
