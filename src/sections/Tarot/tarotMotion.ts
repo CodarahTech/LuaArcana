@@ -9,6 +9,7 @@ import {
 } from './tarotLayout';
 import { runReducedDraw } from './tarotSelection';
 import { runFullDraw } from './tarotTimelines';
+import styles from './Tarot.module.scss';
 
 export interface TarotMotionController {
   readonly draw: (options: DrawAnimationOptions) => boolean;
@@ -36,6 +37,22 @@ function restoreDrawLayout(nodes: StageNodes, layout: readonly CardSlotLayout[])
   delete nodes.stage.dataset.tarotFlat;
   nodes.cards.forEach((card, index) => {
     gsap.set(card, { ...cardHomeTransform(layout, index), zIndex: 'auto', force3D: 'auto' });
+  });
+}
+
+function freezeFloatingFaces(stage: HTMLElement) {
+  if (!stage.hasAttribute('data-tarot-idle')) {
+    return [];
+  }
+  const faces = [...stage.querySelectorAll<HTMLElement>(`.${styles.face}:not(.${styles['face-front']})`)];
+  const transforms = faces.map((face) => getComputedStyle(face).transform);
+  return faces.filter((face, index) => {
+    const transform = transforms[index];
+    if (!transform || transform === 'none') {
+      return false;
+    }
+    face.style.transform = transform;
+    return true;
   });
 }
 
@@ -88,6 +105,7 @@ export function createTarotMotion(
   const layout = buildStageLayout(nodes.cards.length);
   let busy = false;
   let activeDraw: gsap.core.Timeline | null = null;
+  let frozenFaces: HTMLElement[] = [];
   const { context, getEntrance } = initStageContext(nodes, layout, reduced, restored);
   function onResize() {
     if (nodes.stage.hasAttribute('data-tarot-flat')) {
@@ -102,6 +120,7 @@ export function createTarotMotion(
         return false;
       }
       busy = true;
+      frozenFaces = freezeFloatingFaces(nodes.stage);
       delete nodes.stage.dataset.tarotIdle;
       const entrance = getEntrance();
       entrance?.scrollTrigger?.kill(false, true);
@@ -117,11 +136,20 @@ export function createTarotMotion(
         return true;
       }
       activeDraw = runFullDraw(nodes, layout, options, finish);
+      if (frozenFaces.length) {
+        activeDraw.to(frozenFaces, {
+          transform: 'none',
+          duration: 0.1,
+          ease: 'sine.inOut',
+          clearProps: 'transform',
+        }, 'gather');
+      }
       return true;
     },
     destroy() {
       activeDraw?.kill();
       activeDraw = null;
+      frozenFaces.forEach((face) => face.style.removeProperty('transform'));
       delete nodes.stage.dataset.tarotIdle;
       delete nodes.stage.dataset.tarotFlat;
       window.removeEventListener('resize', onResize);
