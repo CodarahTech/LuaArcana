@@ -57,8 +57,9 @@
     content: '';
     position: absolute;
     z-index: -1;
-    inset: -0.75em -1.15em;
-    background: radial-gradient(ellipse, rgb(10 12 20 / 93%) 48%, rgb(10 12 20 / 80%) 64%, transparent 85%);
+    inset: -0.68em -1.6em;
+    background:
+      radial-gradient(ellipse closest-side, rgb(10 12 20 / 90%) 62%, rgb(10 12 20 / 76%) 77%, transparent);
     pointer-events: none;
   }
 
@@ -88,7 +89,7 @@
   text-transform: uppercase;
   text-decoration: none;
   border: 1px solid $sky;
-  background: transparent;
+  background: rgb(10 12 20 / 73%);
   color: $moon;
   transition:
     background-color 0.3s ease,
