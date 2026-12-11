@@ -66,7 +66,7 @@ export function Hero() {
   }
 
   return (
-    <section id="hero" ref={rootRef} className={styles.hero} aria-labelledby="hero-titulo">
+    <section id="hero" ref={rootRef} className={styles.hero} aria-labelledby="hero-titulo" data-full-bleed>
       <div className={styles.sticky}>
         <div className={styles.backdrop}>
           <HeroPoster className={styles['poster-sea']} />

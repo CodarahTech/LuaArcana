@@ -1,24 +1,30 @@
-import { useEffect, useMemo, useRef, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
+import type { SectionAdapter } from '../../hooks/sectionRegistry';
 import { useSectionAdapter } from '../../hooks/useSectionAdapter';
-import { setupHeroMotion } from './heroMotion';
+import { createHeroExitTimeline, type HeroExitPose } from './heroExitTimeline';
+import { heroScrollPose, setupHeroMotion } from './heroMotion';
 
 export function useHeroAdapter(
   rootRef: RefObject<HTMLElement | null>,
   hostRef: RefObject<HTMLDivElement | null>,
 ) {
   const motion = useRef<ReturnType<typeof setupHeroMotion> | null>(null);
-  const pose = useRef(0);
-  const adapter = useMemo(() => ({
+  const pose = useRef(heroScrollPose(0));
+  const seek = useCallback((next: HeroExitPose) => {
+    pose.current = next;
+    motion.current?.seek(next);
+  }, []);
+  const adapter = useMemo<SectionAdapter>(() => ({
     id: 'hero',
+    createExitTimeline: (transition) => createHeroExitTimeline(transition, seek),
     onTransitionProgress(progress: number, entering: boolean) {
       let next = progress;
       if (entering) {
         next = 1 - progress;
       }
-      pose.current = next;
-      motion.current?.seek(next);
+      seek(heroScrollPose(next));
     },
-  }), []);
+  }), [seek]);
   const { controller, mounted } = useSectionAdapter(adapter);
 
   useEffect(() => {
@@ -29,6 +35,7 @@ export function useHeroAdapter(
     }
     const current = setupHeroMotion(root, host);
     motion.current = current;
+    current.syncStage();
     current.seek(pose.current);
     return () => {
       motion.current = null;
@@ -42,17 +49,19 @@ export function useHeroAdapter(
       return;
     }
     const sync = () => {
+      motion.current?.syncStage();
       const snapshot = controller?.getSnapshot();
       if (snapshot?.state === 'transitioning') {
         return;
       }
       let next = Math.max(0, Math.min(1, -root.getBoundingClientRect().top / Math.max(1, root.offsetHeight)));
-      if (snapshot?.activeId && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (snapshot?.activeId) {
         next = Number(snapshot.activeId !== 'hero');
+      } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        next = 0;
       }
-      if (next !== pose.current) {
-        pose.current = next;
-        motion.current?.seek(next);
+      if (next !== pose.current.progress) {
+        seek(heroScrollPose(next));
       }
       if (snapshot?.activeId) {
         controller?.store.save('hero', { progress: next });
@@ -65,7 +74,7 @@ export function useHeroAdapter(
       unsubscribe?.();
       window.removeEventListener('scroll', sync);
     };
-  }, [rootRef, controller]);
+  }, [rootRef, controller, seek]);
 
   return { mounted };
 }

@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import type { HeroExitPose } from './heroExitTimeline';
 import { SplitText } from 'gsap/SplitText';
 import {
   onHeroSceneControls,
@@ -13,15 +14,21 @@ function smooth(a: number, b: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function applySceneProgress(controls: HeroSceneControls, progress: number) {
+export function heroScrollPose(progress: number): HeroExitPose {
+  return { progress, drop: smooth(0, 1, progress), contentOpacity: 1 - smooth(0, 0.45, progress) };
+}
+
+function applySceneProgress(controls: HeroSceneControls, { progress, drop }: HeroExitPose) {
   controls.state.progress = progress;
   controls.state.form = smooth(0.08, 0.34, progress) * (1 - smooth(0.58, 0.78, progress));
   controls.state.dissolve = smooth(0.56, 0.84, progress);
-  controls.setExitProgress(progress);
+  controls.setExitProgress(drop);
 }
 
 function queryHeroDom(root: HTMLElement) {
   return {
+    backdrop: root.querySelector<HTMLElement>(`.${styles.backdrop}`),
+    posterSky: root.querySelector<HTMLElement>(`.${styles['poster-sky']} .${styles.poster}`),
     content: root.querySelector<HTMLElement>('[data-hero-content]'),
     eyebrow: root.querySelector<HTMLElement>('[data-hero-eyebrow]'),
     title: root.querySelector<HTMLElement>('[data-hero-title]'),
@@ -103,16 +110,13 @@ function playTitleIntro(
   tl.to([dom.discover, dom.hint], { autoAlpha: 1, duration: 1.2, stagger: 0.2 }, 1.6);
 }
 
-function renderExit(root: HTMLElement, dom: ReturnType<typeof queryHeroDom>, progress: number) {
-  const fade = smooth(0, 1, progress);
-  const offset = Math.max(0, -root.getBoundingClientRect().top);
-  root.style.setProperty('--hero-stage-offset', `${offset}px`);
-  root.style.setProperty('--hero-poster-drop', `${fade * 38}%`);
+function renderExit(dom: ReturnType<typeof queryHeroDom>, pose: HeroExitPose) {
+  dom.posterSky?.style.setProperty('--hero-poster-drop', `${pose.drop * 38}%`);
   if (dom.exitFade) {
-    dom.exitFade.style.opacity = String(fade);
+    dom.exitFade.style.opacity = String(pose.drop);
   }
   if (dom.content) {
-    gsap.set(dom.content, { autoAlpha: 1 - smooth(0, 0.45, progress) });
+    gsap.set(dom.content, { autoAlpha: pose.contentOpacity });
   }
 }
 
@@ -124,7 +128,7 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
   const dom = queryHeroDom(root);
 
   let controls: HeroSceneControls | null = null;
-  let progress = 0;
+  let pose = heroScrollPose(0);
   let introPlayed = false;
   const gyro = createGyroAttacher(() => controls);
 
@@ -144,11 +148,11 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
   }, root);
 
   const unsubscribeControls = onHeroSceneControls(host, (ctrl) => {
-    applySceneProgress(ctrl, progress);
+    applySceneProgress(ctrl, pose);
     if (controls === ctrl) {
       return;
     }
-    const restoring = controls !== null || progress > 0;
+    const restoring = controls !== null || pose.progress > 0;
     controls = ctrl;
     if (reduced || direto || restoring) {
       ctrl.uIntro.value = 1;
@@ -176,9 +180,13 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
   });
 
   return {
-    seek(next: number) {
-      progress = next;
-      renderExit(root, dom, next);
+    syncStage() {
+      const offset = Math.max(0, -root.getBoundingClientRect().top);
+      dom.backdrop?.style.setProperty('--hero-stage-offset', `${offset}px`);
+    },
+    seek(next: HeroExitPose) {
+      pose = next;
+      renderExit(dom, next);
       if (controls) {
         applySceneProgress(controls, next);
       }
@@ -188,8 +196,8 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
       unsubscribeControls();
       gyro.detach();
       context.revert();
-      root.style.removeProperty('--hero-poster-drop');
-      root.style.removeProperty('--hero-stage-offset');
+      dom.posterSky?.style.removeProperty('--hero-poster-drop');
+      dom.backdrop?.style.removeProperty('--hero-stage-offset');
       dom.exitFade?.style.removeProperty('opacity');
       dom.content?.style.removeProperty('opacity');
       dom.content?.style.removeProperty('visibility');

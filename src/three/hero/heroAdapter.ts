@@ -48,10 +48,9 @@ function createControlsProxy(options: SceneOptions, shared: HeroSharedState, cam
       ),
     setExitProgress(progress) {
       const horizon = HERO_WATER_Y;
-      const eased = progress * progress * (3 - 2 * progress);
-      shared.moonPos.y = moonHeight + (horizon - 4.1 - moonHeight) * eased;
+      shared.moonPos.y = moonHeight + (horizon - 4.1 - moonHeight) * progress;
       shared.moonDir.copy(shared.moonPos).sub(shared.camBase).normalize();
-      shared.uExposure.value = 1 - eased;
+      shared.uExposure.value = 1 - progress;
       getMoon()?.position.copy(shared.moonPos);
     },
     setGyro(x, y) {
