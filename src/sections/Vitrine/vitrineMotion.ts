@@ -1,210 +1,111 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { attachHoverPuff } from './puff';
+import { createPuff, type PuffController } from './puff';
 
-export interface VitrineMotionOptions {
-  readonly root: HTMLElement;
-  readonly hoverClass: string;
-  readonly onActiveChange: (nextIndex: number, prevIndex: number) => void;
-  readonly onExitComplete: (exitedIndex: number) => void;
-}
+function bindSmoke(root: HTMLElement, canvas: HTMLCanvasElement | null) {
+  const motion = window.matchMedia(
+    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+  );
+  let visible = false;
+  let puff: PuffController | null = null;
 
-interface StageDom {
-  readonly root: HTMLElement;
-  readonly sticky: HTMLElement | null;
-  readonly stage: HTMLElement | null;
-  readonly puffCanvas: HTMLCanvasElement | null;
-  readonly chipEl: HTMLButtonElement | null;
-  readonly items: readonly HTMLElement[];
-  readonly floats: readonly HTMLElement[];
-  readonly arts: readonly HTMLElement[];
-  readonly names: readonly HTMLElement[];
-  readonly details: readonly HTMLElement[];
-}
+  function stop() {
+    puff?.dispose();
+    puff = null;
+  }
 
-function queryStageDom(root: HTMLElement): StageDom {
+  function setVisible(inView: boolean) {
+    visible = inView;
+    if (!visible) {
+      stop();
+    }
+  }
+
+  function onHover(event: PointerEvent) {
+    if (
+      !visible ||
+      document.hidden ||
+      !canvas ||
+      !motion.matches ||
+      !(event.target instanceof Element)
+    ) {
+      return;
+    }
+    const media = event.target.closest('[data-vt-media]');
+    if (!media || (event.relatedTarget instanceof Node && media.contains(event.relatedTarget))) {
+      return;
+    }
+    const bounds = media.getBoundingClientRect();
+    const surface = canvas.getBoundingClientRect();
+    puff ??= createPuff(canvas);
+    puff?.burst(
+      bounds.left - surface.left + bounds.width / 2,
+      bounds.top - surface.top + bounds.height * 0.35,
+      14,
+      bounds.width * 0.18,
+    );
+  }
+
+  root.addEventListener('pointerover', onHover);
+  document.addEventListener('visibilitychange', stop);
+  motion.addEventListener('change', stop);
   return {
-    root,
-    sticky: root.querySelector<HTMLElement>('[data-vt-sticky]'),
-    stage: root.querySelector<HTMLElement>('[data-vt-stage]'),
-    puffCanvas: root.querySelector<HTMLCanvasElement>('[data-vt-puff]'),
-    chipEl: root.querySelector<HTMLButtonElement>('[data-vt-chip]'),
-    items: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-item]')),
-    floats: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-float]')),
-    arts: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-art]')),
-    names: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-name]')),
-    details: Array.from(root.querySelectorAll<HTMLElement>('[data-vt-detail]')),
+    setVisible,
+    dispose() {
+      root.removeEventListener('pointerover', onHover);
+      document.removeEventListener('visibilitychange', stop);
+      motion.removeEventListener('change', stop);
+      stop();
+    },
   };
 }
 
-function duration(reduced: boolean, seconds: number): number {
-  if (reduced) {
-    return 0;
-  }
-  return seconds;
-}
+export function bindVitrineMotion(
+  root: HTMLElement,
+  onVisible: (slugs: readonly string[]) => void,
+): () => void {
+  const cards = [...root.querySelectorAll<HTMLElement>('article[data-slug]')];
 
-function initStageElements(dom: StageDom): void {
-  for (let i = 0; i < dom.floats.length; i += 1) {
-    const floatEl = dom.floats[i];
-    if (floatEl) {
-      gsap.set(floatEl, { rotate: -16 + (i % 3) * 6 });
-    }
-  }
-  gsap.set(dom.items, { autoAlpha: 0, xPercent: 60, rotate: 30, scale: 0.7 });
-  gsap.set(dom.names, { autoAlpha: 0, yPercent: 40 });
-  gsap.set(dom.details, { autoAlpha: 0 });
-  for (const detail of dom.details) {
-    detail.inert = true;
-  }
-}
-
-function animateExit(
-  dom: StageDom,
-  prevIndex: number,
-  dir: number,
-  reduced: boolean,
-  onExitComplete: (exitedIndex: number) => void,
-): void {
-  const prevDetail = dom.details[prevIndex];
-  if (prevDetail && prevDetail.contains(document.activeElement)) {
-    dom.chipEl?.focus({ preventScroll: true });
-  }
-  if (prevDetail) {
-    prevDetail.inert = true;
-    gsap.to(prevDetail, { autoAlpha: 0, duration: duration(reduced, 0.2), overwrite: true });
-  }
-  const prevItem = dom.items[prevIndex];
-  if (prevItem) {
-    gsap.to(prevItem, {
-      xPercent: -70 * dir, yPercent: -10, rotate: -40 * dir, scale: 0.7, autoAlpha: 0,
-      duration: duration(reduced, 0.55), ease: 'expo.inOut', overwrite: true,
-      onComplete: () => onExitComplete(prevIndex),
+  if (typeof IntersectionObserver !== 'function') {
+    let active = true;
+    queueMicrotask(() => {
+      if (active) {
+        onVisible(cards.flatMap((card) => card.dataset.slug ?? []));
+      }
     });
+    return () => {
+      active = false;
+    };
   }
-  const prevName = dom.names[prevIndex];
-  if (prevName) {
-    gsap.to(prevName, { yPercent: -32 * dir, autoAlpha: 0, duration: duration(reduced, 0.16), ease: 'power2.in', overwrite: true });
-  }
-}
 
-function animateEnter(dom: StageDom, nextIndex: number, dir: number, reduced: boolean): void {
-  const nextItem = dom.items[nextIndex];
-  if (nextItem) {
-    gsap.fromTo(
-      nextItem,
-      { xPercent: 70 * dir, yPercent: 10, rotate: 40 * dir, scale: 0.7, autoAlpha: 0 },
-      { xPercent: 0, yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: duration(reduced, 0.65), ease: 'expo.inOut', overwrite: true },
-    );
-  }
-  const nextName = dom.names[nextIndex];
-  if (nextName) {
-    gsap.fromTo(
-      nextName,
-      { yPercent: 32 * dir, autoAlpha: 0 },
-      { yPercent: 0, autoAlpha: 1, delay: duration(reduced, 0.16), duration: duration(reduced, 0.38), ease: 'expo.out', overwrite: true },
-    );
-  }
-  const nextDetail = dom.details[nextIndex];
-  if (nextDetail) {
-    nextDetail.inert = false;
-    gsap.to(nextDetail, { autoAlpha: 1, duration: duration(reduced, 0.25), overwrite: true });
-  }
-}
-
-function collectKillTargets(dom: StageDom): Array<HTMLElement> {
-  const targets = [...dom.items, ...dom.names, ...dom.details, ...dom.floats];
-  if (dom.sticky) {
-    targets.push(dom.sticky);
-  }
-  return targets;
-}
-
-function bindUnpinFade(dom: StageDom, reducedQuery: MediaQueryList): ScrollTrigger | null {
-  const sticky = dom.sticky;
-  if (!sticky) {
-    return null;
-  }
-  if (reducedQuery.matches) {
-    return ScrollTrigger.create({
-      trigger: dom.root,
-      start: 'bottom bottom',
-      end: 'bottom 45%',
-      onUpdate: (self) => {
-        if (self.progress > 0.05) {
-          gsap.set(sticky, { autoAlpha: 0 });
-        } else {
-          gsap.set(sticky, { autoAlpha: 1 });
+  const smoke = bindSmoke(root, root.querySelector<HTMLCanvasElement>('[data-vt-puff]'));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const seen: string[] = [];
+      for (const { target, isIntersecting, intersectionRatio } of entries) {
+        if (target === root) {
+          smoke.setVisible(isIntersecting && intersectionRatio > 0);
+        } else if (
+          target instanceof HTMLElement &&
+          isIntersecting &&
+          intersectionRatio > 0 &&
+          target.dataset.slug
+        ) {
+          seen.push(target.dataset.slug);
+          target.dataset.vtVisible = '';
+          observer.unobserve(target);
         }
-      },
-    });
-  }
-  const tween = gsap.fromTo(
-    sticky,
-    { autoAlpha: 1 },
-    { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: dom.root, start: 'bottom bottom', end: 'bottom 45%', scrub: true } },
+      }
+      if (seen.length > 0) {
+        onVisible(seen);
+      }
+    },
+    { threshold: [0, 0.01] },
   );
-  return tween.scrollTrigger ?? null;
-}
-
-export function bindVitrineMotion(options: VitrineMotionOptions): () => void {
-  const dom = queryStageDom(options.root);
-  const count = dom.items.length;
-  if (count === 0 || typeof window.matchMedia !== 'function') {
-    return () => {};
+  observer.observe(root);
+  for (const card of cards) {
+    observer.observe(card);
   }
-  gsap.registerPlugin(ScrollTrigger);
-  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = -1;
-  let floatingTween: gsap.core.Tween | null = null;
-  initStageElements(dom);
-
-  function updateFloat(active: boolean) {
-    floatingTween?.revert();
-    floatingTween = null;
-    const floatTarget = dom.floats[current];
-    if (active && !reducedQuery.matches && floatTarget) {
-      floatingTween = gsap.to(floatTarget, { y: -14, rotate: '+=4', duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    }
-  }
-
-  function go(index: number, active: boolean) {
-    if (index === current || index < 0 || index >= count) {
-      return;
-    }
-    let dir = -1;
-    if (index > current) {
-      dir = 1;
-    }
-    const prev = current;
-    current = index;
-    options.onActiveChange(index, prev);
-    updateFloat(active);
-    if (prev >= 0) {
-      animateExit(dom, prev, dir, reducedQuery.matches, options.onExitComplete);
-    }
-    animateEnter(dom, index, dir, reducedQuery.matches);
-  }
-
-  const trigger = ScrollTrigger.create({
-    trigger: dom.root,
-    start: 'top top',
-    end: 'bottom bottom',
-    onUpdate: (self) => go(Math.min(count - 1, Math.floor(self.progress * count)), self.isActive),
-    onToggle: (self) => updateFloat(self.isActive),
-  });
-  const unpinTrigger = bindUnpinFade(dom, reducedQuery);
-  go(Math.min(count - 1, Math.floor(trigger.progress * count)), trigger.isActive);
-  const stopPuff = attachHoverPuff({ ...dom, hoverClass: options.hoverClass, isReduced: () => reducedQuery.matches, getCurrent: () => current });
-  const onReducedChange = () => updateFloat(trigger.isActive);
-  reducedQuery.addEventListener('change', onReducedChange);
-
   return () => {
-    reducedQuery.removeEventListener('change', onReducedChange);
-    stopPuff();
-    floatingTween?.revert();
-    unpinTrigger?.kill();
-    trigger.kill();
-    gsap.killTweensOf(collectKillTargets(dom));
+    observer.disconnect();
+    smoke.dispose();
   };
 }

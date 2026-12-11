@@ -1,5 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import { useState } from 'react';
 import {
   vitrineAnchorId,
   type ColecaoVitrine,
@@ -38,45 +37,42 @@ function FallbackIcon() {
 export function ProductMedia({
   item,
   foto,
-  decodeFull,
+  loadPhoto,
 }: {
   readonly item: ProdutoVitrine;
   readonly foto: FotoCatalogo | undefined;
-  readonly decodeFull: boolean;
+  readonly loadPhoto: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (decodeFull && img && img.complete && img.naturalWidth === 0) {
-      setFailed(true);
-    }
-  }, [decodeFull, foto]);
-
-  if (!decodeFull) {
-    return null;
-  }
   if (!foto || failed) {
     return (
-      <div className={styles['media-fallback']} role="img" aria-label={`Foto indisponível de ${item.nome}`}>
+      <div
+        className={styles['media-fallback']}
+        role="img"
+        aria-label={`Foto indisponível de ${item.nome}`}
+      >
         <FallbackIcon />
         <span className={styles['fallback-name']}>{item.nome}</span>
         <span className={styles['fallback-hint']}>Imagem indisponível</span>
       </div>
     );
   }
+  let avif: string | undefined;
+  let webp: string | undefined;
+  if (loadPhoto) {
+    avif = foto.avif;
+    webp = foto.webp;
+  }
   return (
     <picture className={styles.picture}>
-      <source srcSet={foto.avif} type="image/avif" />
+      <source srcSet={avif} type="image/avif" />
       <img
-        ref={imgRef}
         className={styles.image}
-        src={foto.webp}
+        src={webp}
         alt={`Incenso ${item.nome} — ${item.linha} (${item.colecao})`}
         width={item.dimensoes.largura}
         height={item.dimensoes.altura}
-        loading="eager"
+        loading="lazy"
         decoding="async"
         onError={() => setFailed(true)}
       />
@@ -84,166 +80,60 @@ export function ProductMedia({
   );
 }
 
-export function AnchorMarkers({
-  itens,
-  anchorTriggerRef,
+export function ProductCard({
+  item,
+  foto,
+  loadPhoto,
 }: {
-  readonly itens: readonly ProdutoVitrine[];
-  readonly anchorTriggerRef: RefObject<HTMLAnchorElement | null>;
+  readonly item: ProdutoVitrine;
+  readonly foto: FotoCatalogo | undefined;
+  readonly loadPhoto: boolean;
 }) {
-  const total = itens.length;
+  const id = vitrineAnchorId(item.slug);
   return (
-    <>
-      <div className={styles.anchors} aria-hidden="true">
-        {itens.map((item, index) => (
-          <span
-            key={item.slug}
-            id={vitrineAnchorId(item.slug)}
-            className={styles.anchor}
-            style={{ top: `calc((100% - 100vh) * ${(index + 0.5) / total})` }}
-          />
-        ))}
+    <article id={id} data-slug={item.slug} className={styles.card} aria-labelledby={`${id}-nome`}>
+      <div data-vt-media className={styles.media}>
+        <ProductMedia key={foto?.webp} item={item} foto={foto} loadPhoto={loadPhoto} />
       </div>
+      <h4 id={`${id}-nome`} className={styles.name}>
+        {item.nome}
+      </h4>
+      <p className={styles.meta}>
+        <span>{item.linha}</span>
+        <strong>{item.preco}</strong>
+      </p>
       <a
-        ref={anchorTriggerRef}
-        href="#produtos"
-        tabIndex={-1}
-        aria-hidden="true"
-        className={styles['anchor-trigger']}
-        onClick={(event) => event.preventDefault()}
+        className={styles.cta}
+        href={item.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Pedir ${item.nome} (${item.linha}, ${item.preco}) no WhatsApp`}
       >
-        Ir para produto
+        <WhatsAppIcon />
+        <span>Pedir no WhatsApp</span>
       </a>
-    </>
+      <details className={styles.details}>
+        <summary aria-label={`Ler mais sobre ${item.nome} (${item.linha})`}>Ler mais</summary>
+        <p>{item.descricao}</p>
+      </details>
+    </article>
   );
 }
 
-export function StageItems({
-  itens,
-  fotos,
-  activeIndex,
-  exitingIndex,
-}: {
-  readonly itens: readonly ProdutoVitrine[];
-  readonly fotos: Readonly<Record<string, FotoCatalogo>>;
-  readonly activeIndex: number;
-  readonly exitingIndex: number;
-}) {
-  return itens.map((item, index) => {
-    const isActive = index === activeIndex;
-    const isVisible = isActive || index === exitingIndex;
-    let shadowEl = null;
-    if (isActive) {
-      shadowEl = <div className={styles.shadow} />;
-    }
-    return (
-      <div key={item.slug} data-vt-item={index} className={styles.item}>
-        <div data-vt-float={index} className={styles.float}>
-          {shadowEl}
-          <div data-vt-art={index} className={styles.art}>
-            <ProductMedia item={item} foto={fotos[item.slug]} decodeFull={isVisible} />
-          </div>
-        </div>
-      </div>
-    );
-  });
-}
-
-export function ProductNamesList({
-  itens,
-  activeIndex,
-}: {
-  readonly itens: readonly ProdutoVitrine[];
-  readonly activeIndex: number;
-}) {
+export function CollectionLinks({ colecoes }: { readonly colecoes: readonly ColecaoVitrine[] }) {
   return (
-    <div className={styles.meta}>
-      <div className={styles.names}>
-        {itens.map((item, index) => (
-          <div
-            key={item.slug}
-            data-vt-name={index}
-            className={styles['name-block']}
-            aria-hidden={index !== activeIndex}
-          >
-            <h3 className={styles.name}>{item.nome}</h3>
-            <p className={styles.linha}>{item.linha}</p>
-            <p className={styles.price}>{item.preco}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function ProductDetailsList({ itens }: { readonly itens: readonly ProdutoVitrine[] }) {
-  return (
-    <div className={styles.info}>
-      {itens.map((item, index) => (
-        <div key={item.slug} data-vt-detail={index} className={styles.detail}>
-          <Description text={item.descricao} />
-          <a
-            className={styles.cta}
-            data-magnetic
-            href={item.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Pedir ${item.nome} (${item.linha}, ${item.preco}) no WhatsApp`}
-          >
-            <WhatsAppIcon />
-            <span>Pedir no WhatsApp</span>
-          </a>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Description({ text }: { readonly text: string }) {
-  const [expanded, setExpanded] = useState(false);
-  const id = useId();
-  const first = text.match(/^.*?[.!?](?:\s|$)/u)?.[0]?.trim() ?? text;
-  let shown = first;
-  let label = 'Ler mais';
-  if (expanded) {
-    shown = text;
-    label = 'Ler menos';
-  }
-  return (
-    <>
-      <p id={id} className={styles.desc}>{shown}</p>
-      <button type="button" className={styles['read-more']} aria-expanded={expanded}
-        aria-controls={id} onClick={() => setExpanded(!expanded)}>{label}</button>
-    </>
-  );
-}
-
-export function CollectionChips({
-  colecoes,
-  activeCollection,
-  onSelect,
-}: {
-  readonly colecoes: readonly ColecaoVitrine[];
-  readonly activeCollection: string;
-  readonly onSelect: (collectionId: string) => void;
-}) {
-  return (
-    <div className={styles.chips} role="group" aria-label="Coleção dos produtos">
-      {colecoes.map((colecao) => {
-        const isActive = colecao.id === activeCollection;
+    <nav className={styles.chips} aria-label="Coleção dos produtos">
+      {colecoes.map(({ id, rotulo, itens }) => {
+        const first = itens[0];
+        if (!first) {
+          return null;
+        }
         return (
-          <button
-            key={colecao.id}
-            type="button"
-            data-vt-chip
-            className={styles.chip}
-            aria-pressed={isActive}
-            onClick={() => onSelect(colecao.id)}
-          >
-            {colecao.rotulo}
-          </button>
+          <a key={id} className={styles.chip} href={`#${vitrineAnchorId(first.slug)}`}>
+            {rotulo}
+          </a>
         );
       })}
-    </div>
+    </nav>
   );
 }
