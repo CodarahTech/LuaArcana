@@ -18,7 +18,7 @@ export function resolveChoreography(source: SectionBounds, target: SectionBounds
 }
 
 export function runChoreography(
-  { timeline, scrollStart }: Choreography, reverse: boolean, top: number, driver: SectionScrollDriver,
+  { timeline, scrollStart }: Choreography, reverse: boolean, destination: () => number, driver: SectionScrollDriver,
   complete: () => void, abort: () => void,
 ) {
   const origin = window.scrollY;
@@ -56,7 +56,8 @@ export function runChoreography(
     }
     const scroll = ease(Math.max(0, (canonical - hold) / (1 - hold)));
     timeline.progress(canonical, false);
-    window.scrollTo({ top: origin + (top - origin) * Math.abs(scroll - Number(reverse)), behavior: 'instant' });
+    const top = origin + (destination() - origin) * Math.abs(scroll - Number(reverse));
+    window.scrollTo({ top, behavior: 'instant' });
   }
 
   function tick(now: number) {

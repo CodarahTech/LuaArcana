@@ -28,7 +28,7 @@ html {
   scroll-padding-top: 6.5rem;
 }
 
-:where(main > section[data-section-registered]:not([data-full-bleed])) {
+main > section[data-section-registered]:not([data-full-bleed]) {
   padding-block-start: var(--section-content-inset);
 }
 
