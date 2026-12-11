@@ -42,6 +42,11 @@ function bindWheel(actions: SectionInputActions) {
       intent.discard(direction, now);
       return;
     }
+    if (intent.suppresses(direction, now)) {
+      event.preventDefault();
+      intent.continueTail(direction, now);
+      return;
+    }
     if (ignoredInput(event.target, direction)) {
       intent.clear();
       actions.rebound();
@@ -51,12 +56,7 @@ function bindWheel(actions: SectionInputActions) {
       intent.sample(delta, trackpad, performance.now(), false);
       return;
     }
-    if (intent.suppresses(directionOf(delta), now)) {
-      event.preventDefault();
-      intent.sample(delta, trackpad, now, true);
-      return;
-    }
-    const boundary = actions.boundary(directionOf(delta), delta);
+    const boundary = actions.boundary(direction, delta);
     if (event.cancelable && boundary !== 'free') {
       event.preventDefault();
       claimed.set(event, boundary);
