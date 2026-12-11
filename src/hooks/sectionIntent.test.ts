@@ -27,3 +27,16 @@ test('exige distância, velocidade recente e eixo vertical no swipe', () => {
   expect(swipeDirection(start, { x: 150, y: 191, time: 90 }, { x: 150, y: 190, time: 160 })).toBe(0);
   expect(swipeDirection(start, start, { x: 210, y: 190, time: 60 })).toBe(0);
 });
+
+test('keeps a decaying tail suppressed across delayed wheel samples', () => {
+  const wheel = createWheelIntent();
+  wheel.discard(100.5, 0);
+  wheel.settle(1, 20);
+  for (const [delta, time] of [[79.5, 135], [67.5, 250], [52.5, 365], [40.5, 480]]) {
+    expect(wheel.suppresses(delta, time, true)).toBe(true);
+    wheel.continueTail(delta, time);
+  }
+  expect(wheel.suppresses(66.5, 595, true)).toBe(false);
+  expect(wheel.suppresses(-20.5, 595, true)).toBe(false);
+  expect(wheel.suppresses(18.5, 641, true)).toBe(false);
+});

@@ -30,6 +30,7 @@ export function createWheelIntent() {
   let passedThrough = false;
   let cooldownUntil = -Infinity;
   let tail: Direction | undefined;
+  let lastMagnitude = 0;
 
   function clear() {
     total = 0;
@@ -39,9 +40,10 @@ export function createWheelIntent() {
 
   return {
     clear,
-    discard(direction: Direction, now: number) {
+    discard(delta: number, now: number) {
       clear();
-      tail = direction;
+      tail = directionOf(delta);
+      lastMagnitude = Math.abs(delta);
       last = now;
     },
     settle(direction: Direction, now: number) {
@@ -50,11 +52,14 @@ export function createWheelIntent() {
       last = now;
       cooldownUntil = now + config.cooldownMs;
     },
-    suppresses(direction: Direction, now: number) {
-      return now < cooldownUntil || (tail === direction && now - last < config.quietMs);
+    suppresses(delta: number, now: number, fine = false) {
+      const gap = now - last;
+      const decaying = fine && gap < config.trackpadWindowMs && Math.abs(delta) <= lastMagnitude;
+      return now < cooldownUntil || (tail === directionOf(delta) && (gap < config.quietMs || decaying));
     },
-    continueTail(direction: Direction, now: number) {
-      if (tail === direction) {
+    continueTail(delta: number, now: number) {
+      if (tail === directionOf(delta)) {
+        lastMagnitude = Math.abs(delta);
         last = now;
       }
     },
@@ -62,6 +67,7 @@ export function createWheelIntent() {
       const direction = directionOf(delta);
       const quiet = now - last >= config.quietMs;
       last = now;
+      lastMagnitude = Math.abs(delta);
       if (quiet) {
         clear();
         passedThrough = false;
