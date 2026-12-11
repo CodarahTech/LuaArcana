@@ -10,6 +10,7 @@ export interface SectionScrollDriver {
   scroll(top: number, instant: boolean, complete?: () => void, progress?: (value: number) => void): void;
   cancel(): void;
   lock?(): () => void;
+  projectedScroll?(): number;
 }
 
 export const nativeSectionDriver: SectionScrollDriver = {
@@ -47,7 +48,7 @@ function landing(section: SectionBounds, anchor: HTMLElement | null, request: Na
     const fraction = Math.max(0, Math.min(1, request.restore.fraction));
     return { top: section.start + (section.end - section.start) * fraction, fraction };
   }
-  if (anchor?.dataset.navOffset === 'trigger-end' || request.bottom) {
+  if (anchor?.dataset.navOffset === 'trigger-end' || (request.bottom && !section.adapter?.progress)) {
     return { top: section.end, fraction: 1 };
   }
   if (anchor && anchor !== section.element && !local) {

@@ -103,10 +103,7 @@ class SectionScroll {
     this.active = index;
     this.target = -1;
     this.travelBounds = undefined;
-    this.state = 'idle';
-    if (this.sections[index]?.tall) {
-      this.state = 'inside-tall';
-    }
+    this.state = this.sections[index]?.tall && 'inside-tall' || 'idle';
     if (this.travel) {
       this.input?.settle(this.travel, performance.now());
     }
@@ -137,6 +134,7 @@ class SectionScroll {
     locked: this.locked,
     state: (state) => { this.state = state; this.publish(); },
     scroll: (top) => this.driver.scroll(top, true),
+    projectedScroll: () => this.driver.projectedScroll?.() ?? window.scrollY,
     settle: (direction) => this.input?.settle(direction, performance.now()),
     move: (direction, wheel) => {
       if (wheel) {
@@ -166,7 +164,9 @@ class SectionScroll {
       return;
     }
     const top = preserve && resizedSectionTop(this.sections[this.active], measured, window.scrollY, this.target >= 0);
-    this.cancel();
+    if (force || this.target >= 0) {
+      this.cancel();
+    }
     this.sections = measured;
     if (typeof top === 'number') {
       this.driver.scroll(top, true);

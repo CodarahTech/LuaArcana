@@ -4,6 +4,65 @@ import { sectionScrollConfig as config, SECTION_SCROLL_ENABLED } from './section
 import { fixture, steps } from './sectionScrollTestFixture';
 import { SECTION_STATE_KEY } from './sectionScrollStore';
 
+test('reverse wheel entry from a tall section hash lands at the last step and absorbs the burst', async () => {
+  const view = fixture('#tall');
+  const progress = steps(view, 'short');
+  await waitFor(() => expect(window.scrollY).toBe(500));
+  progress.mockClear();
+
+  for (let notch = 0; notch < 4; notch += 1) {
+    expect(view.wheel(-120, 0)).toBe(true);
+    view.advance(25);
+  }
+
+  expect(location.hash).toBe('#short');
+  expect(window.scrollY).toBe(0);
+  expect(view.controller.getSnapshot().visibleIds).toContain('short');
+  expect(progress.mock.calls.map(([event]) => event.progress.step)).toEqual(['three']);
+});
+
+test('clamps the queued upward scroll at the tall entry edge and requires a fresh burst to return', async () => {
+  const view = fixture();
+  const progress = steps(view, 'short');
+  let projected = 0;
+  view.controller.setDriver({
+    projectedScroll: () => projected,
+    scroll(top, _instant, complete) {
+      projected = top;
+      view.scroll(top);
+      complete?.();
+    },
+    cancel() {},
+  });
+  expect(view.controller.setProgress('short', { kind: 'steps', step: 'three' })).toBe(true);
+  view.advance(config.stepAnimationMs + 1);
+  view.wheel(120, 0);
+  expect(location.hash).toBe('#tall');
+  expect(window.scrollY).toBe(500);
+  view.shiftTall(1);
+  await waitFor(() => expect(window.scrollY).toBe(501));
+  expect(view.wheel(100, 0)).toBe(true);
+  expect(window.scrollY).toBe(501);
+  view.advance(250);
+  view.scroll(650);
+  projected = 540;
+  progress.mockClear();
+
+  expect(view.wheel(-60, 0)).toBe(true);
+  expect(window.scrollY).toBe(501);
+  expect(projected).toBe(501);
+  view.advance(25);
+  expect(view.wheel(-120, 0)).toBe(true);
+  expect(location.hash).toBe('#tall');
+  expect(progress).not.toHaveBeenCalled();
+
+  view.advance(250);
+  view.wheel(-120, 0);
+  expect(location.hash).toBe('#short');
+  expect(window.scrollY).toBe(0);
+  expect(progress.mock.calls.map(([event]) => event.progress.step)).toEqual(['three']);
+});
+
 test('arma a curta, retorna abaixo do limiar e cruza as bordas da alta nos dois sentidos', async () => {
   const view = fixture();
   expect(SECTION_SCROLL_ENABLED).toBe(true);
@@ -136,7 +195,7 @@ test('entrada gestual e por teclado ignora o valor salvo e progride nos dois sen
   view.advance(config.stepAnimationMs + 1);
   view.controller.navigate('#last');
   view.key('PageUp');
-  expect(window.scrollY).toBe(1200);
+  expect(window.scrollY).toBe(500);
   expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
     progress: { kind: 'steps', step: 'three' }, direction: -1, phase: 'prepare',
   }));

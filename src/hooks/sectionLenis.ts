@@ -17,6 +17,7 @@ export function createSectionLenisDriver(lenis: Lenis): SectionScrollDriver {
     unsubscribe = undefined;
   }
   return {
+    projectedScroll: () => lenis.targetScroll,
     lock() {
       detach();
       lenis.stop();

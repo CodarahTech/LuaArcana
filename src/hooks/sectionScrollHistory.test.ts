@@ -74,11 +74,13 @@ test('recarregar ignora progresso salvo e o histórico restaura o passo da entra
   expect(view.controller.setProgress('short', { kind: 'steps', step: 'two' })).toBe(true);
   expect(history.state?.luaArcanaSection).toBeUndefined();
   view.controller.navigate('#last');
+  view.controller.store.saveStep('short', 'three');
   history.back();
   await waitFor(() => expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
     progress: { kind: 'steps', step: 'two' }, source: 'restore',
   })));
   expect(history.state?.luaArcanaSection.step).toBe('two');
+  expect(view.controller.store.readStep('short')).toBe('two');
 });
 
 test('clears modern and legacy steps at a clean load and keeps unrelated section data', () => {
