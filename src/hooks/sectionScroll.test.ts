@@ -48,7 +48,7 @@ test('clamps the queued upward scroll at the tall entry edge and requires a fres
   projected = 540;
   progress.mockClear();
 
-  expect(view.wheel(-60, 0)).toBe(true);
+  expect(view.wheel(-60, 0, document.querySelector('#tall button')!)).toBe(true);
   expect(window.scrollY).toBe(501);
   expect(projected).toBe(501);
   view.advance(25);

@@ -47,7 +47,7 @@ function bindWheel(actions: SectionInputActions) {
       intent.continueTail(delta, now);
       return;
     }
-    if (ignoredInput(event.target, direction)) {
+    if (ignoredInput(event.target, direction, 'wheel')) {
       intent.clear();
       actions.rebound();
       return;
