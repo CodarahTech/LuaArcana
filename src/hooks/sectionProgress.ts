@@ -86,6 +86,9 @@ export function createSectionProgress(store: ReturnType<typeof createSectionStor
         return;
       }
       apply(adapter, next.step, 'prepare', next.source, next.direction ?? 0);
+      if (next.source === 'restore') {
+        store.saveStep(adapter.id, next.step);
+      }
     },
     hasStep: (adapter: SectionAdapter, direction: Direction) => adjacent(adapter, direction) !== undefined,
     advance(adapter: SectionAdapter, direction: Direction) {

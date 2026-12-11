@@ -9,6 +9,7 @@ interface GestureOptions {
   locked(): boolean;
   state(state: ScrollState): void;
   scroll(top: number): void;
+  projectedScroll(): number;
   settle(direction: Direction): void;
   move(direction: Direction, wheel: boolean): boolean;
   progress: ReturnType<typeof createSectionProgress>;
@@ -42,17 +43,17 @@ export function createSectionGesture(options: GestureOptions) {
         edge = current.start;
       }
       const remaining = (edge - window.scrollY) * direction;
+      const projected = (edge - options.projectedScroll()) * direction;
+      if (current.tall && delta !== undefined && remaining > 1 &&
+        (remaining <= config.edgePx || Math.abs(delta) >= Math.min(remaining, projected))) {
+        options.state('edge-armed');
+        options.scroll(edge);
+        options.settle(direction);
+        return 'stop';
+      }
       if (!current.tall || remaining <= config.edgePx) {
         options.state('edge-armed');
         return 'claim';
-      }
-      if (delta !== undefined && Math.abs(delta) >= remaining) {
-        options.state('edge-armed');
-        options.scroll(edge);
-        if (current.adapter.progress) {
-          options.settle(direction);
-        }
-        return 'stop';
       }
       options.state('inside-tall');
       return 'free';

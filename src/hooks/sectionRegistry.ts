@@ -60,7 +60,7 @@ export function clampScroll(position: number) {
 
 export function sectionAt(sections: readonly SectionBounds[], position: number) {
   for (let index = sections.length - 1; index >= 0; index -= 1) {
-    if ((sections[index]?.start ?? Infinity) <= position + 0.5) {
+    if ((sections[index]?.start ?? Infinity) <= position + 1) {
       return index;
     }
   }
