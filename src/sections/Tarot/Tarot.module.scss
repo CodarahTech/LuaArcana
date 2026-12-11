@@ -27,7 +27,10 @@
 .stage {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
+
+  &:not([data-tarot-flat]) {
+    transform-style: preserve-3d;
+  }
 }
 
 .title-wrap {
@@ -67,7 +70,10 @@
   border: 0;
   background: none;
   cursor: pointer;
-  transform-style: preserve-3d;
+
+  &:has(.face-front img) {
+    transform-style: preserve-3d;
+  }
 
   &:disabled {
     cursor: default;
@@ -83,14 +89,25 @@
 .inner {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
+
+  &:has(.face-front img) {
+    transform-style: preserve-3d;
+
+    .face {
+      backface-visibility: hidden;
+    }
+
+    .face-front {
+      display: block;
+      transform: rotateY(180deg);
+    }
+  }
 }
 
 .face {
   position: absolute;
   inset: 0;
   border-radius: 10px;
-  backface-visibility: hidden;
   background-color: $night;
   background-image: var(--tarot-back, none);
   background-position: center;
@@ -109,7 +126,33 @@
 }
 
 .face-front {
-  transform: rotateY(180deg);
+  display: none;
+}
+
+.stage[data-tarot-idle] .card {
+  --float-delay: -1s;
+
+  &:nth-child(2n) {
+    --float-delay: -3s;
+  }
+
+  &:nth-child(3n) {
+    --float-delay: -5s;
+  }
+
+  .face:not(.face-front) {
+    animation: tarot-float 6s var(--float-delay) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes tarot-float {
+  from {
+    transform: translateY(-4px) rotate(-2deg) skewY(-3deg) scaleX(0.94);
+  }
+
+  to {
+    transform: translateY(10px) rotate(2deg) skewY(3deg) scaleX(1);
+  }
 }
 
 .face img {
@@ -189,6 +232,10 @@
 
   .card {
     --w: clamp(68px, 19vw, 104px);
+  }
+
+  .stage[data-tarot-idle] .card:not(:nth-child(3n + 1)) .face:not(.face-front) {
+    animation: none;
   }
 }
 
