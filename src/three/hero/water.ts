@@ -4,6 +4,20 @@ import { glslNoise } from './noise3d';
 import { HERO_COLORS } from './sky';
 
 export const HERO_WATER_Y = -1.28;
+// The far water horizon projects above the water plane at the moon's depth.
+const MOON_HORIZON_Y = 0.4;
+
+export function clipMoonAtWater(moon: THREE.Mesh) {
+  const material = moon.material as THREE.ShaderMaterial & { vertexShader: string; fragmentShader: string };
+  material.vertexShader = material.vertexShader.replace(
+    'void main(){',
+    'varying float vWorldY; void main(){ vWorldY = (modelMatrix * vec4(position, 1.0)).y;',
+  );
+  material.fragmentShader = material.fragmentShader.replace(
+    'void main(){',
+    `varying float vWorldY; void main(){ if (vWorldY < ${MOON_HORIZON_Y.toFixed(2)}) discard;`,
+  );
+}
 
 export function createWaterMirror(
   uTime: THREE.IUniform<number>,

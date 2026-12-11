@@ -127,7 +127,7 @@ function attachHeroScrollTrigger(
       gsap.set(dom.caption, { autoAlpha: cIn, y: (1 - cIn) * 20 });
     }
     if (dom.exitFade) {
-      dom.exitFade.style.opacity = String(smooth(0.1, 1, exitProgress(p)));
+      dom.exitFade.style.opacity = String(smooth(0, 1, exitProgress(p)));
     }
   };
   ScrollTrigger.create({
