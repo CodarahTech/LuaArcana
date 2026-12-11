@@ -1,7 +1,9 @@
 import { waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { createSectionScroll } from './sectionScroll';
+import type { SectionAdapter } from './sectionRegistry';
 import { sectionScrollConfig as config, SECTION_SCROLL_ENABLED } from './sectionScrollConfig';
+import { SECTION_STATE_KEY } from './sectionScrollStore';
 
 let controller: ReturnType<typeof createSectionScroll> | undefined;
 
@@ -240,4 +242,208 @@ test('a navigation command supersedes a queued history restoration', async () =>
   expect(scroll).toHaveBeenCalledTimes(1);
   finish?.();
   expect(location.hash).toBe('#last');
+});
+
+function steps(view: ReturnType<typeof fixture>, id: string) {
+  const onProgress = vi.fn<NonNullable<SectionAdapter['onProgress']>>();
+  view.controller.register({ id, progress: { kind: 'steps', ids: ['one', 'two', 'three'] }, onProgress });
+  return onProgress;
+}
+
+test('a rajada inercial de 60 eventos decrescentes confirma exatamente um passo', () => {
+  const view = fixture();
+  const progress = steps(view, 'short');
+  progress.mockClear();
+  for (let index = 0; index < 60; index += 1) {
+    view.wheel(65 - index, 0);
+    view.advance(16);
+  }
+  expect(progress.mock.calls.map(([event]) => event.progress.step)).toEqual(['two']);
+  expect(location.hash).toBe('');
+  view.advance(config.quietMs + 1);
+  view.wheel(140, 0);
+  expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({ progress: { kind: 'steps', step: 'three' } }));
+  view.wheel(140, 0);
+  expect(location.hash).toBe('');
+  view.advance(config.stepAnimationMs + config.quietMs);
+  view.wheel(140, 0);
+  expect(location.hash).toBe('#tall');
+});
+
+test('entrada gestual e por teclado ignora o valor salvo e progride nos dois sentidos', () => {
+  const view = fixture();
+  const progress = steps(view, 'tall');
+  sessionStorage.setItem(SECTION_STATE_KEY, JSON.stringify({ steps: { tall: 'two' } }));
+  expect(view.controller.setProgress('tall', { kind: 'steps', step: 'two' })).toBe(true);
+  view.advance(config.stepAnimationMs + 1);
+  view.key('PageDown');
+  expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
+    progress: { kind: 'steps', step: 'one' }, direction: 1, phase: 'prepare',
+  }));
+  view.key('PageDown');
+  expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
+    progress: { kind: 'steps', step: 'two' }, phase: 'commit',
+  }));
+  view.advance(config.stepAnimationMs + 1);
+  view.controller.navigate('#last');
+  view.key('PageUp');
+  expect(window.scrollY).toBe(1200);
+  expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
+    progress: { kind: 'steps', step: 'three' }, direction: -1, phase: 'prepare',
+  }));
+  view.scroll(500);
+  view.key('PageUp');
+  expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
+    progress: { kind: 'steps', step: 'two' }, phase: 'commit',
+  }));
+});
+
+test('recarregar ignora progresso salvo e o histórico restaura o passo da entrada', async () => {
+  sessionStorage.setItem(SECTION_STATE_KEY, JSON.stringify({ steps: { short: 'three' } }));
+  const view = fixture('#short');
+  const progress = steps(view, 'short');
+  await waitFor(() => expect(progress).toHaveBeenCalledTimes(2));
+  expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({ progress: { kind: 'steps', step: 'one' } }));
+  expect(view.controller.setProgress('short', { kind: 'steps', step: 'invalid' })).toBe(false);
+  expect(view.controller.setProgress('short', { kind: 'steps', step: 'two' })).toBe(true);
+  expect(history.state?.luaArcanaSection).toBeUndefined();
+  view.controller.navigate('#last');
+  history.back();
+  await waitFor(() => expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
+    progress: { kind: 'steps', step: 'two' }, source: 'restore',
+  })));
+  expect(history.state?.luaArcanaSection.step).toBe('two');
+});
+
+test('o palco de toque aceita arrasto lento de 40 px sem consumir gestos diagonais', () => {
+  const view = fixture();
+  const progress = steps(view, 'short');
+  const stage = document.querySelector('#short > div')!;
+  stage.setAttribute('data-section-drag', '');
+  function touch(type: string, x: number, y: number) {
+    const point: Touch = {
+      clientX: x, clientY: y, pageX: x, pageY: y, screenX: x, screenY: y,
+      identifier: 1, target: stage, radiusX: 1, radiusY: 1, rotationAngle: 0, force: 1,
+    };
+    const touches = type === 'touchend' && [] || [point];
+    const event = new TouchEvent(type, { bubbles: true, cancelable: true, touches, changedTouches: [point] });
+    stage.dispatchEvent(event);
+    return event.defaultPrevented;
+  }
+  touch('touchstart', 100, 250);
+  view.advance(500);
+  expect(touch('touchmove', 140, 210)).toBe(false);
+  touch('touchend', 140, 210);
+  expect(progress).toHaveBeenCalledTimes(1);
+  touch('touchstart', 100, 250);
+  view.advance(500);
+  expect(touch('touchmove', 100, 210)).toBe(true);
+  view.advance(700);
+  touch('touchend', 100, 210);
+  expect(progress).toHaveBeenCalledTimes(2);
+  expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({
+    progress: { kind: 'steps', step: 'two' }, phase: 'commit',
+  }));
+});
+
+function choreographyFixture() {
+  const view = fixture();
+  let frame = 0;
+  let elapsed = 1000;
+  const frames = new Map<number, FrameRequestCallback>();
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+    frames.set(++frame, callback);
+    return frame;
+  });
+  vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((id) => { frames.delete(id); });
+  const timeline = { pause: vi.fn().mockReturnThis(), progress: vi.fn(), kill: vi.fn() };
+  const exit = vi.fn<NonNullable<SectionAdapter['createExitTimeline']>>(() => ({
+    scrollStart: 1 / 3,
+    timeline: timeline as unknown as NonNullable<ReturnType<NonNullable<SectionAdapter['createExitTimeline']>>>['timeline'],
+  }));
+  view.controller.register({ id: 'short', createExitTimeline: exit });
+  const release = vi.fn();
+  const scroll = vi.fn((top: number, _instant: boolean, complete?: () => void) => { view.scroll(top); complete?.(); });
+  view.controller.setDriver({ lock: () => release, scroll, cancel: vi.fn() });
+  return {
+    ...view, timeline, release, scrollDriver: scroll,
+    paint(ms: number) {
+      view.advance(ms);
+      elapsed += ms;
+      const queued = [...frames.values()];
+      frames.clear();
+      for (const callback of queued) {
+        callback(elapsed);
+      }
+    },
+  };
+}
+
+test('a coreografia compartilha relógio, segura a página por 500 ms e espelha a volta', () => {
+  const view = choreographyFixture();
+  view.key('PageDown');
+  view.paint(500);
+  expect(window.scrollY).toBe(0);
+  expect(view.timeline.progress).toHaveBeenLastCalledWith(1 / 3, false);
+  expect(view.key('Home')).toBe(true);
+  expect(view.key('Tab')).toBe(true);
+  expect(document.activeElement).toBe(document.body);
+  view.paint(1000);
+  expect(window.scrollY).toBeCloseTo(500);
+  expect(view.release).toHaveBeenCalledTimes(1);
+  view.key('PageUp');
+  view.paint(1000);
+  expect(window.scrollY).toBeCloseTo(0);
+  expect(view.timeline.progress).toHaveBeenLastCalledWith(1 - 2 / 3, false);
+  view.paint(500);
+  expect(view.release).toHaveBeenCalledTimes(2);
+  expect(location.hash).toBe('#short');
+});
+
+test('link explícito cancela a coreografia, libera o driver e salta ao novo destino', () => {
+  const view = choreographyFixture();
+  view.key('PageDown');
+  view.paint(800);
+  expect(window.scrollY).toBeGreaterThan(0);
+  view.controller.navigate('#last');
+  expect(view.release).toHaveBeenCalledTimes(1);
+  expect(view.scrollDriver).toHaveBeenLastCalledWith(1800, true, expect.any(Function), expect.any(Function));
+  view.paint(1500);
+  expect(window.scrollY).toBe(1800);
+  expect(location.hash).toBe('#last');
+});
+
+test('falha ao pintar a timeline libera o driver e deixa o controlador utilizável', () => {
+  const view = choreographyFixture();
+  view.key('PageDown');
+  view.timeline.progress.mockImplementationOnce(() => { throw new Error('falha ao pintar'); });
+  expect(() => view.paint(500)).toThrow('falha ao pintar');
+  expect(view.release).toHaveBeenCalledTimes(1);
+  expect(view.timeline.kill).toHaveBeenCalledTimes(1);
+  expect(view.controller.getSnapshot().state).toBe('idle');
+  expect(view.controller.navigate('#last')).toBe(true);
+});
+
+test('movimento reduzido assenta o par coreografado sem adquirir o bloqueio', () => {
+  const view = choreographyFixture();
+  view.reduce(true);
+  view.controller.navigate('#tall');
+  expect(window.scrollY).toBe(500);
+  expect(view.timeline.progress).not.toHaveBeenCalled();
+  expect(view.release).not.toHaveBeenCalled();
+});
+
+test('entrega fração de leitura inicial antes de publicar o destino', () => {
+  const view = fixture();
+  const reading = vi.fn<NonNullable<SectionAdapter['onReadingProgress']>>();
+  const preparedAt: number[] = [];
+  reading.mockImplementation(() => preparedAt.push(window.scrollY));
+  view.controller.register({ id: 'tall', onReadingProgress: reading });
+  view.scroll(850);
+  expect(reading).toHaveBeenLastCalledWith(0.5);
+  view.controller.navigate('#last');
+  view.controller.navigate('#tall');
+  expect(reading).toHaveBeenLastCalledWith(0);
+  expect(preparedAt.at(-1)).toBe(1800);
+  expect(window.scrollY).toBe(500);
 });

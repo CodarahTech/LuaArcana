@@ -1,13 +1,13 @@
 import { anchorId, type SectionBounds, sectionOffset } from './sectionRegistry';
 
 const historyKey = 'luaArcanaSection';
-export type SectionLocation = { sectionId: string; fraction: number };
+export type SectionLocation = { sectionId: string; fraction: number; step?: string };
 
 function locationKey() {
   return window.location.hash + JSON.stringify(history.state?.[historyKey] ?? null);
 }
 
-export function createSectionHistory(navigate: (hash: string, restore?: SectionLocation) => void) {
+export function createSectionHistory(navigate: (hash: string, restore?: SectionLocation, initial?: boolean) => void) {
   let handled = '';
   let frame: number | undefined;
   const restoration = history.scrollRestoration;
@@ -20,7 +20,7 @@ export function createSectionHistory(navigate: (hash: string, restore?: SectionL
     }
   }
 
-  function request() {
+  function schedule(initial = false) {
     cancelRequest();
     frame = requestAnimationFrame(() => {
       frame = undefined;
@@ -29,16 +29,21 @@ export function createSectionHistory(navigate: (hash: string, restore?: SectionL
         return;
       }
       handled = key;
-      navigate(window.location.hash, history.state?.[historyKey] as SectionLocation | undefined);
+      let restore: SectionLocation | undefined;
+      if (!initial) {
+        restore = history.state?.[historyKey] as SectionLocation | undefined;
+      }
+      navigate(window.location.hash, restore, initial);
     });
   }
 
+  const request = () => schedule();
   window.addEventListener('popstate', request);
   window.addEventListener('hashchange', request);
 
   return {
-    request,
-    remember(section: SectionBounds | undefined) {
+    initial: () => schedule(true),
+    remember(section: SectionBounds | undefined, step?: string) {
       cancelRequest();
       if (!section) {
         return;
@@ -48,7 +53,7 @@ export function createSectionHistory(navigate: (hash: string, restore?: SectionL
         !(id === 'topo' && section.element.previousElementSibling === null)) {
         return;
       }
-      const offset = { sectionId: section.id, fraction: sectionOffset(section, window.scrollY) };
+      const offset: SectionLocation = { sectionId: section.id, fraction: sectionOffset(section, window.scrollY), step };
       history.replaceState({ ...history.state, [historyKey]: offset }, '');
       handled = locationKey();
     },

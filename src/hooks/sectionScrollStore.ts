@@ -6,6 +6,7 @@ type SavedSections = {
   produtos: { slug: string; index: number };
   tarot: { result: string | null; lastCard: string | null };
   cristais: { selection: number };
+  steps: Record<string, string>;
 };
 
 function object(value: unknown): Record<string, unknown> {
@@ -27,6 +28,8 @@ function decode(value: unknown): Partial<SavedSections> {
   const tarot = object(data.tarot);
   const cristais = object(data.cristais);
   const result: Partial<SavedSections> = {};
+  result.steps = Object.fromEntries(Object.entries(object(data.steps)).filter((entry): entry is [string, string] =>
+    typeof entry[1] === 'string' && entry[1].length > 0));
 
   if (typeof hero.progress === 'number' && hero.progress >= 0 && hero.progress <= 1) {
     result.hero = { progress: hero.progress };
@@ -70,6 +73,18 @@ export function createSectionStore(storage: () => Storage = () => window.session
       } catch {
         // Keep the confirmed state in memory.
       }
+    },
+    readStep(id: string) {
+      if (values.steps && Object.hasOwn(values.steps, id)) {
+        return values.steps[id];
+      }
+      if (id === 'rituais' && values.rituais) {
+        return 'ritual-' + values.rituais.phase;
+      }
+      return undefined;
+    },
+    saveStep(id: string, step: string) {
+      this.save('steps', { ...values.steps, [id]: step });
     },
   };
 }

@@ -1,14 +1,20 @@
 import gsap from 'gsap';
 import { Observer } from 'gsap/Observer';
-import { createWheelIntent, directionOf, keyDirection, normalizeWheel, swipeDirection, type Direction, type Point } from './sectionIntent';
+import { createWheelIntent, directionOf, keyDirection, normalizeWheel, type Direction } from './sectionIntent';
 import { sectionScrollConfig as config } from './sectionScrollConfig';
 import { pageHeight } from './sectionRegistry';
 import { ignoredInput } from './sectionScrollDom';
+import { bindStageMouse } from './sectionStageInput';
+import { bindTouch } from './sectionTouchInput';
 
 type Boundary = 'free' | 'claim' | 'stop';
 export interface SectionInputActions {
+  locked(): boolean;
+  choreographed(): boolean;
+  stageActive(stage: Element): boolean;
   boundary(direction: Direction, delta?: number): Boundary;
   advance(direction: Direction, wheel?: boolean): boolean;
+  readStage(direction: Direction, distance: number): boolean;
   homeEnd(end: boolean): boolean;
   escape(): void;
   preview(delta: number): void;
@@ -22,18 +28,29 @@ function bindWheel(actions: SectionInputActions) {
 
   function gate(event: WheelEvent) {
     if (!event.deltaY || Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
-      event.ctrlKey || event.metaKey || event.altKey || ignoredInput(event.target, directionOf(event.deltaY))) {
+      event.ctrlKey || event.metaKey || event.altKey) {
       intent.clear();
       actions.rebound();
       return;
     }
 
     const { delta, trackpad } = normalizeWheel(event, pageHeight());
+    const now = performance.now();
+    const direction = directionOf(delta);
+    if (actions.locked()) {
+      event.preventDefault();
+      intent.discard(direction, now);
+      return;
+    }
+    if (ignoredInput(event.target, direction)) {
+      intent.clear();
+      actions.rebound();
+      return;
+    }
     if (!event.cancelable) {
       intent.sample(delta, trackpad, performance.now(), false);
       return;
     }
-    const now = performance.now();
     if (intent.suppresses(directionOf(delta), now)) {
       event.preventDefault();
       intent.sample(delta, trackpad, now, true);
@@ -88,81 +105,6 @@ function bindWheel(actions: SectionInputActions) {
   };
 }
 
-function bindTouch(actions: SectionInputActions) {
-  let start: Point | undefined;
-  let latest: Point | undefined;
-  let samples: Point[] = [];
-  let target: EventTarget | null = null;
-  let claimed = false;
-
-  function reset() {
-    start = undefined;
-    latest = undefined;
-    samples = [];
-    claimed = false;
-  }
-
-  function onPress({ event, x, y }: Observer) {
-    reset();
-    if (event.type.startsWith('mouse') || (event instanceof PointerEvent && event.pointerType !== 'touch')) {
-      return;
-    }
-    if (event instanceof TouchEvent && event.touches.length !== 1) {
-      return;
-    }
-    if (x === undefined || y === undefined) {
-      return;
-    }
-    const first = { x, y, time: performance.now() };
-    start = first;
-    target = event.target;
-    samples = [first];
-  }
-
-  function gate(event: TouchEvent) {
-    const tip = event.touches[0];
-    if (!start || !tip || event.touches.length !== 1 || !event.cancelable) {
-      reset();
-      return;
-    }
-    const delta = start.y - tip.clientY;
-    if (Math.abs(delta) < Math.abs(start.x - tip.clientX) * config.verticalRatio ||
-      ignoredInput(target, directionOf(delta)) || actions.boundary(directionOf(delta)) !== 'claim') {
-      reset();
-      return;
-    }
-    event.preventDefault();
-    claimed = true;
-    latest = { x: tip.clientX, y: tip.clientY, time: performance.now() };
-    samples.push(latest);
-    samples = samples.filter((point) => latest && latest.time - point.time <= config.touchVelocityMs);
-    actions.preview(delta);
-  }
-
-  function onRelease({ event }: Observer) {
-    if (claimed && start && latest && !event.type.endsWith('cancel')) {
-      const end = { ...latest, time: performance.now() };
-      const recent = samples.find((point) => end.time - point.time <= config.touchVelocityMs);
-      if (recent) {
-        const direction = swipeDirection(start, recent, end);
-        if (direction) {
-          actions.advance(direction);
-        }
-      }
-    }
-    reset();
-    actions.rebound();
-  }
-
-  window.addEventListener('touchmove', gate, { passive: false, capture: true });
-  return {
-    onPress,
-    onRelease,
-    reset,
-    dispose() { window.removeEventListener('touchmove', gate, true); },
-  };
-}
-
 function bindKeys(actions: SectionInputActions) {
   function keydown(event: KeyboardEvent) {
     if (event.key === 'Escape' && !event.defaultPrevented &&
@@ -176,7 +118,15 @@ function bindKeys(actions: SectionInputActions) {
     }
     const direction = keyDirection(event);
     const end = event.key === 'End';
+    if (actions.choreographed() && event.key === 'Tab') {
+      event.preventDefault();
+      return;
+    }
     if (ignoredInput(event.target, direction || 1)) {
+      return;
+    }
+    if (actions.locked() && (direction || end || event.key === 'Home')) {
+      event.preventDefault();
       return;
     }
     if (event.key === 'Home' || end) {
@@ -203,6 +153,7 @@ function bindKeys(actions: SectionInputActions) {
 export function bindSectionInput(actions: SectionInputActions) {
   const wheel = bindWheel(actions);
   const touch = bindTouch(actions);
+  const mouse = bindStageMouse(actions);
   gsap.registerPlugin(Observer);
   const observer = Observer.create({
     target: window,
@@ -217,14 +168,20 @@ export function bindSectionInput(actions: SectionInputActions) {
   const unbindKeys = bindKeys(actions);
   return {
     settle: wheel.settle,
+    interruptTouch() {
+      touch.reset();
+      mouse.reset();
+    },
     reset() {
       wheel.reset();
       touch.reset();
+      mouse.reset();
     },
     dispose() {
       observer.kill();
       wheel.dispose();
       touch.dispose();
+      mouse.dispose();
       unbindKeys();
     },
   };

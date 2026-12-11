@@ -1,9 +1,15 @@
+import { resolveChoreography, runChoreography } from './sectionChoreography';
 import { createSectionHistory, type SectionLocation } from './sectionHistory';
-import { anchorId, clampScroll, pageHeight, sectionHeaderOffset, sectionHeading, type SectionBounds } from './sectionRegistry';
+import type { StepEntry } from './sectionProgress';
+import {
+  anchorId, clampScroll, sectionHeaderOffset, sectionHeading, sectionOffset, viewportTop,
+  type SectionBounds, type Transition,
+} from './sectionRegistry';
 
 export interface SectionScrollDriver {
   scroll(top: number, instant: boolean, complete?: () => void, progress?: (value: number) => void): void;
   cancel(): void;
+  lock?(): () => void;
 }
 
 interface NavigationOptions {
@@ -11,8 +17,11 @@ interface NavigationOptions {
   active(): number;
   driver(): SectionScrollDriver;
   reduced(): boolean;
+  step(id: string): string | undefined;
+  prepare(section: SectionBounds, entry: StepEntry | undefined, fraction: number): void;
   begin(target: number): void;
   finish(target: number): void;
+  abort(): void;
 }
 
 interface NavigationRequest {
@@ -20,33 +29,100 @@ interface NavigationRequest {
   byHistory?: boolean;
   restore?: SectionLocation;
   bottom?: boolean;
+  direction?: StepEntry['direction'];
+  initial?: boolean;
 }
 
-function landing(section: SectionBounds, anchor: HTMLElement | null, request: NavigationRequest) {
-  if (anchor?.dataset.navOffset === 'trigger-end') {
-    return clampScroll(anchor.getBoundingClientRect().bottom + window.scrollY - pageHeight());
-  }
-  if (anchor && anchor !== section.element && !section.adapter?.selectAnchor) {
-    return clampScroll(anchor.getBoundingClientRect().top + window.scrollY - sectionHeaderOffset());
-  }
+function landing(section: SectionBounds, anchor: HTMLElement | null, request: NavigationRequest, local: boolean) {
   if (request.restore?.sectionId === section.id && Number.isFinite(request.restore.fraction)) {
-    return section.start + (section.end - section.start) * Math.max(0, Math.min(1, request.restore.fraction));
+    const fraction = Math.max(0, Math.min(1, request.restore.fraction));
+    return { top: section.start + (section.end - section.start) * fraction, fraction };
   }
-  if (request.bottom) {
-    return section.end;
+  if (anchor?.dataset.navOffset === 'trigger-end' || request.bottom) {
+    return { top: section.end, fraction: 1 };
   }
-  return section.start;
+  if (anchor && anchor !== section.element && !local) {
+    const offset = Math.max(viewportTop(), sectionHeaderOffset());
+    const top = clampScroll(anchor.getBoundingClientRect().top + window.scrollY - offset);
+    return { top, fraction: sectionOffset(section, top) };
+  }
+  return { top: section.start, fraction: 0 };
 }
 
-export function createSectionNavigation(options: NavigationOptions) {
-  const history = createSectionHistory((hash, restore) => { navigate(hash, { byHistory: true, restore }); });
+function localAnchor(section: SectionBounds, anchor: HTMLElement | null) {
+  if (!anchor || anchor === section.element) {
+    return undefined;
+  }
+  const adapter = section.adapter;
+  const progress = adapter?.resolveProgressAnchor?.(anchor.id);
+  if (progress || adapter?.selectAnchor) {
+    return { id: anchor.id, progress };
+  }
+  return undefined;
+}
+
+function focusOnArrival(section: SectionBounds, changed: boolean, local: boolean, request: NavigationRequest) {
+  if (changed || (!local && !!request.hash) || request.byHistory) {
+    sectionHeading(section);
+  }
+}
+
+function createNavigationMotion(options: NavigationOptions) {
   let operation = 0;
-  let activeDriver: SectionScrollDriver | undefined;
+  let cancelMove: (() => void) | undefined;
+  let choreographed = false;
 
   function cancel() {
     operation += 1;
-    activeDriver?.cancel();
-    activeDriver = undefined;
+    const stop = cancelMove;
+    cancelMove = undefined;
+    choreographed = false;
+    stop?.();
+  }
+
+  function start(source: SectionBounds | undefined, target: SectionBounds, top: number, direction: 1 | -1,
+    instant: boolean, complete: () => void,
+  ) {
+    const driver = options.driver();
+    const current = operation;
+    const position = window.scrollY;
+    const done = () => {
+      if (operation === current) {
+        cancelMove = undefined;
+        choreographed = false;
+        complete();
+      }
+    };
+    let pair: ReturnType<typeof resolveChoreography>;
+    if (source && source !== target && !instant) {
+      const transition: Transition = { fromId: source.id, toId: target.id, direction };
+      pair = resolveChoreography(source, target, transition);
+    }
+    if (pair) {
+      choreographed = true;
+      cancelMove = runChoreography(pair.choreography, pair.reverse, top, driver, done, options.abort);
+    } else {
+      cancelMove = () => driver.cancel();
+      driver.scroll(top, instant, done, (progress) => {
+        if (operation === current && source !== target && Math.abs(position - top) > 0.5) {
+          source?.adapter?.onTransitionProgress?.(progress, false);
+          target.adapter?.onTransitionProgress?.(progress, true);
+        }
+      });
+    }
+  }
+
+  return { start, cancel, isChoreographed: () => choreographed };
+}
+
+export function createSectionNavigation(options: NavigationOptions) {
+  const history = createSectionHistory((hash, restore, initial) => {
+    navigate(hash, { byHistory: true, restore, initial });
+  });
+  const { start, cancel, isChoreographed } = createNavigationMotion(options);
+
+  function remember(section: SectionBounds | undefined) {
+    history.remember(section, section && options.step(section.id));
   }
 
   function move(index: number, request: NavigationRequest = {}, anchor: HTMLElement | null = null) {
@@ -55,44 +131,47 @@ export function createSectionNavigation(options: NavigationOptions) {
     if (!section) {
       return false;
     }
+    const interrupted = isChoreographed();
     cancel();
-    const source = sections[options.active()];
     const oldIndex = options.active();
-    const local = !!anchor && anchor !== section.element && !!section.adapter?.selectAnchor;
+    const source = sections[oldIndex];
+    const local = localAnchor(section, anchor);
     const position = window.scrollY;
     if (!request.byHistory) {
-      history.remember(source);
+      remember(source);
     }
-    const driver = options.driver();
-    const current = operation;
     const hash = request.hash ?? '#' + encodeURIComponent(section.id);
-    let top = landing(section, anchor, request);
+    let { top, fraction } = landing(section, anchor, request, !!local);
     if (local && oldIndex === index && !request.byHistory) {
       top = position;
+      fraction = sectionOffset(section, top);
     }
-    options.begin(index);
-    if (local) {
-      section.adapter?.selectAnchor?.(anchor.id);
+    let entry: StepEntry | undefined = { ...request, anchor: local?.progress, commitAnchor: oldIndex === index && !request.byHistory };
+    if (oldIndex === index && !local && !request.byHistory) {
+      entry = undefined;
     }
-    activeDriver = driver;
-    driver.scroll(top, options.reduced() || request.byHistory === true, () => {
-      if (operation !== current) {
-        return;
+    try {
+      options.prepare(section, entry, fraction);
+      options.begin(index);
+      if (local && !local.progress) {
+        section.adapter?.selectAnchor?.(local.id);
       }
-      activeDriver = undefined;
-      if (!request.byHistory) {
-        history.push(hash);
-      }
-      if (oldIndex !== index || (!local && !!request.hash) || request.byHistory) {
-        sectionHeading(section);
-      }
-      options.finish(index);
-    }, (progress) => {
-      if (operation === current && source !== section && Math.abs(position - top) > 0.5) {
-        source?.adapter?.onTransitionProgress?.(progress, false);
-        section.adapter?.onTransitionProgress?.(progress, true);
-      }
-    });
+      const instant = options.reduced() || request.byHistory === true || interrupted;
+      const direction = index >= oldIndex && 1 || -1;
+      start(source, section, top, direction, instant, () => {
+        try {
+          if (!request.byHistory) {
+            history.push(hash);
+          }
+          focusOnArrival(section, oldIndex !== index, !!local, request);
+        } finally {
+          options.finish(index);
+        }
+      });
+    } catch (error) {
+      options.abort();
+      throw error;
+    }
     return true;
   }
 
@@ -109,5 +188,14 @@ export function createSectionNavigation(options: NavigationOptions) {
     return false;
   }
 
-  return { move, navigate, cancel, initial: history.request, dispose() { cancel(); history.dispose(); } };
+  return {
+    move, navigate, remember, cancel, isChoreographed, push: history.push, initial: history.initial,
+    dispose() {
+      try {
+        cancel();
+      } finally {
+        history.dispose();
+      }
+    },
+  };
 }

@@ -12,6 +12,8 @@ export const sectionScrollConfig = {
   quietMs: 100,
   cooldownMs: 220,
   touchPx: 56,
+  stageTouchPx: 40,
+  stepAnimationMs: 450,
   touchPxPerMs: 0.28,
   touchVelocityMs: 110,
   verticalRatio: 1.4,

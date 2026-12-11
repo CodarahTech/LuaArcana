@@ -39,6 +39,11 @@ export function createWheelIntent() {
 
   return {
     clear,
+    discard(direction: Direction, now: number) {
+      clear();
+      tail = direction;
+      last = now;
+    },
     settle(direction: Direction, now: number) {
       clear();
       tail = direction;
@@ -95,6 +100,14 @@ export function swipeDirection(start: Point, recent: Point, end: Point): Directi
   const velocity = trailing / Math.max(1, end.time - recent.time);
   if (Math.abs(travel) < config.touchPx || Math.abs(travel) < Math.abs(start.x - end.x) * config.verticalRatio ||
     Math.abs(velocity) < config.touchPxPerMs || directionOf(velocity) !== directionOf(travel)) {
+    return 0;
+  }
+  return directionOf(travel);
+}
+
+export function stageDirection(start: Point, end: Point): Direction | 0 {
+  const travel = start.y - end.y;
+  if (Math.abs(travel) < config.stageTouchPx || Math.abs(travel) < Math.abs(start.x - end.x) * config.verticalRatio) {
     return 0;
   }
   return directionOf(travel);

@@ -17,6 +17,11 @@ export function createSectionLenisDriver(lenis: Lenis): SectionScrollDriver {
     unsubscribe = undefined;
   }
   return {
+    lock() {
+      detach();
+      lenis.stop();
+      return () => lenis.start();
+    },
     scroll(top, instant, complete, progress) {
       detach();
       const origin = window.scrollY;

@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 import type { SectionAdapter } from './sectionRegistry';
 import {
   getSectionScroll,
@@ -22,7 +22,7 @@ function inMediaWindow(id: string, activeId: string) {
 }
 
 export function useSectionAdapter(adapter: SectionAdapter) {
-  useEffect(() => registerSectionAdapter(adapter), [adapter]);
+  useLayoutEffect(() => registerSectionAdapter(adapter), [adapter]);
   const controller = useSyncExternalStore(subscribeSectionScroll, getSectionScroll, noSnapshot);
   const activity = useSyncExternalStore(
     controller?.subscribe ?? noSubscription,
@@ -32,7 +32,7 @@ export function useSectionAdapter(adapter: SectionAdapter) {
         return unmanaged();
       }
       // A focused section may stay registered while its media falls outside the window.
-      if (!inMediaWindow(adapter.id, snapshot.activeId)) {
+      if (snapshot.targetId !== adapter.id && !inMediaWindow(adapter.id, snapshot.activeId)) {
         return 'outside';
       }
       if (snapshot.visibleIds.includes(adapter.id)) {

@@ -3,22 +3,14 @@ import { sectionScrollConfig as config } from './sectionScrollConfig';
 
 export type { Direction } from './sectionIntent';
 
-export type Progress = { kind: 'steps'; step: string } | { kind: 'scrub'; value: number };
-export type ProgressSpec =
-  | { kind: 'steps'; ids: readonly [string, ...string[]] }
-  | { kind: 'scrub'; increment: number };
+export type Progress = { kind: 'steps'; step: string };
+export type ProgressSpec = { kind: 'steps'; ids: readonly [string, ...string[]] };
 
 export type SectionProgressEvent = {
   progress: Progress;
-  phase: 'prepare' | 'preview' | 'commit' | 'revert';
+  phase: 'prepare' | 'commit';
   source: 'entry' | 'gesture' | 'control' | 'anchor' | 'restore';
   direction: Direction | 0;
-  reducedMotion: boolean;
-};
-
-export type SectionReadingEvent = {
-  fraction: number;
-  phase: 'prepare' | 'scroll' | 'settle';
   reducedMotion: boolean;
 };
 
@@ -33,7 +25,7 @@ export interface SectionAdapter {
   readonly progress?: ProgressSpec;
   readonly resolveProgressAnchor?: (id: string) => Progress | undefined;
   readonly onProgress?: (event: SectionProgressEvent) => void;
-  readonly onReadingProgress?: (event: SectionReadingEvent) => void;
+  readonly onReadingProgress?: (fraction: number) => void;
   readonly createExitTimeline?: (transition: Transition) => Choreography | undefined;
 }
 
@@ -58,6 +50,10 @@ export function pageHeight() {
   return window.visualViewport?.height ?? window.innerHeight;
 }
 
+export function viewportTop() {
+  return window.visualViewport?.offsetTop ?? 0;
+}
+
 export function clampScroll(position: number) {
   return Math.max(0, Math.min(position, document.documentElement.scrollHeight - window.innerHeight));
 }
@@ -78,9 +74,41 @@ export function sectionOffset(section: SectionBounds, position: number) {
   return Math.max(0, Math.min(1, (position - section.start) / (section.end - section.start)));
 }
 
+export function sectionTerminus(sections: readonly SectionBounds[], end: boolean) {
+  const index = end && sections.length - 1 || 0;
+  const section = end && sections[index];
+  return { index, hash: section && '#' + encodeURIComponent(section.id) || '#topo' };
+}
+
+export function sameSectionBounds(first: readonly SectionBounds[], second: readonly SectionBounds[]) {
+  return first.length === second.length && first.every((section, index) => {
+    const other = second[index];
+    return section.element === other?.element && section.start === other.start &&
+      section.end === other.end && section.tall === other.tall;
+  });
+}
+
+export function resizedSectionTop(
+  previous: SectionBounds | undefined, measured: readonly SectionBounds[], position: number, moving: boolean,
+) {
+  if (!previous || (!previous.tall && !moving)) {
+    return undefined;
+  }
+  const next = measured.find(({ id }) => id === previous.id);
+  if (!next?.adapter) {
+    return undefined;
+  }
+  const top = next.start + sectionOffset(previous, position) * (next.end - next.start);
+  if (Math.abs(top - position) > 0.5) {
+    return top;
+  }
+  return undefined;
+}
+
 export function createSectionRegistry(root: HTMLElement) {
   const adapters = new Map<string, SectionAdapter>();
   let sections: SectionBounds[] = [];
+  let inset = '';
 
   return {
     register(adapter: SectionAdapter) {
@@ -92,13 +120,22 @@ export function createSectionRegistry(root: HTMLElement) {
       };
     },
     measure() {
-      const top = sectionHeaderOffset();
-      const available = Math.max(0, pageHeight() - top);
-      sections = [...root.querySelectorAll<HTMLElement>(':scope > section[id]')].map((element) => {
+      const nextInset = `${Math.max(0, sectionHeaderOffset() - viewportTop())}px`;
+      if (inset !== nextInset) {
+        inset = nextInset;
+        root.style.setProperty('--section-content-inset', inset);
+      }
+      const elements = [...root.querySelectorAll<HTMLElement>(':scope > section[id]')];
+      for (const element of elements) {
+        const adapter = adapters.get(element.id);
+        element.toggleAttribute('data-section-registered', !!adapter);
+        element.toggleAttribute('data-section-steps', !!adapter?.progress);
+      }
+      sections = elements.map((element) => {
         const rect = element.getBoundingClientRect();
-        const start = clampScroll(rect.top + window.scrollY - top);
-        const tall = rect.height > available + 0.5;
-        const end = Math.max(start, clampScroll(rect.bottom + window.scrollY - pageHeight()));
+        const start = clampScroll(rect.top + window.scrollY - viewportTop());
+        const tall = rect.height > pageHeight() + 0.5;
+        const end = Math.max(start, clampScroll(rect.bottom + window.scrollY - viewportTop() - pageHeight()));
         return { id: element.id, element, start, end, tall, adapter: adapters.get(element.id) };
       });
       return sections;
@@ -107,12 +144,19 @@ export function createSectionRegistry(root: HTMLElement) {
       const html = document.documentElement;
       html.toggleAttribute('data-section-scroll-snap', enabled);
       if (enabled) {
-        html.style.setProperty('--section-snap-offset', sectionHeaderOffset() + 'px');
+        html.style.setProperty('--section-snap-offset', '0');
       } else {
         html.style.removeProperty('--section-snap-offset');
       }
       for (const section of sections) {
         section.element.toggleAttribute('data-section-scroll-stop', enabled && !!section.adapter && !section.tall);
+      }
+    },
+    dispose() {
+      root.style.removeProperty('--section-content-inset');
+      for (const { element } of sections) {
+        element.removeAttribute('data-section-registered');
+        element.removeAttribute('data-section-steps');
       }
     },
   };
