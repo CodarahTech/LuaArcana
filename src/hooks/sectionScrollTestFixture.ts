@@ -78,9 +78,9 @@ export function fixture(hash = '') {
       }
     },
     scroll(top: number) { window.scrollTo({ top }); },
-    wheel(deltaY: number, deltaMode = 1) {
+    wheel(deltaY: number, deltaMode = 1, target: EventTarget = document.body) {
       const event = new WheelEvent('wheel', { deltaY, deltaMode, bubbles: true, cancelable: true });
-      document.body.dispatchEvent(event);
+      target.dispatchEvent(event);
       return event.defaultPrevented;
     },
     key(key: string, options: KeyboardEventInit = {}, target: EventTarget = document.body) {

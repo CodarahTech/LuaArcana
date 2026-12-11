@@ -53,6 +53,11 @@ export function createWheelIntent() {
     suppresses(direction: Direction, now: number) {
       return now < cooldownUntil || (tail === direction && now - last < config.quietMs);
     },
+    continueTail(direction: Direction, now: number) {
+      if (tail === direction) {
+        last = now;
+      }
+    },
     sample(delta: number, fine: boolean, now: number, claimed: boolean) {
       const direction = directionOf(delta);
       const quiet = now - last >= config.quietMs;
