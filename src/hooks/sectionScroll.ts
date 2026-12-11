@@ -1,12 +1,18 @@
 import { bindSectionInput } from './sectionInput';
 import { type Direction } from './sectionIntent';
 import { createSectionNavigation, type SectionScrollDriver } from './sectionNavigation';
-import { createSectionRegistry, sectionAt, sectionOffset, type SectionAdapter, type SectionBounds } from './sectionRegistry';
+import {
+  createSectionRegistry, sectionAt, sectionOffset, type Progress, type SectionAdapter, type SectionBounds,
+} from './sectionRegistry';
 import { createSectionRebound } from './sectionRebound';
 import { sectionScrollConfig as config } from './sectionScrollConfig';
 import { bindAnchors, bindObservers } from './sectionScrollDom';
 import { createSectionStore } from './sectionScrollStore';
 import { createSectionVisibility, type ScrollState } from './sectionVisibility';
+
+export interface SectionProgressController {
+  setProgress(id: string, progress: Progress, options?: { hash?: string }): boolean;
+}
 
 const nativeDriver: SectionScrollDriver = {
   scroll(top, _instant, complete, progress) {
@@ -25,6 +31,7 @@ class SectionScroll {
   readonly store = createSectionStore();
   readonly subscribe = this.visibility.subscribe;
   readonly getSnapshot = this.visibility.getSnapshot;
+  readonly setProgress: SectionProgressController['setProgress'] = () => false;
   private sections: SectionBounds[];
   private active: number;
   private target = -1;

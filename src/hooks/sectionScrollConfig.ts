@@ -20,5 +20,7 @@ export const sectionScrollConfig = {
   reboundEase: 'power2.out',
   transitionMs: 520,
   transitionEase: 'power2.inOut',
+  choreographyMs: 1500,
+  choreographyEase: 'power2.inOut',
   headerGapPx: 16,
 } as const;

@@ -1,10 +1,40 @@
+import type { Direction } from './sectionIntent';
 import { sectionScrollConfig as config } from './sectionScrollConfig';
+
+export type { Direction } from './sectionIntent';
+
+export type Progress = { kind: 'steps'; step: string } | { kind: 'scrub'; value: number };
+export type ProgressSpec =
+  | { kind: 'steps'; ids: readonly [string, ...string[]] }
+  | { kind: 'scrub'; increment: number };
+
+export type SectionProgressEvent = {
+  progress: Progress;
+  phase: 'prepare' | 'preview' | 'commit' | 'revert';
+  source: 'entry' | 'gesture' | 'control' | 'anchor' | 'restore';
+  direction: Direction | 0;
+  reducedMotion: boolean;
+};
+
+export type SectionReadingEvent = {
+  fraction: number;
+  phase: 'prepare' | 'scroll' | 'settle';
+  reducedMotion: boolean;
+};
+
+export type Transition = { fromId: string; toId: string; direction: Direction };
+export type Choreography = { timeline: ReturnType<typeof import('gsap').default.timeline>; scrollStart: number };
 
 export interface SectionAdapter {
   readonly id: string;
   readonly presentation?: HTMLElement;
   readonly selectAnchor?: (id: string) => void;
   readonly onTransitionProgress?: (progress: number, entering: boolean) => void;
+  readonly progress?: ProgressSpec;
+  readonly resolveProgressAnchor?: (id: string) => Progress | undefined;
+  readonly onProgress?: (event: SectionProgressEvent) => void;
+  readonly onReadingProgress?: (event: SectionReadingEvent) => void;
+  readonly createExitTimeline?: (transition: Transition) => Choreography | undefined;
 }
 
 export interface SectionBounds {
