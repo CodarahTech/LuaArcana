@@ -1,73 +1,66 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fases } from '../../data/fases';
-import { getSectionScroll } from '../../hooks/sectionScrollAccess';
+import type { Progress, SectionAdapter } from '../../hooks/sectionRegistry';
 import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 
-const anchorPrefix = 'ritual-';
+export const ritualSteps = ['ritual-nova', 'ritual-crescente', 'ritual-cheia', 'ritual-minguante'] as const;
 const lastPhase = fases.length - 1;
 
-function anchorPhase(anchor: string) {
-  return fases.findIndex(({ id }) => anchor === anchorPrefix + id);
+function resolveProgressAnchor(anchor: string): Progress | undefined {
+  const step = ritualSteps.find((id) => id === anchor);
+  if (step) {
+    return { kind: 'steps', step };
+  }
+  return undefined;
 }
 
 export function useRitualPhase() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const selected = useRef(0);
-
-  const select = useCallback((index: number) => {
-    const phase = fases[index];
-    if (phase) {
-      selected.current = index;
-      setActiveIndex(index);
-      getSectionScroll()?.store.save('rituais', { phase: phase.id });
+  const [{ activeIndex, initialIndex, animate }, setPhase] = useState({ activeIndex: 0, initialIndex: 0, animate: false });
+  const select = useCallback((step: string, animate: boolean) => {
+    const index = ritualSteps.findIndex((id) => id === step);
+    if (index >= 0) {
+      setPhase((previous) => {
+        if (animate) {
+          return { ...previous, activeIndex: index, animate };
+        }
+        return { activeIndex: index, initialIndex: index, animate };
+      });
     }
   }, []);
 
-  const adapter = useMemo(() => ({
+  const adapter = useMemo<SectionAdapter>(() => ({
     id: 'rituais',
-    selectAnchor(anchor: string) {
-      select(anchorPhase(anchor));
+    progress: { kind: 'steps', ids: ritualSteps },
+    resolveProgressAnchor,
+    onProgress({ progress, phase, reducedMotion }) {
+      select(progress.step, phase === 'commit' && !reducedMotion);
     },
   }), [select]);
   const { controller } = useSectionAdapter(adapter);
 
   useEffect(() => {
+    if (controller) {
+      return;
+    }
     function syncAnchor() {
-      const index = anchorPhase(location.hash.slice(1));
-      if (index < 0) {
-        return false;
-      }
-      select(index);
-      return true;
+      select(location.hash.slice(1), false);
     }
-    let cancelled = false;
-    queueMicrotask(() => {
-      if (cancelled || syncAnchor() || !controller) {
-        return;
-      }
-      const saved = controller.store.read('rituais');
-      if (saved) {
-        select(fases.findIndex(({ id }) => id === saved.phase));
-      } else {
-        select(selected.current);
-      }
-    });
-    if (!controller) {
-      window.addEventListener('hashchange', syncAnchor);
-    }
-    return () => {
-      cancelled = true;
-      window.removeEventListener('hashchange', syncAnchor);
-    };
+    syncAnchor();
+    window.addEventListener('hashchange', syncAnchor);
+    return () => window.removeEventListener('hashchange', syncAnchor);
   }, [controller, select]);
 
   function selectLocal(index: number) {
-    const phase = fases[index];
-    if (!phase) {
+    const step = ritualSteps[index];
+    if (!step) {
       return;
     }
-    select(index);
-    const hash = '#' + anchorPrefix + phase.id;
+    const hash = '#' + step;
+    if (controller) {
+      controller.setProgress('rituais', { kind: 'steps', step }, { hash });
+      return;
+    }
+    select(step, true);
     if (location.hash !== hash) {
       history.pushState(null, '', hash);
     }
@@ -75,5 +68,5 @@ export function useRitualPhase() {
 
   const turn = activeIndex / lastPhase;
   const illumination = 0.5 - 0.5 * Math.cos((turn * 0.75 + 0.012) * Math.PI * 2);
-  return { activeIndex, selectLocal, turn, illumination };
+  return { activeIndex, initialIndex, animate, selectLocal, turn, illumination };
 }

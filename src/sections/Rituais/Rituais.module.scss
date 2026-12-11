@@ -208,6 +208,14 @@
   }
 }
 
+.sticky[data-animate-phase='false'] {
+  .bg,
+  .ring,
+  .bar i {
+    transition: none;
+  }
+}
+
 @include mobile.layout;
 
 @media (prefers-reduced-motion: reduce) {
