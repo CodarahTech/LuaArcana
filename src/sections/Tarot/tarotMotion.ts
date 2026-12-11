@@ -4,19 +4,24 @@ import {
   buildStageLayout,
   cardHomeTransform,
   isMobileViewport,
+  seededUnit,
   type CardSlotLayout,
   type DrawAnimationOptions,
   type StageNodes,
 } from './tarotLayout';
-import { runFullDraw, runReducedDraw } from './tarotTimelines';
+import { runReducedDraw } from './tarotSelection';
+import { runFullDraw } from './tarotTimelines';
 
 export interface TarotMotionController {
   readonly draw: (options: DrawAnimationOptions) => boolean;
   readonly destroy: () => void;
 }
 
+type CardHome = ReturnType<typeof cardHomeTransform>;
+
 function startIdleTweens(
   nodes: StageNodes,
+  homes: readonly CardHome[],
   idleTweens: gsap.core.Tween[],
   reduced: boolean,
   isPaused: () => boolean,
@@ -26,22 +31,40 @@ function startIdleTweens(
   }
   nodes.cards.forEach((card, index) => {
     const inner = nodes.inners[index];
-    if (!inner) {
+    const home = homes[index];
+    if (!inner || !home) {
       return;
     }
-    let spinDir = '-=360';
-    if (index % 2 === 1) {
-      spinDir = '+=360';
+    let sway = 15 + seededUnit(index + 41) * 10;
+    if (Number(gsap.getProperty(inner, 'rotationY')) > 0) {
+      sway = -sway;
     }
+    const drift = {
+      x: Number(gsap.getProperty(card, 'x')) - home.x,
+      y: Number(gsap.getProperty(card, 'y')) - home.y,
+      tilt: Number(gsap.getProperty(card, 'rotationX')),
+    };
+    const position = gsap.quickSetter(card, 'css');
     idleTweens.push(
-      gsap.to(inner, { rotationY: spinDir, duration: 26 + index * 2, ease: 'none', repeat: -1 }),
-      gsap.to(card, {
-        y: `+=${18 + (index % 3) * 8}`,
-        rotationX: 8,
-        duration: 3 + (index % 4) * 0.6,
+      gsap.to(inner, {
+        rotationY: sway,
+        duration: 4 + seededUnit(index + 52) * 3,
         yoyo: true,
         repeat: -1,
         ease: 'sine.inOut',
+      }),
+      gsap.to(drift, {
+        x: (seededUnit(index + 63) - 0.5) * 24,
+        y: 18 + seededUnit(index + 74) * 16,
+        tilt: 8,
+        duration: 3 + seededUnit(index + 85) * 2,
+        yoyo: true,
+        repeat: -1,
+        ease: 'sine.inOut',
+        onUpdate: () => {
+          const anchor = homes[index] ?? home;
+          position({ x: anchor.x + drift.x, y: anchor.y + drift.y, rotationX: drift.tilt });
+        },
       }),
     );
   });
@@ -50,6 +73,7 @@ function startIdleTweens(
 function bindStageListeners(
   nodes: StageNodes,
   layout: readonly CardSlotLayout[],
+  homes: CardHome[],
   reduced: boolean,
   getFlags: () => { busy: boolean; drawn: boolean; activeInView: boolean },
   onResumeIdle: () => void,
@@ -75,7 +99,12 @@ function bindStageListeners(
     }
     nodes.cards.forEach((card, index) => {
       const home = cardHomeTransform(layout, index);
-      gsap.set(card, { x: home.x, y: home.y });
+      const previous = homes[index] ?? home;
+      homes[index] = home;
+      gsap.set(card, {
+        x: Number(gsap.getProperty(card, 'x')) + home.x - previous.x,
+        y: Number(gsap.getProperty(card, 'y')) + home.y - previous.y,
+      });
     });
   }
   function onVisibilityChange() {
@@ -113,7 +142,8 @@ function initStageContext(
       const inner = nodes.inners[index];
       const slot = layout[index];
       if (inner && slot) {
-        gsap.set(inner, { rotationY: slot.ry });
+        const faceAngle = ((slot.ry + 90) % 180) - 90;
+        gsap.set(inner, { rotationY: faceAngle * 0.6 });
       }
     });
     gsap.set(nodes.reveal, { autoAlpha: 0 });
@@ -140,6 +170,7 @@ function initStageContext(
 export function createTarotMotion(nodes: StageNodes, reduced: boolean): TarotMotionController {
   gsap.registerPlugin(ScrollTrigger);
   const layout = buildStageLayout(nodes.cards.length);
+  const homes = nodes.cards.map((_, index) => cardHomeTransform(layout, index));
   const idleTweens: gsap.core.Tween[] = [];
   let busy = false;
   let drawn = false;
@@ -151,7 +182,7 @@ export function createTarotMotion(nodes: StageNodes, reduced: boolean): TarotMot
     idleTweens.length = 0;
   };
   const resumeIdle = () => {
-    startIdleTweens(nodes, idleTweens, reduced, () => busy || drawn);
+    startIdleTweens(nodes, homes, idleTweens, reduced, () => busy || drawn);
     idleTweens.forEach((tween) => tween.resume());
   };
   const pauseIdle = () => {
@@ -170,6 +201,7 @@ export function createTarotMotion(nodes: StageNodes, reduced: boolean): TarotMot
   const unbindListeners = bindStageListeners(
     nodes,
     layout,
+    homes,
     reduced,
     () => ({ busy, drawn, activeInView }),
     resumeIdle,

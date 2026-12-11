@@ -1,8 +1,20 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type RefObject,
+} from 'react';
 import type { Tier } from '../../three/tiers';
 import { TarotCard } from './TarotCard';
 import { TarotReveal } from './TarotReveal';
-import { resolveTarotTier } from './tarotData';
+import {
+  getBackFallbackUrl,
+  getBackImageUrl,
+  resolveTarotTier,
+  STAGE_CARD_COUNT,
+} from './tarotData';
 import {
   createInitialDeckState,
   getClientReducedMotion,
@@ -16,6 +28,28 @@ import {
 } from './tarotDraw';
 import { createTarotMotion, type TarotMotionController } from './tarotMotion';
 import styles from './Tarot.module.scss';
+
+const slots = Array.from({ length: STAGE_CARD_COUNT }, (_, slot) => slot);
+const readingTitleStyle: CSSProperties = {
+  position: 'absolute',
+  top: '1rem',
+  insetInline: '1rem',
+  zIndex: 6,
+  margin: 0,
+  textAlign: 'center',
+  fontSize: 'clamp(1.25rem, 3.2vw, 2.125rem)',
+};
+
+function TarotReadingTitle({ visible }: { readonly visible: boolean }) {
+  if (!visible) {
+    return null;
+  }
+  return (
+    <h2 id="tarot-reading-title" className={styles.title} style={readingTitleStyle}>
+      O que a lua tem pra <em>você?</em>
+    </h2>
+  );
+}
 
 function TarotTitleOverlay({
   titleWrapRef,
@@ -65,27 +99,38 @@ function TarotStage({
   readonly controlsDisabled: boolean;
   readonly onDraw: (clickedSlot?: number) => void;
 }) {
+  let stageStyle: CSSProperties | undefined;
+  if (hydrated) {
+    const images = [getBackImageUrl(tier), getBackFallbackUrl()].filter(Boolean);
+    stageStyle = {
+      '--tarot-back': images.map((url) => `url("${url}")`).join(', '),
+    } as CSSProperties;
+  }
+
   return (
     <div className={styles.scene}>
-      <div ref={stageRef} className={styles.stage}>
+      <div ref={stageRef} className={styles.stage} style={stageStyle}>
         <TarotTitleOverlay
           titleWrapRef={titleWrapRef}
           inert={state.revealed || state.busy}
           disabled={controlsDisabled}
           onDraw={() => onDraw()}
         />
-        {state.stageCards.map((carta, index) => (
-          <TarotCard
-            key={index}
-            slotIndex={index}
-            carta={carta}
-            tier={tier}
-            hydrated={hydrated}
-            disabled={controlsDisabled}
-            isChosen={state.chosenSlot === index}
-            onSelect={onDraw}
-          />
-        ))}
+        {slots.map((slot) => {
+          let result = null;
+          if (state.revealed && state.chosenSlot === slot) {
+            result = state.drawnCard;
+          }
+          return (
+            <TarotCard
+              key={slot}
+              slotIndex={slot}
+              result={result}
+              disabled={controlsDisabled}
+              onSelect={onDraw}
+            />
+          );
+        })}
       </div>
     </div>
   );
@@ -104,7 +149,6 @@ export function Tarot() {
     () => false,
   );
   const [state, setState] = useState<TarotDeckState>(createInitialDeckState);
-
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const titleWrapRef = useRef<HTMLDivElement>(null);
@@ -112,7 +156,6 @@ export function Tarot() {
   const cardNameRef = useRef<HTMLHeadingElement>(null);
   const motionRef = useRef<TarotMotionController | null>(null);
   const lastCardIndexRef = useRef<number | undefined>(undefined);
-
   useEffect(() => {
     const root = rootRef.current;
     const stage = stageRef.current;
@@ -145,15 +188,14 @@ export function Tarot() {
       setState,
     });
   }
-
-  let sectionClass = styles.tarot;
+  let labelId = 'tarot-titulo';
   if (state.revealed) {
-    sectionClass = `${styles.tarot} ${styles['is-revealed']}`;
+    labelId = 'tarot-reading-title';
   }
-
   return (
-    <section id="tarot" ref={rootRef} className={sectionClass} aria-labelledby="tarot-titulo">
+    <section id="tarot" ref={rootRef} className={styles.tarot} aria-labelledby={labelId}>
       <div className={styles.bg} data-eclipse="circle" aria-hidden="true" />
+      <TarotReadingTitle visible={state.revealed} />
       <TarotStage
         stageRef={stageRef}
         titleWrapRef={titleWrapRef}

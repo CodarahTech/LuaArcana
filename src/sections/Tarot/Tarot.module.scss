@@ -91,6 +91,11 @@
   inset: 0;
   border-radius: 10px;
   backface-visibility: hidden;
+  background-color: $night;
+  background-image: var(--tarot-back, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   overflow: hidden;
   box-shadow:
     0 24px 48px rgb(0 0 0 / 50%),
@@ -105,24 +110,14 @@
 
 .face-front {
   transform: rotateY(180deg);
-  background: #0f1428;
 }
 
-.face-back {
-  background: $night;
-}
-
-.card-img {
+.face img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   pointer-events: none;
-}
-
-/* Único brilho da seção: na carta revelada. */
-.chosen .face-back {
-  visibility: hidden;
 }
 
 .chosen .face {
@@ -183,7 +178,7 @@
   margin-top: 0.2rem;
 }
 
-.is-revealed .title-wrap {
+.title-wrap[inert] {
   pointer-events: none;
 }
 
