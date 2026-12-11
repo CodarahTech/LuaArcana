@@ -39,12 +39,12 @@ function bindWheel(actions: SectionInputActions) {
     const direction = directionOf(delta);
     if (actions.locked()) {
       event.preventDefault();
-      intent.discard(direction, now);
+      intent.discard(delta, now);
       return;
     }
-    if (intent.suppresses(direction, now)) {
+    if (intent.suppresses(delta, now, trackpad)) {
       event.preventDefault();
-      intent.continueTail(direction, now);
+      intent.continueTail(delta, now);
       return;
     }
     if (ignoredInput(event.target, direction)) {
