@@ -59,6 +59,7 @@ function focusCardHeading(
   moveFocus: boolean,
   root: HTMLElement | null,
   heading: HTMLHeadingElement | null,
+  signal: AbortSignal,
 ) {
   const shouldMove =
     moveFocus &&
@@ -67,7 +68,9 @@ function focusCardHeading(
     return;
   }
   window.requestAnimationFrame(() => {
-    heading?.focus({ preventScroll: true });
+    if (!signal.aborted) {
+      heading?.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -79,6 +82,8 @@ export interface DrawRequest {
   readonly lastIndexRef: { current: number | undefined };
   readonly state: TarotDeckState;
   readonly setState: Dispatch<SetStateAction<TarotDeckState>>;
+  readonly signal: AbortSignal;
+  readonly onConfirm: (result: TarotDeckState) => void;
 }
 
 export function performTarotDraw(req: DrawRequest) {
@@ -104,23 +109,25 @@ export function performTarotDraw(req: DrawRequest) {
       nextIndex = pickRandomCardIndex(req.lastIndexRef.current);
       nextCard = cartas[nextIndex];
       if (nextCard) {
-        return prepareCardFace(nextCard.id);
+        return prepareCardFace(nextCard.id, req.signal);
       }
       return null;
     },
     onResult: () => {
       req.lastIndexRef.current = nextIndex;
       const drawnCard = nextCard ?? null;
-      req.setState((prev) => ({
-        ...prev,
+      const result = {
         drawnCard,
         chosenSlot: targetSlot,
         revealed: true,
-      }));
+        busy: false,
+      };
+      req.onConfirm(result);
+      req.setState({ ...result, busy: true });
     },
     onComplete: () => {
       req.setState((prev) => ({ ...prev, busy: false }));
-      focusCardHeading(moveFocus, req.root, req.headingRef.current);
+      focusCardHeading(moveFocus, req.root, req.headingRef.current, req.signal);
     },
   });
   if (started) {

@@ -2,7 +2,10 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import styles from './Manifesto.module.scss';
+
+const adapter = { id: 'manifesto' };
 
 interface AshParticle {
   x: number;
@@ -93,28 +96,33 @@ function startAshCanvas(root: HTMLElement, canvas: HTMLCanvasElement, mobile: bo
   window.addEventListener('resize', resize);
 
   const parts = createAshParticles(particleCount, width, height);
-  let active = false;
+  const tick = (time: number, dtMs: number) => {
+    drawAshFrame(ctx, parts, width, height, dpr, time, Math.min(dtMs / 1000, 0.05));
+  };
+  const updateTicker = (active: boolean) => {
+    if (active && !document.hidden) {
+      gsap.ticker.add(tick);
+    } else {
+      gsap.ticker.remove(tick);
+    }
+  };
   const trigger = ScrollTrigger.create({
     trigger: root,
     start: 'top bottom',
     end: 'bottom top',
     onToggle: (self) => {
-      active = self.isActive;
+      updateTicker(self.isActive);
     },
   });
-
-  const tick = (time: number, dtMs: number) => {
-    if (!active) {
-      return;
-    }
-    drawAshFrame(ctx, parts, width, height, dpr, time, Math.min(dtMs / 1000, 0.05));
-  };
-  gsap.ticker.add(tick);
+  const onVisibility = () => updateTicker(trigger.isActive);
+  onVisibility();
+  document.addEventListener('visibilitychange', onVisibility);
 
   return () => {
     gsap.ticker.remove(tick);
     trigger.kill();
     window.removeEventListener('resize', resize);
+    document.removeEventListener('visibilitychange', onVisibility);
   };
 }
 
@@ -129,6 +137,10 @@ function setupManifestoMotion(
   }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const mobile = window.matchMedia('(max-width: 768px)').matches;
+  const stats = [...root.querySelectorAll<HTMLElement>('[data-stat-to]')].map((el) => ({
+    el,
+    original: el.textContent,
+  }));
 
   const context = gsap.context(() => {
     const split = SplitText.create(textEl, { type: 'words', wordsClass: styles.word });
@@ -144,8 +156,7 @@ function setupManifestoMotion(
       scrollTrigger: { trigger: textEl, start: 'bottom 68%', end: 'bottom 48%', scrub: true },
     });
 
-    const statEls = root.querySelectorAll<HTMLElement>('[data-stat-to]');
-    for (const el of statEls) {
+    for (const { el } of stats) {
       const target = Number.parseFloat(el.dataset.statTo ?? '0');
       const suffix = el.dataset.suffix ?? '';
       const counter = { value: 0 };
@@ -171,10 +182,14 @@ function setupManifestoMotion(
   return () => {
     stopAsh();
     context.revert();
+    for (const { el, original } of stats) {
+      el.textContent = original;
+    }
   };
 }
 
 export function Manifesto() {
+  const { visible } = useSectionAdapter(adapter);
   const rootRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -183,11 +198,11 @@ export function Manifesto() {
     const root = rootRef.current;
     const textEl = textRef.current;
     const canvas = canvasRef.current;
-    if (!root || !textEl || !canvas) {
+    if (!visible || !root || !textEl || !canvas) {
       return;
     }
     return setupManifestoMotion(root, textEl, canvas);
-  }, []);
+  }, [visible]);
 
   return (
     <section

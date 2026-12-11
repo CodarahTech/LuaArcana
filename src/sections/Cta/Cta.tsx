@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import logoHorizontalClara from '../../../assets/logo/logo-horizontal-clara.svg';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
+import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import { getServerCtaTier, resolveCtaTier, subscribeCtaTier } from './ctaMoonTier';
 import styles from './Cta.module.scss';
 
@@ -10,6 +11,7 @@ const WHATSAPP_URL = 'https://wa.me/556892627164';
 const CATALOGO_URL = 'https://wa.me/c/556892627164';
 const INSTAGRAM_URL = 'https://www.instagram.com/_luaarcana';
 const INSTAGRAM_HANDLE = '@_luaarcana';
+const adapter = { id: 'catalogo' };
 
 function setupCtaMotion(
   root: HTMLElement,
@@ -18,39 +20,28 @@ function setupCtaMotion(
   content: HTMLDivElement,
   revealTargets: readonly HTMLElement[],
 ): () => void {
-  if (root.getBoundingClientRect().height === 0) {
+  if (
+    root.getBoundingClientRect().height === 0 ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
     return () => {};
   }
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   gsap.registerPlugin(ScrollTrigger);
 
   const context = gsap.context(() => {
-    const fadeTrigger = {
-      trigger: root,
-      start: 'bottom 96%',
-      scrub: true,
-      invalidateOnRefresh: true,
-    };
-
-    if (reduced) {
-      gsap.to(content, {
-        autoAlpha: 0,
-        ease: 'none',
-        scrollTrigger: { ...fadeTrigger, end: 'bottom 92%' },
-      });
-    } else {
-      gsap.to(content, {
-        autoAlpha: 0,
-        y: () => window.innerHeight * 0.2,
-        ease: 'none',
-        scrollTrigger: { ...fadeTrigger, end: 'bottom 76%' },
-      });
-    }
-
-    if (reduced) {
-      return;
-    }
+    gsap.to(content, {
+      autoAlpha: 0,
+      y: () => window.innerHeight * 0.2,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: root,
+        start: 'bottom 96%',
+        end: 'bottom 76%',
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
 
     gsap.fromTo(
       moon,
@@ -114,6 +105,7 @@ function CtaFooter() {
 }
 
 export function Cta() {
+  const { visible } = useSectionAdapter(adapter);
   const ctaRef = useRef<HTMLElement>(null);
   const moonRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -132,11 +124,11 @@ export function Cta() {
     const ring = ringRef.current;
     const content = contentRef.current;
     const title = titleRef.current;
-    if (!root || !moon || !ring || !content || !title) {
+    if (!visible || !root || !moon || !ring || !content || !title) {
       return;
     }
     return setupCtaMotion(root, moon, ring, content, [title]);
-  }, []);
+  }, [visible]);
 
   return (
     <>

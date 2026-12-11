@@ -127,9 +127,12 @@ export function getBackFallbackUrl(): string {
   return getTarotAssetUrl(tarotAtlasManifest.backSvg);
 }
 
-export async function prepareCardFace(cardId: string): Promise<HTMLImageElement | null> {
+export async function prepareCardFace(
+  cardId: string,
+  signal?: AbortSignal,
+): Promise<HTMLImageElement | null> {
   const src = getTarotAssetUrl(tarotAtlasManifest.dom[cardId]?.file ?? '');
-  if (!src) {
+  if (!src || signal?.aborted) {
     return null;
   }
   const image = new Image();
@@ -137,8 +140,11 @@ export async function prepareCardFace(cardId: string): Promise<HTMLImageElement 
   image.draggable = false;
   image.dataset.tarotFront = '';
   let timeout: number | undefined;
+  let cancel: (() => void) | undefined;
   try {
     await new Promise<void>((resolve, reject) => {
+      cancel = () => reject();
+      signal?.addEventListener('abort', cancel, { once: true });
       image.onerror = reject;
       timeout = window.setTimeout(reject, 12000);
       if (typeof image.decode === 'function') {
@@ -156,6 +162,9 @@ export async function prepareCardFace(cardId: string): Promise<HTMLImageElement 
     image.removeAttribute('src');
     return null;
   } finally {
+    if (cancel) {
+      signal?.removeEventListener('abort', cancel);
+    }
     window.clearTimeout(timeout);
     image.onload = null;
     image.onerror = null;

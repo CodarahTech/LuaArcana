@@ -5,6 +5,7 @@ type SectionScroll = ReturnType<typeof createSectionScroll>;
 let current: SectionScroll | undefined;
 const adapters = new Set<SectionAdapter>();
 const unregister = new Map<SectionAdapter, () => void>();
+const listeners = new Set<() => void>();
 
 export function publishSectionScroll(instance?: SectionScroll) {
   unregister.clear();
@@ -14,10 +15,20 @@ export function publishSectionScroll(instance?: SectionScroll) {
       unregister.set(adapter, instance.register(adapter));
     }
   }
+  for (const listener of listeners) {
+    listener();
+  }
 }
 
 export function getSectionScroll() {
   return current;
+}
+
+export function subscribeSectionScroll(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 export function registerSectionAdapter(adapter: SectionAdapter) {

@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import styles from './Marquee.module.scss';
+
+const adapter = { id: 'aromas' };
 
 const AROMAS = [
   'Lavanda',
@@ -53,6 +56,7 @@ function setupMarqueeMotion(
   root: HTMLElement,
   trackA: HTMLDivElement,
   trackB: HTMLDivElement,
+  offsets: [number, number],
 ): () => void {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
@@ -62,35 +66,23 @@ function setupMarqueeMotion(
   gsap.registerPlugin(ScrollTrigger);
 
   const rows = [
-    { dir: 1, track: trackA, x: 0, half: 0 },
-    { dir: -1, track: trackB, x: 0, half: 0 },
+    { dir: 1, track: trackA, x: offsets[0], half: 0 },
+    { dir: -1, track: trackB, x: offsets[1], half: 0 },
   ];
 
   const measure = () => {
     for (const row of rows) {
       row.half = row.track.scrollWidth / 2;
+      row.x %= row.half || Infinity;
     }
   };
   measure();
   window.addEventListener('resize', measure);
 
   let boost = 0;
-  let active = false;
   let lastScrollY = window.scrollY;
 
-  const trigger = ScrollTrigger.create({
-    trigger: root,
-    start: 'top bottom',
-    end: 'bottom top',
-    onToggle: (self) => {
-      active = self.isActive;
-    },
-  });
-
   const tick = (_time: number, dtMs: number) => {
-    if (!active) {
-      return;
-    }
     const dt = Math.min(dtMs / 1000, 0.05);
     const currentY = window.scrollY;
     const velocity = (currentY - lastScrollY) / Math.max(dt, 0.016) / 60;
@@ -119,29 +111,50 @@ function setupMarqueeMotion(
     }
   };
 
-  gsap.ticker.add(tick);
-
+  const updateTicker = (active: boolean) => {
+    if (active && !document.hidden) {
+      lastScrollY = window.scrollY;
+      boost = 0;
+      gsap.ticker.add(tick);
+    } else {
+      gsap.ticker.remove(tick);
+    }
+  };
+  const trigger = ScrollTrigger.create({
+    trigger: root,
+    start: 'top bottom',
+    end: 'bottom top',
+    onToggle: (self) => updateTicker(self.isActive),
+  });
+  const onVisibility = () => updateTicker(trigger.isActive);
+  onVisibility();
+  document.addEventListener('visibilitychange', onVisibility);
   return () => {
     gsap.ticker.remove(tick);
     trigger.kill();
+    document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('resize', measure);
+    offsets[0] = rows[0]?.x ?? 0;
+    offsets[1] = rows[1]?.x ?? 0;
   };
 }
 
 export function Marquee() {
+  const { visible } = useSectionAdapter(adapter);
   const rootRef = useRef<HTMLElement>(null);
   const trackARef = useRef<HTMLDivElement>(null);
   const trackBRef = useRef<HTMLDivElement>(null);
+  const offsets = useRef<[number, number]>([0, 0]);
 
   useEffect(() => {
     const root = rootRef.current;
     const trackA = trackARef.current;
     const trackB = trackBRef.current;
-    if (!root || !trackA || !trackB) {
+    if (!visible || !root || !trackA || !trackB) {
       return;
     }
-    return setupMarqueeMotion(root, trackA, trackB);
-  }, []);
+    return setupMarqueeMotion(root, trackA, trackB, offsets.current);
+  }, [visible]);
 
   return (
     <section id="aromas" ref={rootRef} className={styles.marquee} aria-labelledby="aromas-titulo">

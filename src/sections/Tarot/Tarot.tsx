@@ -1,11 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type CSSProperties,
-  type RefObject,
-} from 'react';
+import { useRef, useSyncExternalStore, type CSSProperties, type RefObject } from 'react';
 import type { Tier } from '../../three/tiers';
 import { TarotCard } from './TarotCard';
 import { TarotReveal } from './TarotReveal';
@@ -16,17 +9,15 @@ import {
   STAGE_CARD_COUNT,
 } from './tarotData';
 import {
-  createInitialDeckState,
   getClientReducedMotion,
   getServerReducedMotion,
   getServerTier,
-  performTarotDraw,
   subscribeNoop,
   subscribeReducedMotion,
   subscribeTier,
   type TarotDeckState,
 } from './tarotDraw';
-import { createTarotMotion, type TarotMotionController } from './tarotMotion';
+import { useTarotAdapter } from './useTarotAdapter';
 import styles from './Tarot.module.scss';
 
 const slots = Array.from({ length: STAGE_CARD_COUNT }, (_, slot) => slot);
@@ -148,46 +139,15 @@ export function Tarot() {
     () => true,
     () => false,
   );
-  const [state, setState] = useState<TarotDeckState>(createInitialDeckState);
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const titleWrapRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLElement>(null);
   const cardNameRef = useRef<HTMLHeadingElement>(null);
-  const motionRef = useRef<TarotMotionController | null>(null);
-  const lastCardIndexRef = useRef<number | undefined>(undefined);
-  useEffect(() => {
-    const root = rootRef.current;
-    const stage = stageRef.current;
-    const titleWrap = titleWrapRef.current;
-    const reveal = revealRef.current;
-    if (!root || !stage || !titleWrap || !reveal) {
-      return;
-    }
-    const cards = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-tarot-card]'));
-    const inners = Array.from(stage.querySelectorAll<HTMLElement>('[data-tarot-inner]'));
-    const controller = createTarotMotion(
-      { root, stage, titleWrap, reveal, cards, inners },
-      reducedMotion,
-    );
-    motionRef.current = controller;
-    return () => {
-      motionRef.current = null;
-      controller.destroy();
-    };
-  }, [reducedMotion]);
-
-  function startDraw(clickedSlot?: number) {
-    performTarotDraw({
-      controller: motionRef.current,
-      root: rootRef.current,
-      headingRef: cardNameRef,
-      clickedSlot,
-      lastIndexRef: lastCardIndexRef,
-      state,
-      setState,
-    });
-  }
+  const { state, startDraw } = useTarotAdapter(
+    { rootRef, stageRef, titleWrapRef, revealRef, cardNameRef },
+    reducedMotion,
+  );
   let labelId = 'tarot-titulo';
   if (state.revealed) {
     labelId = 'tarot-reading-title';

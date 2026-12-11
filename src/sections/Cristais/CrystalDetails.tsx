@@ -46,14 +46,23 @@ function usePreloadCrystalSprites(ref: React.RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
-function CrystalViewer({ crystal }: { readonly crystal: Cristal }) {
+function CrystalWebGL({ crystal }: { readonly crystal: Cristal }) {
   const host = useRef<HTMLDivElement>(null);
-  const nextSrc = spritePath(crystal.n);
-  const [shownSrc, setShownSrc] = useState(nextSrc);
-
   useCrystalPreload(host, loadScene);
   useThreeHost(host, { load: loadScene });
   usePreloadCrystalSprites(host);
+  return <div ref={host} data-crystal-viewer data-crystal={crystal.n} className={styles.host} />;
+}
+
+function CrystalViewer({
+  crystal,
+  mounted,
+}: {
+  readonly crystal: Cristal;
+  readonly mounted: boolean;
+}) {
+  const nextSrc = spritePath(crystal.n);
+  const [shownSrc, setShownSrc] = useState(nextSrc);
 
   useEffect(() => {
     if (nextSrc === shownSrc) {
@@ -79,6 +88,10 @@ function CrystalViewer({ crystal }: { readonly crystal: Cristal }) {
     };
   }, [nextSrc, shownSrc]);
 
+  let viewer = null;
+  if (mounted) {
+    viewer = <CrystalWebGL crystal={crystal} />;
+  }
   return (
     <div
       className={styles.preview}
@@ -94,16 +107,22 @@ function CrystalViewer({ crystal }: { readonly crystal: Cristal }) {
         alt=""
         decoding="async"
       />
-      <div ref={host} data-crystal-viewer data-crystal={crystal.n} className={styles.host} />
+      {viewer}
     </div>
   );
 }
 
-export function CrystalDetails({ crystal }: { readonly crystal: Cristal }) {
+export function CrystalDetails({
+  crystal,
+  mounted,
+}: {
+  readonly crystal: Cristal;
+  readonly mounted: boolean;
+}) {
   const incense = incensoDoCristal(crystal.incenso);
   return (
     <aside className={styles.aside} aria-label="Detalhes do cristal">
-      <CrystalViewer crystal={crystal} />
+      <CrystalViewer crystal={crystal} mounted={mounted} />
       <div id="cristais-detalhes" className={styles.details} aria-live="polite" aria-atomic="true">
         <p className={styles.element} aria-hidden="true">
           {crystal.simbolo} <small>{String(crystal.n).padStart(2, '0')}</small>

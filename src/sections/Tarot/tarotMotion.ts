@@ -122,6 +122,8 @@ function bindStageListeners(
   window.addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', onVisibilityChange);
   return () => {
+    rx.tween.kill();
+    ry.tween.kill();
     nodes.root.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -167,13 +169,17 @@ function initStageContext(
   return { context, getEntrance: () => entranceTween };
 }
 
-export function createTarotMotion(nodes: StageNodes, reduced: boolean): TarotMotionController {
+export function createTarotMotion(
+  nodes: StageNodes,
+  reduced: boolean,
+  restored = false,
+): TarotMotionController {
   gsap.registerPlugin(ScrollTrigger);
   const layout = buildStageLayout(nodes.cards.length);
   const homes = nodes.cards.map((_, index) => cardHomeTransform(layout, index));
   const idleTweens: gsap.core.Tween[] = [];
   let busy = false;
-  let drawn = false;
+  let drawn = restored;
   let activeInView = false;
   let activeDraw: gsap.core.Timeline | null = null;
 
@@ -189,14 +195,19 @@ export function createTarotMotion(nodes: StageNodes, reduced: boolean): TarotMot
     idleTweens.forEach((tween) => tween.pause());
   };
 
-  const { context, getEntrance } = initStageContext(nodes, layout, reduced, (active) => {
-    activeInView = active;
-    if (active && !document.hidden) {
-      resumeIdle();
-    } else {
-      pauseIdle();
-    }
-  });
+  const { context, getEntrance } = initStageContext(
+    nodes,
+    layout,
+    reduced || restored,
+    (active) => {
+      activeInView = active;
+      if (active && !document.hidden) {
+        resumeIdle();
+      } else {
+        pauseIdle();
+      }
+    },
+  );
 
   const unbindListeners = bindStageListeners(
     nodes,

@@ -15,6 +15,11 @@ function createRenderer(host: HTMLElement) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   const render = renderer.render.bind(renderer);
+  const dispose = renderer.dispose.bind(renderer);
+  renderer.dispose = () => {
+    dispose();
+    renderer.forceContextLoss();
+  };
   renderer.render = (scene, camera) => {
     // PMREM renders to an offscreen target before the viewer canvas is attached.
     if (renderer.getRenderTarget() || isOnScreen(host)) {

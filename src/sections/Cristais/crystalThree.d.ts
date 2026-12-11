@@ -26,6 +26,7 @@ declare module 'three' {
 
   interface WebGLRenderer {
     render(scene: Object3D, camera: Camera): void;
+    forceContextLoss(): void;
     getRenderTarget(): WebGLRenderTarget | null;
     toneMapping: number;
     toneMappingExposure: number;
