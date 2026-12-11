@@ -66,7 +66,7 @@ export function bindAnchors(
   return () => document.removeEventListener('click', click, true);
 }
 
-export function ignoredInput(target: EventTarget | null, direction: Direction) {
+export function ignoredInput(target: EventTarget | null, direction: Direction, source: 'direct' | 'wheel' = 'direct') {
   if (document.querySelector('#loader, header[data-open="true"]')) {
     return true;
   }
@@ -74,8 +74,11 @@ export function ignoredInput(target: EventTarget | null, direction: Direction) {
     return false;
   }
   if ((target as HTMLElement).isContentEditable || target.closest(
-    'input, textarea, select, button, a[href], summary, [role="slider"], [role="tab"], [role="listbox"], [data-section-scroll-native]',
+    'input, textarea, select, [role="slider"], [role="listbox"], [data-section-scroll-native]',
   )) {
+    return true;
+  }
+  if (source === 'direct' && target.closest('button, a[href], summary, [role="tab"]')) {
     return true;
   }
   for (let node: Element | null = target; node && node !== document.body; node = node.parentElement) {

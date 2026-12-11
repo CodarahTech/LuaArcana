@@ -7,7 +7,7 @@ import { sectionScrollConfig as config } from './sectionScrollConfig';
 
 export function sectionVirtualScroll({ event, deltaX, deltaY }: { event: Event; deltaX: number; deltaY: number }) {
   return !event.defaultPrevented && Math.abs(deltaY) > Math.abs(deltaX) &&
-    !ignoredInput(event.target, directionOf(deltaY));
+    !ignoredInput(event.target, directionOf(deltaY), event.type === 'wheel' && 'wheel' || 'direct');
 }
 
 export function createSectionLenisDriver(lenis: Lenis): SectionScrollDriver {
