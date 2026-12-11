@@ -11,8 +11,12 @@ const motion = vi.hoisted(() => ({
     end: number;
   }>),
 }));
+const navigate = vi.hoisted(() => vi.fn());
 
 vi.mock('../hooks/sectionScrollConfig', () => ({ SECTION_SCROLL_ENABLED: false }));
+vi.mock('../hooks/sectionScrollAccess', () => ({
+  getSectionScroll: () => ({ navigate }),
+}));
 
 vi.mock('../hooks/startMotion', () => ({
   getLenis: () => ({ scrollTo: motion.scrollTo }),
@@ -47,6 +51,7 @@ function stubBrowserMotion() {
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
+  navigate.mockReset();
   motion.scrollTo.mockReset();
   motion.refresh.mockReset();
   motion.getAll.mockReset();
@@ -101,6 +106,28 @@ test('lands at the CTA scrub trigger end when the section exposes trigger-end', 
     expect(motion.scrollTo).toHaveBeenCalledWith(15432, { duration: 1.2, lock: true });
   });
   expect(window.location.hash).toBe('#catalogo');
+});
+
+test('closes the compact drawer before dispatching the Catálogo navigation', () => {
+  vi.stubGlobal('matchMedia', (media: string) => ({
+    media,
+    matches: media === '(max-width: 900px)',
+    addEventListener() {},
+    removeEventListener() {},
+  }));
+  render(<Fixture />);
+  fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+  const toggle = screen.getByRole('button', { name: 'Fechar' });
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  navigate.mockImplementation(() => {
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    return true;
+  });
+
+  fireEvent.click(screen.getByRole('link', { name: 'Catálogo' }));
+
+  expect(navigate).toHaveBeenCalledExactlyOnceWith('#catalogo');
+  expect(motion.scrollTo).not.toHaveBeenCalled();
 });
 
 test('syncs the initial hash and popstate without adding history entries', async () => {

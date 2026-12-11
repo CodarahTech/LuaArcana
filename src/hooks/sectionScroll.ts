@@ -204,6 +204,8 @@ class SectionScroll {
   };
 
   navigate = (hash: string) => {
+    // A navbar link can close the drawer immediately before navigation.
+    this.measure(true, false);
     this.travel = undefined;
     this.input?.reset();
     return this.nav.navigate(hash);

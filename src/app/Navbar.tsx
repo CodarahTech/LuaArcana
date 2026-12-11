@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 import logoHorizontalClara from '../../assets/logo/logo-horizontal-clara.svg';
 import { getAmbient } from './audio';
 import { SECTION_SCROLL_ENABLED } from '../hooks/sectionScrollConfig';
@@ -218,7 +219,9 @@ export function Navbar() {
     }
     event.preventDefault();
     event.stopPropagation();
-    setOpen(false);
+    if (open) {
+      flushSync(() => setOpen(false));
+    }
     if (getSectionScroll()?.navigate(hash)) {
       return;
     }
