@@ -36,14 +36,13 @@
   z-index: 1;
   text-align: center;
   max-width: calc(100% - 2rem);
-  padding: clamp(1.35rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 4rem);
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
   margin-top: 2vh;
-  border: 1px solid rgb(186 198 214 / 22%);
-  border-radius: 1.5rem;
-  background: rgb(10 12 20 / 78%);
 }
 
 .title {
+  position: relative;
+  isolation: isolate;
   margin: 0 auto 2.2rem;
   max-width: 14ch;
   font-family: 'Cormorant Garamond', Georgia, serif;
@@ -52,8 +51,19 @@
   line-height: 0.98;
   color: $moon;
   letter-spacing: -0.005em;
+  text-shadow: 0 2px 0.28em rgb(0 0 0 / 65%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -0.75em -1.15em;
+    background: radial-gradient(ellipse, rgb(10 12 20 / 93%) 48%, rgb(10 12 20 / 80%) 64%, transparent 85%);
+    pointer-events: none;
+  }
 
   em {
+    color: $sky;
     font-style: italic;
   }
 }
@@ -217,7 +227,7 @@
 
   100% {
     opacity: 1;
-    text-shadow: none;
+    text-shadow: 0 2px 0.28em rgb(0 0 0 / 65%);
   }
 }
 
