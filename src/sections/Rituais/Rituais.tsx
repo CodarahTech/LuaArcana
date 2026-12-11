@@ -8,7 +8,7 @@ import styles from './Rituais.module.scss';
 const LIT_MOON_INDICES = [2, 5, 6, 9] as const;
 
 export function Rituais() {
-  const { activeIndex, initialIndex, animate, selectLocal, turn, illumination } = useRitualPhase();
+  const { activeIndex, animate, selectLocal, turn, illumination } = useRitualPhase();
 
   return (
     <section id="rituais" className={styles.rituais} data-full-bleed aria-labelledby="rituais-titulo">
@@ -32,7 +32,7 @@ export function Rituais() {
             <div className={styles.ring} style={{ transform: `rotate(${-turn * 270}deg)` }}>
               <OrganicMoonRing activeMoon={LIT_MOON_INDICES[activeIndex] ?? 2} />
             </div>
-            <PhaseMoonDisk key={initialIndex} frame={activeIndex * 2} animate={animate} />
+            <PhaseMoonDisk frame={activeIndex * 2} animate={animate} />
           </div>
           <SuggestedIncenseList fases={fases} activeIndex={activeIndex} />
         </div>
