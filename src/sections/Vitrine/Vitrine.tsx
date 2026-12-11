@@ -72,7 +72,6 @@ function ShowcaseSection({
           </section>
         ))}
       </div>
-      <canvas data-vt-puff className={styles.puff} aria-hidden="true" />
     </section>
   );
 }
