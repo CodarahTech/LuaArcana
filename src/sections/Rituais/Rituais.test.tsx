@@ -91,3 +91,15 @@ test('uses a direct local hash without the controller', async () => {
   render(<Rituais />);
   await waitFor(() => expect(screen.getByRole('link', { name: 'Minguante' }).getAttribute('aria-current')).toBe('step'));
 });
+
+test('keeps the moon disk mounted when history restores a phase without animation', () => {
+  const { container } = render(<Rituais />);
+  const disk = container.querySelector('img[src*="/rituais/luas/"]');
+  expect(disk).not.toBeNull();
+  act(() => state.adapter?.onProgress?.({
+    progress: { kind: 'steps', step: 'ritual-minguante' },
+    phase: 'prepare', source: 'restore', direction: 0, reducedMotion: false,
+  }));
+  expect(screen.getByRole('link', { name: 'Minguante' }).getAttribute('aria-current')).toBe('step');
+  expect(container.querySelector('img[src*="/rituais/luas/"]')).toBe(disk);
+});

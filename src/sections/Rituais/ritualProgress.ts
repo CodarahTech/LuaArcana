@@ -15,16 +15,11 @@ function resolveProgressAnchor(anchor: string): Progress | undefined {
 }
 
 export function useRitualPhase() {
-  const [{ activeIndex, initialIndex, animate }, setPhase] = useState({ activeIndex: 0, initialIndex: 0, animate: false });
+  const [{ activeIndex, animate }, setPhase] = useState({ activeIndex: 0, animate: false });
   const select = useCallback((step: string, animate: boolean) => {
     const index = ritualSteps.findIndex((id) => id === step);
     if (index >= 0) {
-      setPhase((previous) => {
-        if (animate) {
-          return { ...previous, activeIndex: index, animate };
-        }
-        return { activeIndex: index, initialIndex: index, animate };
-      });
+      setPhase({ activeIndex: index, animate });
     }
   }, []);
 
@@ -68,5 +63,5 @@ export function useRitualPhase() {
 
   const turn = activeIndex / lastPhase;
   const illumination = 0.5 - 0.5 * Math.cos((turn * 0.75 + 0.012) * Math.PI * 2);
-  return { activeIndex, initialIndex, animate, selectLocal, turn, illumination };
+  return { activeIndex, animate, selectLocal, turn, illumination };
 }
