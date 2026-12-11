@@ -31,11 +31,11 @@ function prepareFrame(frame: number) {
   );
 }
 
-function createFrameCache(initial: HTMLImageElement) {
+function createFrameCache(initial: HTMLImageElement, initialFrame: number) {
   const frames = new Map<number, ReturnType<typeof prepareFrame>>();
 
   function get(frame: number) {
-    if (frame === 0) {
+    if (frame === initialFrame) {
       return initial.decode().then(() => initial, () => null);
     }
 
@@ -56,7 +56,7 @@ function createFrameCache(initial: HTMLImageElement) {
 
   function preload(frame: number) {
     for (const neighbor of [frame - 1, frame + 1]) {
-      if (neighbor > 0 && neighbor < FRAME_NAMES.length) {
+      if (neighbor >= 0 && neighbor < FRAME_NAMES.length) {
         void get(neighbor);
       }
     }
@@ -127,17 +127,18 @@ function createMoonLayers(layers: HTMLElement, initial: HTMLImageElement) {
   };
 }
 
-export function bindMoonFrames(layers: HTMLElement, initial: HTMLImageElement) {
+export function bindMoonFrames(layers: HTMLElement, initial: HTMLImageElement, initialFrame: number) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const cache = createFrameCache(initial);
+  const cache = createFrameCache(initial, initialFrame);
   const display = createMoonLayers(layers, initial);
-  let current = 0;
-  let target = 0;
+  let current = initialFrame;
+  let target = initialFrame;
+  let animate = false;
   let running = false;
   let disposed = false;
 
   function nextFrame() {
-    if (motion.matches) {
+    if (!animate || motion.matches) {
       return target;
     }
     return current + Math.sign(target - current);
@@ -166,7 +167,7 @@ export function bindMoonFrames(layers: HTMLElement, initial: HTMLImageElement) {
 
       stepDuration = Math.min(stepDuration, 450 / Math.abs(target - current));
       let duration = stepDuration;
-      if (motion.matches) {
+      if (!animate || motion.matches) {
         duration = 0;
       }
 
@@ -184,10 +185,14 @@ export function bindMoonFrames(layers: HTMLElement, initial: HTMLImageElement) {
   }
 
   motion.addEventListener('change', onMotionChange);
-  cache.preload(0);
+  cache.preload(initialFrame);
   return {
-    show(frame: number) {
+    show(frame: number, shouldAnimate: boolean) {
       target = frame;
+      animate = shouldAnimate;
+      if (!animate) {
+        display.cancel();
+      }
       cache.preload(target);
       display.accelerate(Math.abs(target - current));
       void advance();
