@@ -12,6 +12,15 @@ export interface SectionScrollDriver {
   lock?(): () => void;
 }
 
+export const nativeSectionDriver: SectionScrollDriver = {
+  scroll(top, _instant, complete, progress) {
+    window.scrollTo({ top, behavior: 'instant' });
+    progress?.(1);
+    complete?.();
+  },
+  cancel() {},
+};
+
 interface NavigationOptions {
   sections(): readonly SectionBounds[];
   active(): number;
@@ -67,6 +76,28 @@ function focusOnArrival(section: SectionBounds, changed: boolean, local: boolean
   }
 }
 
+function trackDestination(section: SectionBounds, top: number, latest: () => SectionBounds | undefined,
+  resolve: (bounds: SectionBounds) => number,
+) {
+  let measured = section;
+  return () => {
+    const next = latest();
+    if (next && next !== measured) {
+      measured = next;
+      top = resolve(next);
+    }
+    return top;
+  };
+}
+
+function disposeNavigation(cancel: () => void, disposeHistory: () => void) {
+  try {
+    cancel();
+  } finally {
+    disposeHistory();
+  }
+}
+
 function createNavigationMotion(options: NavigationOptions) {
   let operation = 0;
   let cancelMove: (() => void) | undefined;
@@ -80,12 +111,13 @@ function createNavigationMotion(options: NavigationOptions) {
     stop?.();
   }
 
-  function start(source: SectionBounds | undefined, target: SectionBounds, top: number, direction: 1 | -1,
+  function start(source: SectionBounds | undefined, target: SectionBounds, destination: () => number, direction: 1 | -1,
     instant: boolean, complete: () => void,
   ) {
     const driver = options.driver();
     const current = operation;
     const position = window.scrollY;
+    const top = destination();
     const done = () => {
       if (operation === current) {
         cancelMove = undefined;
@@ -100,10 +132,19 @@ function createNavigationMotion(options: NavigationOptions) {
     }
     if (pair) {
       choreographed = true;
-      cancelMove = runChoreography(pair.choreography, pair.reverse, top, driver, done, options.abort);
+      cancelMove = runChoreography(pair.choreography, pair.reverse, destination, driver, done, options.abort);
     } else {
       cancelMove = () => driver.cancel();
-      driver.scroll(top, instant, done, (progress) => {
+      driver.scroll(top, instant, () => {
+        if (operation === current) {
+          // Lenis keeps its original clock. Settle any small layout correction before unlocking.
+          const adjusted = destination();
+          if (adjusted !== top) {
+            driver.scroll(adjusted, true);
+          }
+          done();
+        }
+      }, (progress) => {
         if (operation === current && source !== target && Math.abs(position - top) > 0.5) {
           source?.adapter?.onTransitionProgress?.(progress, false);
           target.adapter?.onTransitionProgress?.(progress, true);
@@ -136,13 +177,14 @@ export function createSectionNavigation(options: NavigationOptions) {
     const oldIndex = options.active();
     const source = sections[oldIndex];
     const local = localAnchor(section, anchor);
+    const stayInPlace = !!local && oldIndex === index && !request.byHistory;
     const position = window.scrollY;
     if (!request.byHistory) {
       remember(source);
     }
     const hash = request.hash ?? '#' + encodeURIComponent(section.id);
     let { top, fraction } = landing(section, anchor, request, !!local);
-    if (local && oldIndex === index && !request.byHistory) {
+    if (stayInPlace) {
       top = position;
       fraction = sectionOffset(section, top);
     }
@@ -150,6 +192,8 @@ export function createSectionNavigation(options: NavigationOptions) {
     if (oldIndex === index && !local && !request.byHistory) {
       entry = undefined;
     }
+    const destination = trackDestination(section, top, () => !stayInPlace && options.sections()[index] || undefined,
+      (bounds) => landing(bounds, anchor, request, !!local).top);
     try {
       options.prepare(section, entry, fraction);
       options.begin(index);
@@ -158,7 +202,7 @@ export function createSectionNavigation(options: NavigationOptions) {
       }
       const instant = options.reduced() || request.byHistory === true || interrupted;
       const direction = index >= oldIndex && 1 || -1;
-      start(source, section, top, direction, instant, () => {
+      start(source, section, destination, direction, instant, () => {
         try {
           if (!request.byHistory) {
             history.push(hash);
@@ -190,12 +234,6 @@ export function createSectionNavigation(options: NavigationOptions) {
 
   return {
     move, navigate, remember, cancel, isChoreographed, push: history.push, initial: history.initial,
-    dispose() {
-      try {
-        cancel();
-      } finally {
-        history.dispose();
-      }
-    },
+    dispose: () => disposeNavigation(cancel, history.dispose),
   };
 }

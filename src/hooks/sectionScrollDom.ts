@@ -1,7 +1,16 @@
 import type { Direction } from './sectionIntent';
 import { anchorId } from './sectionRegistry';
 
-export function bindObservers(root: HTMLElement, resize: () => void, sync: () => void) {
+export function bindObservers(root: HTMLElement, measure: () => void, sync: () => void) {
+  let frame: number | undefined;
+  function resize() {
+    if (frame === undefined) {
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        measure();
+      });
+    }
+  }
   const layout = new ResizeObserver(resize);
   layout.observe(root);
   for (const element of root.querySelectorAll(':scope > section, footer')) {
@@ -17,6 +26,9 @@ export function bindObservers(root: HTMLElement, resize: () => void, sync: () =>
   document.addEventListener('visibilitychange', sync);
   document.addEventListener('focusin', sync);
   return () => {
+    if (frame !== undefined) {
+      cancelAnimationFrame(frame);
+    }
     layout.disconnect();
     window.removeEventListener('resize', resize);
     window.visualViewport?.removeEventListener('resize', resize);

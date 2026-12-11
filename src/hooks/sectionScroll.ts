@@ -1,8 +1,8 @@
 import { bindSectionInput } from './sectionInput';
 import { type Direction } from './sectionIntent';
-import { createSectionNavigation, type SectionScrollDriver } from './sectionNavigation';
+import { createSectionNavigation, nativeSectionDriver } from './sectionNavigation';
 import {
-  createSectionRegistry, resizedSectionTop, sameSectionBounds, sectionAt, sectionTerminus,
+  createSectionRegistry, hasLocalSectionAnchor, resizedSectionTop, sameSectionBounds, sectionAt, sectionTerminus,
   type Progress, type SectionAdapter, type SectionBounds,
 } from './sectionRegistry';
 import { createSectionRebound } from './sectionRebound';
@@ -18,14 +18,7 @@ export interface SectionProgressController {
   setProgress(id: string, progress: Progress, options?: { hash?: string }): boolean;
 }
 
-const nativeDriver: SectionScrollDriver = {
-  scroll(top, _instant, complete, progress) {
-    window.scrollTo({ top, behavior: 'instant' });
-    progress?.(1);
-    complete?.();
-  },
-  cancel() {},
-};
+const TRAVEL_BOUNDS_TOLERANCE_PX = 2;
 
 class SectionScroll {
   private readonly registry;
@@ -41,15 +34,18 @@ class SectionScroll {
   private active: number;
   private target = -1;
   private state: ScrollState = 'idle';
-  private driver = nativeDriver;
+  private driver = nativeSectionDriver;
   private input?: ReturnType<typeof bindSectionInput>;
-  private frame?: number;
   private travel?: Direction;
+  private travelBounds?: readonly SectionBounds[];
   private readonly nav;
   private readonly unobserve;
   private readonly unlink;
 
   constructor(root: HTMLElement) {
+    if (!hasLocalSectionAnchor(root, window.location.hash)) {
+      this.store.clearSteps();
+    }
     this.registry = createSectionRegistry(root);
     this.sections = this.registry.measure();
     this.active = Math.max(0, sectionAt(this.sections, window.scrollY));
@@ -64,7 +60,7 @@ class SectionScroll {
         }
       },
     });
-    this.unobserve = bindObservers(root, this.scheduleMeasure, this.sync);
+    this.unobserve = bindObservers(root, () => this.measure(true, false), this.sync);
     this.unlink = bindAnchors(root, this.navigate, (id) =>
       this.sections.some((section) => section.id === id && (!!section.adapter || this.nav.isChoreographed())));
     this.motion.addEventListener('change', this.preference);
@@ -98,6 +94,7 @@ class SectionScroll {
     this.rebound.clear();
     this.input?.interruptTouch();
     this.target = index;
+    this.travelBounds = this.sections;
     this.state = 'transitioning';
     this.publish();
   };
@@ -105,6 +102,7 @@ class SectionScroll {
   private finish = (index: number) => {
     this.active = index;
     this.target = -1;
+    this.travelBounds = undefined;
     this.state = 'idle';
     if (this.sections[index]?.tall) {
       this.state = 'inside-tall';
@@ -121,6 +119,7 @@ class SectionScroll {
       this.nav.cancel();
     } finally {
       this.target = -1;
+      this.travelBounds = undefined;
       this.travel = undefined;
       this.input?.reset();
       this.progress.unlock();
@@ -161,6 +160,11 @@ class SectionScroll {
     if (!force && sameSectionBounds(measured, this.sections)) {
       return;
     }
+    if (!force && this.travelBounds && sameSectionBounds(measured, this.travelBounds, TRAVEL_BOUNDS_TOLERANCE_PX)) {
+      this.sections = measured;
+      this.publish();
+      return;
+    }
     const top = preserve && resizedSectionTop(this.sections[this.active], measured, window.scrollY, this.target >= 0);
     this.cancel();
     this.sections = measured;
@@ -170,16 +174,6 @@ class SectionScroll {
     this.sync();
   }
 
-  private scheduleMeasure = () => {
-    if (this.frame !== undefined) {
-      cancelAnimationFrame(this.frame);
-    }
-    this.frame = requestAnimationFrame(() => {
-      this.frame = undefined;
-      this.measure(true, false);
-    });
-  };
-
   private preference = () => {
     this.input?.dispose();
     this.input = undefined;
@@ -188,16 +182,7 @@ class SectionScroll {
       this.input = bindSectionInput({
         ...this.gesture, homeEnd: this.homeEnd, escape: this.cancel,
         locked: this.locked, choreographed: this.nav.isChoreographed,
-        preview: (delta) => {
-          if (this.target < 0) {
-            const current = this.sections[this.active];
-            if (current?.adapter?.progress) {
-              return;
-            }
-            const layer = current?.adapter?.presentation ?? current?.element.querySelector<HTMLElement>(':scope > div');
-            this.rebound.preview(layer ?? undefined, delta);
-          }
-        },
+        preview: (delta) => this.rebound.preview(this.target < 0 && this.sections[this.active] || undefined, delta),
         rebound: this.rebound.returnToRest,
       });
     }
@@ -228,7 +213,7 @@ class SectionScroll {
     return true;
   };
 
-  setDriver(next = nativeDriver) {
+  setDriver(next = nativeSectionDriver) {
     if (next !== this.driver) {
       this.cancel();
       this.driver = next;
@@ -257,9 +242,6 @@ class SectionScroll {
     this.nav.dispose();
     this.registry.snap(false);
     this.registry.dispose();
-    if (this.frame !== undefined) {
-      cancelAnimationFrame(this.frame);
-    }
   }
 }
 

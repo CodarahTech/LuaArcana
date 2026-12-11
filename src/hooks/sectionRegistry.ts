@@ -80,11 +80,11 @@ export function sectionTerminus(sections: readonly SectionBounds[], end: boolean
   return { index, hash: section && '#' + encodeURIComponent(section.id) || '#topo' };
 }
 
-export function sameSectionBounds(first: readonly SectionBounds[], second: readonly SectionBounds[]) {
+export function sameSectionBounds(first: readonly SectionBounds[], second: readonly SectionBounds[], tolerance = 0) {
   return first.length === second.length && first.every((section, index) => {
     const other = second[index];
-    return section.element === other?.element && section.start === other.start &&
-      section.end === other.end && section.tall === other.tall;
+    return section.element === other?.element && Math.abs(section.start - other.start) <= tolerance &&
+      Math.abs(section.end - other.end) <= tolerance && (tolerance > 0 || section.tall === other.tall);
   });
 }
 
@@ -168,6 +168,12 @@ export function anchorId(hash: string) {
   } catch {
     return 'topo';
   }
+}
+
+export function hasLocalSectionAnchor(root: HTMLElement, hash: string) {
+  const anchor = hash && document.getElementById(anchorId(hash));
+  const section = anchor && anchor.closest('section[id]');
+  return !!section && section.parentElement === root && section !== anchor;
 }
 
 export function sectionHeading(section: SectionBounds) {

@@ -63,9 +63,6 @@ export function useHeroAdapter(
       if (next !== pose.current.progress) {
         seek(heroScrollPose(next));
       }
-      if (snapshot?.activeId) {
-        controller?.store.save('hero', { progress: next });
-      }
     };
     const unsubscribe = controller?.subscribe(sync);
     window.addEventListener('scroll', sync, { passive: true });

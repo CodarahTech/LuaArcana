@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { sectionScrollConfig as config } from './sectionScrollConfig';
+import type { SectionBounds } from './sectionRegistry';
 
 export function createSectionRebound() {
   let element: HTMLElement | undefined;
@@ -15,7 +16,11 @@ export function createSectionRebound() {
 
   return {
     clear,
-    preview(layer: HTMLElement | undefined, delta: number) {
+    preview(section: SectionBounds | undefined, delta: number) {
+      if (!section || section.adapter?.progress) {
+        return;
+      }
+      const layer = section.adapter?.presentation ?? section.element.querySelector<HTMLElement>(':scope > div');
       if (!layer) {
         return;
       }
