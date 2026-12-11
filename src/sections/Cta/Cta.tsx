@@ -1,8 +1,7 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import logoHorizontalClara from '../../../assets/logo/logo-horizontal-clara.svg';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
+import type { SectionAdapter } from '../../hooks/sectionRegistry';
 import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import { getServerCtaTier, resolveCtaTier, subscribeCtaTier } from './ctaMoonTier';
 import styles from './Cta.module.scss';
@@ -11,67 +10,10 @@ const WHATSAPP_URL = 'https://wa.me/556892627164';
 const CATALOGO_URL = 'https://wa.me/c/556892627164';
 const INSTAGRAM_URL = 'https://www.instagram.com/_luaarcana';
 const INSTAGRAM_HANDLE = '@_luaarcana';
-const adapter = { id: 'catalogo' };
+const GLOW_THRESHOLD = 0.05;
 
-function setupCtaMotion(
-  root: HTMLElement,
-  moon: HTMLDivElement,
-  ring: HTMLDivElement,
-  content: HTMLDivElement,
-  revealTargets: readonly HTMLElement[],
-): () => void {
-  if (
-    root.getBoundingClientRect().height === 0 ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    return () => {};
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const context = gsap.context(() => {
-    gsap.to(content, {
-      autoAlpha: 0,
-      y: () => window.innerHeight * 0.2,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: root,
-        start: 'bottom 96%',
-        end: 'bottom 76%',
-        scrub: true,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    gsap.fromTo(
-      moon,
-      { yPercent: 62, scale: 0.8 },
-      {
-        yPercent: 4,
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: true },
-      },
-    );
-
-    const ringSvg = ring.querySelector('svg');
-    if (ringSvg) {
-      gsap.to(ringSvg, {
-        rotate: 120,
-        ease: 'none',
-        scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: true },
-      });
-    }
-
-    gsap
-      .timeline({
-        scrollTrigger: { trigger: root, start: '35% bottom', end: '75% bottom', once: true },
-      })
-      .from(revealTargets, { y: 80, autoAlpha: 0, stagger: 0.2, ease: 'power3.out' });
-  }, root);
-
-  return () => context.revert();
-}
+const noSubscription = () => () => {};
+const notActive = () => false;
 
 function CtaFooter() {
   return (
@@ -104,13 +46,52 @@ function CtaFooter() {
   );
 }
 
+function useCtaGlow(titleRef: RefObject<HTMLHeadingElement | null>, ready: boolean) {
+  const played = useRef(false);
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title || !ready || played.current) {
+      return;
+    }
+    played.current = true;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches) {
+      return;
+    }
+
+    const clearGlow = () => {
+      title.removeAttribute('data-cta-glow');
+      title.removeEventListener('animationend', clearGlow);
+      preference.removeEventListener('change', clearGlow);
+    };
+    title.addEventListener('animationend', clearGlow);
+    preference.addEventListener('change', clearGlow);
+    title.setAttribute('data-cta-glow', '');
+    return clearGlow;
+  }, [ready, titleRef]);
+}
+
 export function Cta() {
-  const { visible } = useSectionAdapter(adapter);
   const ctaRef = useRef<HTMLElement>(null);
-  const moonRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const [arrived, setArrived] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const reachedGlowThreshold = useRef(false);
+  const adapter = useMemo<SectionAdapter>(() => ({
+    id: 'catalogo',
+    onReadingProgress(fraction) {
+      ctaRef.current?.style.setProperty('--cta-reading', String(fraction));
+      if (!reachedGlowThreshold.current && fraction >= GLOW_THRESHOLD) {
+        reachedGlowThreshold.current = true;
+        setArrived(true);
+      }
+    },
+  }), []);
+  const { controller, visible } = useSectionAdapter(adapter);
+  const active = useSyncExternalStore(
+    controller?.subscribe ?? noSubscription,
+    () => !controller || controller.getSnapshot().activeId === 'catalogo',
+    notActive,
+  );
   const tier = useSyncExternalStore(subscribeCtaTier, resolveCtaTier, getServerCtaTier);
 
   let moonClassName = styles.moon;
@@ -118,17 +99,7 @@ export function Cta() {
     moonClassName = `${styles.moon} ${styles['moon-simplified']}`;
   }
 
-  useEffect(() => {
-    const root = ctaRef.current;
-    const moon = moonRef.current;
-    const ring = ringRef.current;
-    const content = contentRef.current;
-    const title = titleRef.current;
-    if (!visible || !root || !moon || !ring || !content || !title) {
-      return;
-    }
-    return setupCtaMotion(root, moon, ring, content, [title]);
-  }, [visible]);
+  useCtaGlow(titleRef, active && arrived && visible);
 
   return (
     <>
@@ -138,18 +109,19 @@ export function Cta() {
         className={styles.cta}
         aria-labelledby="catalogo-titulo"
         data-nav-offset="trigger-end"
+        data-full-bleed
       >
         <div className={styles.sticky}>
           <div className={styles.stars} aria-hidden="true" />
-          <div ref={moonRef} className={moonClassName} data-cta-tier={tier} aria-hidden="true">
+          <div className={moonClassName} data-cta-tier={tier} aria-hidden="true">
             <div className={styles['moon-halo']} />
             <div className={styles['moon-disk']} />
-            <div ref={ringRef} className={styles['moon-ring']}>
+            <div className={styles['moon-ring']}>
               <OrganicMoonRing activeMoon={-1} />
             </div>
           </div>
-          <div ref={contentRef} className={styles.content}>
-            <h2 id="catalogo-titulo" ref={titleRef} className={styles.title}>
+          <div className={styles.content}>
+            <h2 id="catalogo-titulo" className={styles.title} ref={titleRef}>
               Sua próxima intenção <em>começa aqui.</em>
             </h2>
             <div className={styles.actions}>
