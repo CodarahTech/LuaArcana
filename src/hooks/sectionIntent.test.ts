@@ -32,7 +32,7 @@ test('keeps a decaying tail suppressed across delayed wheel samples', () => {
   const wheel = createWheelIntent();
   wheel.discard(100.5, 0);
   wheel.settle(1, 20);
-  for (const [delta, time] of [[79.5, 135], [67.5, 250], [52.5, 365], [40.5, 480]]) {
+  for (const [delta, time] of [[79.5, 135], [67.5, 250], [52.5, 365], [40.5, 480]] as const) {
     expect(wheel.suppresses(delta, time, true)).toBe(true);
     wheel.continueTail(delta, time);
   }
