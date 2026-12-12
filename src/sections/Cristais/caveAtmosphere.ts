@@ -1,5 +1,5 @@
-function createMotes() {
-  return Array.from({ length: 48 }, () => ({
+function createMotes(count: number) {
+  return Array.from({ length: count }, () => ({
     x: Math.random(),
     y: Math.random(),
     radius: 0.35 + Math.random() * 1.25,
@@ -11,7 +11,14 @@ function createMotes() {
 export function bindCaveAtmosphere(layer: HTMLDivElement, canvas: HTMLCanvasElement) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const context = canvas.getContext('2d');
-  const motes = createMotes();
+  const mobile = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+  let moteCount = 48;
+  let frameInterval = 32;
+  if (mobile) {
+    moteCount = 24;
+    frameInterval = 48;
+  }
+  const motes = createMotes(moteCount);
   let frame = 0;
   let last = 0;
   let intersecting = false;
@@ -27,7 +34,7 @@ export function bindCaveAtmosphere(layer: HTMLDivElement, canvas: HTMLCanvasElem
 
   function draw(now: number) {
     frame = requestAnimationFrame(draw);
-    if (!context || now - last < 32) {
+    if (!context || now - last < frameInterval) {
       return;
     }
     last = now;

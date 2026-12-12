@@ -155,7 +155,8 @@
 
 @media (max-width: 820px) {
   .hero {
-    height: 300vh;
+    // Keep the full scroll story, but shorten the pinned scene on phones.
+    height: 220svh;
   }
 
   .content {

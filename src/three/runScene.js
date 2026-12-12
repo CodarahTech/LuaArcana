@@ -44,6 +44,7 @@ class Runtime {
     const desktop = globalThis.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
     this.capable = desktop && this.renderer.capabilities.maxTextureSize >= profiles.alto.maxTexture;
     this.level = options.tier;
+    this.mobile = globalThis.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
     if (this.level === 'alto' && !this.capable) {
       this.level = 'moderado';
     }
@@ -65,9 +66,11 @@ class Runtime {
   resize = () => {
     const { clientWidth, clientHeight } = this.options.host;
     if (clientWidth && clientHeight) {
-      this.renderer.setPixelRatio(
-        Math.min(globalThis.devicePixelRatio || 1, profiles[this.level].dpr),
-      );
+      const pixelRatios = [globalThis.devicePixelRatio || 1, profiles[this.level].dpr];
+      if (this.mobile) {
+        pixelRatios.push(1);
+      }
+      this.renderer.setPixelRatio(Math.min(...pixelRatios));
       this.renderer.setSize(clientWidth, clientHeight, false);
       this.content.camera.aspect = clientWidth / clientHeight;
       this.content.camera.updateProjectionMatrix();

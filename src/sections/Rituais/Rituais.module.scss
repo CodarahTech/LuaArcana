@@ -264,6 +264,10 @@
 }
 
 @media (max-width: 900px) {
+  .rituais {
+    height: 205svh;
+  }
+
   .sticky {
     gap: 0.5rem;
     padding: clamp(5.75rem, 11vh, 6.75rem) 1.15rem 3.25rem;

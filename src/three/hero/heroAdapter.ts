@@ -39,6 +39,9 @@ function resolveTierConfig(tier: 'moderado' | 'alto', mobile: boolean) {
   if (tier === 'alto' && !mobile) {
     return { stars: 2200, smoke: 1400, motes: 140, mirrorScale: 0.4 };
   }
+  if (mobile) {
+    return { stars: 520, smoke: 360, motes: 36, mirrorScale: 0.18 };
+  }
   return { stars: 900, smoke: 650, motes: 60, mirrorScale: 0.25 };
 }
 

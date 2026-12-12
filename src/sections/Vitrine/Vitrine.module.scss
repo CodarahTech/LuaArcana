@@ -430,7 +430,8 @@
 
 @media (max-width: 900px) {
   .vitrine {
-    height: calc(var(--n, 18) * 34svh + 100svh);
+    // Each portfolio item still gets its own scroll beat, with less dead travel.
+    height: calc(var(--n, 18) * 24svh + 70svh);
   }
 
   .sticky {
