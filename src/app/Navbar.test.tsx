@@ -11,13 +11,6 @@ const motion = vi.hoisted(() => ({
     end: number;
   }>),
 }));
-const navigate = vi.hoisted(() => vi.fn());
-
-vi.mock('../hooks/sectionScrollConfig', () => ({ SECTION_SCROLL_ENABLED: false }));
-vi.mock('../hooks/sectionScrollAccess', () => ({
-  getSectionScroll: () => ({ navigate }),
-}));
-
 vi.mock('../hooks/startMotion', () => ({
   getLenis: () => ({ scrollTo: motion.scrollTo }),
   ScrollTrigger: { refresh: motion.refresh, getAll: motion.getAll },
@@ -51,7 +44,6 @@ function stubBrowserMotion() {
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
-  navigate.mockReset();
   motion.scrollTo.mockReset();
   motion.refresh.mockReset();
   motion.getAll.mockReset();
@@ -81,7 +73,6 @@ test('uses the navbar top offset for ordinary sections and updates the hash', as
     expect(motion.scrollTo).toHaveBeenCalledWith(target, {
       offset: 10,
       duration: 1.2,
-      lock: true,
     });
   });
   expect(window.location.hash).toBe('#rituais');
@@ -103,12 +94,12 @@ test('lands at the CTA scrub trigger end when the section exposes trigger-end', 
   fireEvent.click(screen.getByRole('link', { name: 'Catálogo' }));
 
   await waitFor(() => {
-    expect(motion.scrollTo).toHaveBeenCalledWith(15432, { duration: 1.2, lock: true });
+    expect(motion.scrollTo).toHaveBeenCalledWith(15432, { duration: 1.2 });
   });
   expect(window.location.hash).toBe('#catalogo');
 });
 
-test('closes the compact drawer before dispatching the Catálogo navigation', () => {
+test('closes the compact drawer before dispatching the Catálogo navigation', async () => {
   vi.stubGlobal('matchMedia', (media: string) => ({
     media,
     matches: media === '(max-width: 900px)',
@@ -119,15 +110,9 @@ test('closes the compact drawer before dispatching the Catálogo navigation', ()
   fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
   const toggle = screen.getByRole('button', { name: 'Fechar' });
   expect(toggle.getAttribute('aria-expanded')).toBe('true');
-  navigate.mockImplementation(() => {
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    return true;
-  });
-
   fireEvent.click(screen.getByRole('link', { name: 'Catálogo' }));
-
-  expect(navigate).toHaveBeenCalledExactlyOnceWith('#catalogo');
-  expect(motion.scrollTo).not.toHaveBeenCalled();
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  await waitFor(() => expect(motion.scrollTo).toHaveBeenCalled());
 });
 
 test('syncs the initial hash and popstate without adding history entries', async () => {
@@ -142,7 +127,7 @@ test('syncs the initial hash and popstate without adding history entries', async
 
   await waitFor(() => expect(motion.scrollTo).toHaveBeenCalledWith(
     document.getElementById('rituais'),
-    { offset: 16, duration: 1.2, lock: true },
+    { offset: 16, duration: 1.2 },
   ));
 
   motion.scrollTo.mockClear();
@@ -158,7 +143,7 @@ test('syncs the initial hash and popstate without adding history entries', async
 
   await waitFor(() => expect(motion.scrollTo).toHaveBeenCalledWith(
     15432,
-    { duration: 1.2, lock: true },
+    { duration: 1.2 },
   ));
   expect(window.location.hash).toBe('#catalogo');
   expect(pushState).not.toHaveBeenCalled();

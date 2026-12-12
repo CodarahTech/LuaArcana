@@ -1,7 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
-import type { SectionAdapter } from '../../hooks/sectionRegistry';
+import { useEffect, useRef, type RefObject } from 'react';
 import { useSectionAdapter } from '../../hooks/useSectionAdapter';
-import { createHeroExitTimeline, type HeroExitPose } from './heroExitTimeline';
 import { heroScrollPose, setupHeroMotion } from './heroMotion';
 
 export function useHeroAdapter(
@@ -10,22 +8,7 @@ export function useHeroAdapter(
 ) {
   const motion = useRef<ReturnType<typeof setupHeroMotion> | null>(null);
   const pose = useRef(heroScrollPose(0));
-  const seek = useCallback((next: HeroExitPose) => {
-    pose.current = next;
-    motion.current?.seek(next);
-  }, []);
-  const adapter = useMemo<SectionAdapter>(() => ({
-    id: 'hero',
-    createExitTimeline: (transition) => createHeroExitTimeline(transition, seek),
-    onTransitionProgress(progress: number, entering: boolean) {
-      let next = progress;
-      if (entering) {
-        next = 1 - progress;
-      }
-      seek(heroScrollPose(next));
-    },
-  }), [seek]);
-  const { controller, mounted } = useSectionAdapter(adapter);
+  const { mounted } = useSectionAdapter({ id: 'hero' });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -50,28 +33,19 @@ export function useHeroAdapter(
     }
     const sync = () => {
       motion.current?.syncStage();
-      const snapshot = controller?.getSnapshot();
-      if (snapshot?.state === 'transitioning') {
-        return;
-      }
-      let next = Math.max(0, Math.min(1, -root.getBoundingClientRect().top / Math.max(1, root.offsetHeight)));
-      if (snapshot?.activeId) {
-        next = Number(snapshot.activeId !== 'hero');
-      } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        next = 0;
-      }
+      const next = Math.max(0, Math.min(1,
+        -root.getBoundingClientRect().top / Math.max(1, root.offsetHeight - window.innerHeight * 0.25)));
       if (next !== pose.current.progress) {
-        seek(heroScrollPose(next));
+        pose.current = heroScrollPose(next);
+        motion.current?.seek(pose.current);
       }
     };
-    const unsubscribe = controller?.subscribe(sync);
     window.addEventListener('scroll', sync, { passive: true });
     sync();
     return () => {
-      unsubscribe?.();
       window.removeEventListener('scroll', sync);
     };
-  }, [rootRef, controller, seek]);
+  }, [rootRef]);
 
   return { mounted };
 }

@@ -103,8 +103,8 @@ test('remove recursos do app ao desmontar e remontar em StrictMode', async () =>
     subscriptions.delete(this);
   });
 
-  // The page controller and Lenis each observe the content. Lenis also observes a non-Window wrapper.
-  const observersPerInstance = 2 + Number(!(window instanceof Window));
+  // Lenis observes its wrapper and content.
+  const observersPerInstance = 1 + Number(!(window instanceof Window));
 
   function expectResources(expected: number) {
     expect(subscriptions.size, 'Lenis').toBe(expected);

@@ -1,5 +1,4 @@
 import gsap from 'gsap';
-import type { HeroExitPose } from './heroExitTimeline';
 import { SplitText } from 'gsap/SplitText';
 import {
   onHeroSceneControls,
@@ -8,6 +7,12 @@ import {
 } from '../../three/hero/heroBridge';
 import { createGyroAttacher } from './heroGyro';
 import styles from './Hero.module.scss';
+
+interface HeroExitPose {
+  readonly progress: number;
+  readonly drop: number;
+  readonly contentOpacity: number;
+}
 
 function smooth(a: number, b: number, x: number): number {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));

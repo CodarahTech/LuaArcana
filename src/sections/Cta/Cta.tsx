@@ -1,8 +1,6 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import logoHorizontalClara from '../../../assets/logo/logo-horizontal-clara.svg';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
-import type { SectionAdapter } from '../../hooks/sectionRegistry';
-import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import { getServerCtaTier, resolveCtaTier, subscribeCtaTier } from './ctaMoonTier';
 import styles from './Cta.module.scss';
 
@@ -12,8 +10,6 @@ const INSTAGRAM_URL = 'https://www.instagram.com/_luaarcana';
 const INSTAGRAM_HANDLE = '@_luaarcana';
 const GLOW_THRESHOLD = 0.05;
 
-const noSubscription = () => () => {};
-const notActive = () => false;
 
 function CtaFooter() {
   return (
@@ -76,22 +72,22 @@ export function Cta() {
   const [arrived, setArrived] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const reachedGlowThreshold = useRef(false);
-  const adapter = useMemo<SectionAdapter>(() => ({
-    id: 'catalogo',
-    onReadingProgress(fraction) {
-      ctaRef.current?.style.setProperty('--cta-reading', String(fraction));
+  useEffect(() => {
+    const section = ctaRef.current;
+    if (!section) {return;}
+    const update = () => {
+      const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+      const fraction = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
+      section.style.setProperty('--cta-reading', String(fraction));
       if (!reachedGlowThreshold.current && fraction >= GLOW_THRESHOLD) {
         reachedGlowThreshold.current = true;
         setArrived(true);
       }
-    },
-  }), []);
-  const { controller, visible } = useSectionAdapter(adapter);
-  const active = useSyncExternalStore(
-    controller?.subscribe ?? noSubscription,
-    () => !controller || controller.getSnapshot().activeId === 'catalogo',
-    notActive,
-  );
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', update);
+  }, []);
   const tier = useSyncExternalStore(subscribeCtaTier, resolveCtaTier, getServerCtaTier);
 
   let moonClassName = styles.moon;
@@ -99,7 +95,7 @@ export function Cta() {
     moonClassName = `${styles.moon} ${styles['moon-simplified']}`;
   }
 
-  useCtaGlow(titleRef, active && arrived && visible);
+  useCtaGlow(titleRef, arrived);
 
   return (
     <>

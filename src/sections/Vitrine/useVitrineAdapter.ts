@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { anchorId } from '../../hooks/sectionRegistry';
 import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import { vitrineAnchorId, type ColecaoVitrine } from './vitrineCatalog';
 
@@ -13,7 +12,7 @@ export function useVitrineAdapter(colecoes: readonly ColecaoVitrine[]) {
     const items = colecoes.flatMap(({ itens }) => itens);
     let cancelled = false;
     function sync() {
-      const id = anchorId(location.hash);
+      const id = decodeURIComponent(location.hash.slice(1));
       const index = items.findIndex(({ slug }) => vitrineAnchorId(slug) === id);
       const item = items[index];
       if (item) {
@@ -26,7 +25,6 @@ export function useVitrineAdapter(colecoes: readonly ColecaoVitrine[]) {
       }
     }
 
-    const unsubscribe = controller?.subscribe(sync);
     window.addEventListener('hashchange', sync);
     queueMicrotask(() => {
       if (!cancelled) {
@@ -35,7 +33,6 @@ export function useVitrineAdapter(colecoes: readonly ColecaoVitrine[]) {
     });
     return () => {
       cancelled = true;
-      unsubscribe?.();
       window.removeEventListener('hashchange', sync);
     };
   }, [colecoes, controller]);

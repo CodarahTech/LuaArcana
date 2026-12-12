@@ -1,10 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
-import type { ProgressSpec, SectionAdapter, SectionProgressEvent } from '../../hooks/sectionRegistry';
-import { useSectionAdapter } from '../../hooks/useSectionAdapter';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { setupManifestoMotion } from './manifestoMotion';
 import styles from './Manifesto.module.scss';
-
-const steps: ProgressSpec['ids'] = ['manifesto-intro', 'manifesto-1', 'manifesto-2', 'manifesto-3', 'manifesto-4'];
 
 const quote: readonly { text: string; emphatic?: true; suffix?: string }[] = [
   { text: 'Cada fumaça carrega' },
@@ -27,14 +23,6 @@ const words = quote.flatMap(({ text, emphatic, suffix = '' }, part) =>
     };
   }),
 );
-
-function revealedWordCount(progress: SectionProgressEvent | undefined) {
-  if (!progress) {
-    return words.length;
-  }
-  const stage = Math.max(0, steps.indexOf(progress.progress.step));
-  return Math.ceil(words.length * stage / (steps.length - 1));
-}
 
 function useManifestoAtmosphere(
   rootRef: RefObject<HTMLElement | null>,
@@ -68,24 +56,27 @@ function useManifestoAtmosphere(
 }
 
 export function Manifesto() {
-  const [progress, setProgress] = useState<SectionProgressEvent>();
-  const adapter = useMemo<SectionAdapter>(() => ({
-    id: 'manifesto',
-    progress: { kind: 'steps', ids: steps },
-    onProgress: setProgress,
-  }), []);
-  const { visible } = useSectionAdapter(adapter);
+  const [progress, setProgress] = useState(1);
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  useManifestoAtmosphere(rootRef, canvasRef, visible);
-  const revealed = revealedWordCount(progress);
+  useManifestoAtmosphere(rootRef, canvasRef, true);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) {return;}
+    const update = () => {
+      const distance = Math.max(1, root.offsetHeight - window.innerHeight);
+      setProgress(Math.max(0, Math.min(1, -root.getBoundingClientRect().top / distance)));
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   return (
     <section
       id="manifesto"
       ref={rootRef}
       className={styles.manifesto}
-      data-section-drag
       aria-labelledby="manifesto-titulo"
     >
       <canvas ref={canvasRef} className={styles.ash} aria-hidden="true" />
@@ -95,11 +86,10 @@ export function Manifesto() {
         </h2>
         <p
           className={styles.text}
-          data-manifesto-step={progress?.progress.step}
-          data-manifesto-animate={progress?.phase === 'commit'}
         >
           {words.map(({ key, content, suffix }, index) => (
-            <span key={key} className={styles.word} data-manifesto-word={index < revealed}>
+            <span key={key} className={styles.word} style={{ opacity: Math.max(0.15, Math.min(1,
+              (progress * words.length - index) * 0.85 + 0.15)) }}>
               {content}{suffix}{' '}
             </span>
           ))}

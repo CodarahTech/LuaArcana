@@ -1,46 +1,28 @@
-import { useLayoutEffect, useSyncExternalStore } from 'react';
-import type { SectionAdapter } from './sectionRegistry';
-import {
-  getSectionScroll,
-  registerSectionAdapter,
-  subscribeSectionScroll,
-} from './sectionScrollAccess';
+import { useEffect, useState } from 'react';
+import { createSectionStore } from './sectionScrollStore';
 
-const noSnapshot = () => undefined;
-const noSubscription = () => () => {};
-const unmanaged = () => 'visible' as const;
+const store = createSectionStore(() => window.sessionStorage);
+const controller = { store };
 
-function inMediaWindow(id: string, activeId: string) {
-  const parent = document.getElementById(id)?.parentElement;
-  if (!parent) {
-    return false;
-  }
-  const sections = [...parent.querySelectorAll(':scope > section[id]')];
-  const own = sections.findIndex((section) => section.id === id);
-  const active = sections.findIndex((section) => section.id === activeId);
-  return own >= 0 && active >= 0 && Math.abs(own - active) <= 1;
-}
+// Keep expensive media close to the viewport without controlling page movement.
+export function useSectionAdapter(adapter: { id: string }) {
+  const [nearby, setNearby] = useState(true);
+  const [visible, setVisible] = useState(true);
 
-export function useSectionAdapter(adapter: SectionAdapter) {
-  useLayoutEffect(() => registerSectionAdapter(adapter), [adapter]);
-  const controller = useSyncExternalStore(subscribeSectionScroll, getSectionScroll, noSnapshot);
-  const activity = useSyncExternalStore(
-    controller?.subscribe ?? noSubscription,
-    () => {
-      const snapshot = controller?.getSnapshot();
-      if (!snapshot?.activeId) {
-        return unmanaged();
-      }
-      // A focused section may stay registered while its media falls outside the window.
-      if (snapshot.targetId !== adapter.id && !inMediaWindow(adapter.id, snapshot.activeId)) {
-        return 'outside';
-      }
-      if (snapshot.visibleIds.includes(adapter.id)) {
-        return 'visible';
-      }
-      return 'nearby';
-    },
-    unmanaged,
-  );
-  return { controller, mounted: activity !== 'outside', visible: activity === 'visible' };
+  useEffect(() => {
+    const section = document.getElementById(adapter.id);
+    if (!section || typeof IntersectionObserver === 'undefined') {return;}
+    const view = new IntersectionObserver(([entry]) => setVisible(!!entry?.isIntersecting));
+    const media = new IntersectionObserver(([entry]) => setNearby(!!entry?.isIntersecting), {
+      rootMargin: '100% 0px',
+    });
+    view.observe(section);
+    media.observe(section);
+    return () => {
+      view.disconnect();
+      media.disconnect();
+    };
+  }, [adapter.id]);
+
+  return { controller, mounted: nearby, visible };
 }

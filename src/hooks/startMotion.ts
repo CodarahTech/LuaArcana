@@ -2,8 +2,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { createSectionLenisDriver, sectionVirtualScroll } from './sectionLenis';
-import type { createSectionScroll } from './sectionScroll';
 
 export { gsap, Lenis, ScrollTrigger, SplitText };
 
@@ -182,16 +180,14 @@ function initMagnetic(scope: Document | HTMLElement): () => void {
   };
 }
 
-export function startMotion(root: HTMLElement, controller?: ReturnType<typeof createSectionScroll>) {
+export function startMotion(root: HTMLElement) {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const lenis = new Lenis({
     autoRaf: false,
     lerp: 0.085,
     wheelMultiplier: 0.9,
     anchors: true,
-    virtualScroll: controller && sectionVirtualScroll,
   });
-  controller?.setDriver(createSectionLenisDriver(lenis));
   activeLenis = lenis;
   const tick = (seconds: number) => lenis.raf(seconds * 1000);
   const update = () => ScrollTrigger.update();
@@ -213,7 +209,6 @@ export function startMotion(root: HTMLElement, controller?: ReturnType<typeof cr
     context.revert();
     restoreCounters?.();
     activeLenis = null;
-    controller?.setDriver();
     lenis.destroy();
   };
 }
