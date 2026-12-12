@@ -31,7 +31,7 @@ test('renderiza pôster estático e conteúdo acessível em reduced motion sem c
   }));
 
   const { container } = render(<Hero />);
-  const heading = screen.getByRole('heading', { level: 1, name: 'Lua Arcana' });
+  const heading = screen.getByRole('heading', { level: 1, name: 'Lua Arcana · Incensos e incensários' });
   expect(heading).toBeTruthy();
   expect(screen.getByText('Acenda uma intenção.')).toBeTruthy();
 
