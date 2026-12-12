@@ -4,12 +4,14 @@
 
 .rituais {
   position: relative;
+  min-height: 400svh;
   background: $night;
 }
 
 .anchors {
   position: absolute;
   inset: 0 0 auto;
+  height: 100%;
   pointer-events: none;
 }
 
@@ -20,8 +22,13 @@
   height: 1px;
 }
 
+.anchor:nth-child(2) { top: 25%; }
+.anchor:nth-child(3) { top: 50%; }
+.anchor:nth-child(4) { top: 75%; }
+
 .sticky {
-  position: relative;
+  position: sticky;
+  top: 0;
   display: grid;
   grid-template-rows: auto minmax(min-content, 1fr) auto;
   gap: clamp(0.8rem, 2.3vh, 1.6rem);

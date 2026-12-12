@@ -28,16 +28,10 @@ html {
   scroll-padding-top: 6.5rem;
 }
 
-main > section[data-section-registered]:not([data-full-bleed]) {
+main > section:not([data-full-bleed]) {
   padding-block-start: var(--section-content-inset);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-section-steps] [data-section-drag],
-  [data-section-steps][data-section-drag] {
-    touch-action: pan-x pinch-zoom;
-  }
-}
 
 .hero {
   position: relative;
@@ -249,17 +243,4 @@ h2 {
   *::after {
     scroll-behavior: auto !important;
   }
-}
-
-html[data-section-scroll-snap] {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: var(--section-snap-offset, 0);
-}
-
-[data-section-scroll-stop] {
-  scroll-snap-align: start;
-}
-
-[data-section-rebound] {
-  translate: 0 var(--section-rebound-y, 0);
 }

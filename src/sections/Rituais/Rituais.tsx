@@ -17,7 +17,7 @@ export function Rituais() {
           <span key={step} id={step} className={styles.anchor} />
         ))}
       </div>
-      <div className={styles.sticky} data-section-drag data-animate-phase={animate}>
+      <div className={styles.sticky} data-animate-phase={animate}>
         <div className={styles.bg} style={{ opacity: (0.28 + 0.42 * illumination).toFixed(3) }} />
         <h2 id="rituais-titulo" className={styles.title} data-reveal="lines">
           Cada fase pede <em>um ritual.</em>

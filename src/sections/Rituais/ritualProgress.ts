@@ -1,67 +1,46 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { fases } from '../../data/fases';
-import type { Progress, SectionAdapter } from '../../hooks/sectionRegistry';
-import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 
 export const ritualSteps = ['ritual-nova', 'ritual-crescente', 'ritual-cheia', 'ritual-minguante'] as const;
 const lastPhase = fases.length - 1;
 
-function resolveProgressAnchor(anchor: string): Progress | undefined {
-  const step = ritualSteps.find((id) => id === anchor);
-  if (step) {
-    return { kind: 'steps', step };
-  }
-  return undefined;
-}
-
 export function useRitualPhase() {
-  const [{ activeIndex, animate }, setPhase] = useState({ activeIndex: 0, animate: false });
-  const select = useCallback((step: string, animate: boolean) => {
-    const index = ritualSteps.findIndex((id) => id === step);
-    if (index >= 0) {
-      setPhase({ activeIndex: index, animate });
-    }
-  }, []);
-
-  const adapter = useMemo<SectionAdapter>(() => ({
-    id: 'rituais',
-    progress: { kind: 'steps', ids: ritualSteps },
-    resolveProgressAnchor,
-    onProgress({ progress, phase, reducedMotion }) {
-      select(progress.step, phase === 'commit' && !reducedMotion);
-    },
-  }), [select]);
-  const { controller } = useSectionAdapter(adapter);
+  const [turn, setTurn] = useState(0);
+  const [animate, setAnimate] = useState(false);
+  const selecting = useRef(false);
 
   useEffect(() => {
-    if (controller) {
-      return;
-    }
-    function syncAnchor() {
-      select(location.hash.slice(1), false);
-    }
-    syncAnchor();
-    window.addEventListener('hashchange', syncAnchor);
-    return () => window.removeEventListener('hashchange', syncAnchor);
-  }, [controller, select]);
+    const section = document.getElementById('rituais');
+    if (!section) {return;}
+    const update = () => {
+      const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+      const fraction = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
+      setTurn(fraction);
+      if (!selecting.current) {setAnimate(false);}
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   function selectLocal(index: number) {
+    const section = document.getElementById('rituais');
     const step = ritualSteps[index];
-    if (!step) {
-      return;
-    }
-    const hash = '#' + step;
-    if (controller) {
-      controller.setProgress('rituais', { kind: 'steps', step }, { hash });
-      return;
-    }
-    select(step, true);
-    if (location.hash !== hash) {
-      history.pushState(null, '', hash);
-    }
+    if (!section || !step) {return;}
+    const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+    const top = section.getBoundingClientRect().top + window.scrollY + distance * index / lastPhase;
+    selecting.current = true;
+    setAnimate(true);
+    history.pushState(null, '', '#' + step);
+    void import('../../hooks/startMotion').then(({ getLenis }) => {
+      const lenis = getLenis();
+      if (lenis) {lenis.scrollTo(top, { duration: 1 });}
+      else {window.scrollTo({ top, behavior: 'smooth' });}
+    });
+    window.setTimeout(() => { selecting.current = false; }, 1100);
   }
 
-  const turn = activeIndex / lastPhase;
+  const activeIndex = Math.min(lastPhase, Math.round(turn * lastPhase));
   const illumination = 0.5 - 0.5 * Math.cos((turn * 0.75 + 0.012) * Math.PI * 2);
   return { activeIndex, animate, selectLocal, turn, illumination };
 }

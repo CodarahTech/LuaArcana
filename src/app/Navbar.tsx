@@ -2,8 +2,6 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import logoHorizontalClara from '../../assets/logo/logo-horizontal-clara.svg';
 import { getAmbient } from './audio';
-import { SECTION_SCROLL_ENABLED } from '../hooks/sectionScrollConfig';
-import { getSectionScroll } from '../hooks/sectionScrollAccess';
 import styles from './Navbar.module.scss';
 
 const links = [
@@ -70,7 +68,7 @@ async function scrollToSection(target: HTMLElement, header: HTMLElement): Promis
     return;
   }
   if (sectionRestingPosition !== null) {
-    lenis.scrollTo(sectionRestingPosition, { duration: 1.2, lock: true });
+    lenis.scrollTo(sectionRestingPosition, { duration: 1.2 });
     return;
   }
 
@@ -79,7 +77,7 @@ async function scrollToSection(target: HTMLElement, header: HTMLElement): Promis
     scrollPadding = 0;
   }
   const offset = scrollPadding - header.getBoundingClientRect().bottom - NAVBAR_GAP;
-  lenis.scrollTo(target, { offset, duration: 1.2, lock: true });
+  lenis.scrollTo(target, { offset, duration: 1.2 });
 }
 
 function useDrawer(toggle: React.RefObject<HTMLButtonElement | null>) {
@@ -166,9 +164,6 @@ function useHistoryNavigation(
   setOpen: (open: boolean) => void,
 ) {
   useEffect(() => {
-    if (SECTION_SCROLL_ENABLED) {
-      return;
-    }
     const previousRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = 'manual';
     let initialFrame = 0;
@@ -221,9 +216,6 @@ export function Navbar() {
     event.stopPropagation();
     if (open) {
       flushSync(() => setOpen(false));
-    }
-    if (getSectionScroll()?.navigate(hash)) {
-      return;
     }
     target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
