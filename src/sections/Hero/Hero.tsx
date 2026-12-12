@@ -80,16 +80,21 @@ export function Hero() {
           <p data-hero-eyebrow className={styles.eyebrow}>
             {moonLabel}
           </p>
-          <h1 id="hero-titulo" data-hero-title className={styles.title} aria-label="Lua Arcana">
+          <h1
+            id="hero-titulo"
+            data-hero-title
+            className={styles.title}
+            aria-label="Lua Arcana · Incensos e incensários"
+          >
             <span className={styles.word}>Lua</span>
             <span className={styles.gap} aria-hidden="true">
               {' '}
             </span>
             <span className={styles.word}>Arcana</span>
+            <span data-hero-sub className={styles.sub}>
+              Incensos e incensários
+            </span>
           </h1>
-          <p data-hero-sub className={styles.sub}>
-            Incensos e incensários
-          </p>
           <p data-hero-phrase className={styles.phrase}>
             <em>Acenda uma intenção.</em>
           </p>

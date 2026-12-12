@@ -36,7 +36,7 @@ function CtaFooter() {
         <p>
           <em>Feito sob a luz da lua.</em>
         </p>
-        <p>© {new Date().getFullYear()} Lua Arcana · Incensos e Incensários</p>
+        <p>© {new Date().getFullYear()} Lua Arcana · Loja no Via Verde Shopping, Rio Branco (AC)</p>
       </div>
     </footer>
   );
