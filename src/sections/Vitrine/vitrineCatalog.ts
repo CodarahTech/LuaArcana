@@ -21,8 +21,7 @@ export interface ProdutoVitrine {
 export interface ColecaoVitrine {
   readonly id: string;
   readonly rotulo: string;
-  readonly marcaDagua: string;
-  readonly primeiroIndice: number;
+  readonly itens: readonly ProdutoVitrine[];
 }
 
 export interface VitrineProps {
@@ -60,75 +59,27 @@ export function resolveFotos(): Record<string, FotoCatalogo> {
 
 export const defaultFotos = resolveFotos();
 
-export function organizarItensPorColecao(
-  itens: readonly ProdutoVitrine[],
-): readonly ProdutoVitrine[] {
-  const agrupados: ProdutoVitrine[] = [];
-  for (const colecao of ORDEM_COLECOES) {
-    for (const item of itens) {
-      if (item.colecao === colecao) {
-        agrupados.push(item);
-      }
-    }
-  }
-  for (const item of itens) {
-    if (!ORDEM_COLECOES.includes(item.colecao)) {
-      agrupados.push(item);
-    }
-  }
-  return agrupados;
-}
-
-function buildWatermark(colecao: string): string {
-  if (colecao === COLECAO_LUA_ARCANA) {
-    return 'Lua Arcana';
-  }
-  if (colecao === COLECAO_ARTESANAIS) {
-    return 'Artesanais';
-  }
-  return colecao;
-}
-
-export function obterMarcaDagua(colecao: string): string {
-  return buildWatermark(colecao);
-}
-
 export function listarColecoes(itens: readonly ProdutoVitrine[]): readonly ColecaoVitrine[] {
-  const vistas = new Set<string>();
-  const lista: ColecaoVitrine[] = [];
-
-  for (let i = 0; i < itens.length; i += 1) {
-    const item = itens[i];
-    if (!item || vistas.has(item.colecao)) {
-      continue;
+  const grupos = new Map<string, ProdutoVitrine[]>(ORDEM_COLECOES.map((nome) => [nome, []]));
+  for (const item of itens) {
+    const grupo = grupos.get(item.colecao);
+    if (grupo) {
+      grupo.push(item);
+    } else {
+      grupos.set(item.colecao, [item]);
     }
-    vistas.add(item.colecao);
-    lista.push({
-      id: item.colecao,
-      rotulo: `${item.colecao} · ${item.preco}`,
-      marcaDagua: buildWatermark(item.colecao),
-      primeiroIndice: i,
-    });
   }
 
-  return lista;
+  const colecoes: ColecaoVitrine[] = [];
+  for (const [id, grupo] of grupos) {
+    const primeiro = grupo[0];
+    if (primeiro) {
+      colecoes.push({ id, rotulo: `${id} · ${primeiro.preco}`, itens: grupo });
+    }
+  }
+  return colecoes;
 }
 
 export function vitrineAnchorId(slug: string): string {
   return `vitrine-produto-${slug}`;
-}
-
-export function scrollToVitrineAnchor(anchorTrigger: HTMLAnchorElement | null, slug: string): void {
-  const id = vitrineAnchorId(slug);
-  if (document.documentElement.classList.contains('lenis') && anchorTrigger) {
-    anchorTrigger.href = `#${id}`;
-    anchorTrigger.click();
-    return;
-  }
-
-  const target = document.getElementById(id);
-  if (target && typeof window.scrollTo === 'function') {
-    const top = target.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top, behavior: 'auto' });
-  }
 }

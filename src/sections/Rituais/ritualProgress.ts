@@ -1,97 +1,46 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { phasePath } from '../../components/MoonPhase/moonPhasePath';
+import { useEffect, useRef, useState } from 'react';
+import { fases } from '../../data/fases';
 
-const LAST_PHASE = 3;
-export const INITIAL_MOON_PHASE = 0.012;
+export const ritualSteps = ['ritual-nova', 'ritual-crescente', 'ritual-cheia', 'ritual-minguante'] as const;
+const lastPhase = fases.length - 1;
 
-interface RitualProgress {
-  readonly root: HTMLElement;
-  readonly ring: HTMLDivElement | null;
-  readonly moonPath: SVGPathElement | null;
-  readonly light: HTMLDivElement | null;
-  readonly bar: HTMLElement | null;
-  readonly onPhaseChange: (index: number) => void;
-}
+export function useRitualPhase() {
+  const [turn, setTurn] = useState(0);
+  const [animate, setAnimate] = useState(false);
+  const selecting = useRef(false);
 
-export function phaseAt(progress: number) {
-  return Math.min(LAST_PHASE, Math.max(0, Math.round(progress * LAST_PHASE)));
-}
+  useEffect(() => {
+    const section = document.getElementById('rituais');
+    if (!section) {return;}
+    const update = () => {
+      const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+      const fraction = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
+      setTurn(fraction);
+      if (!selecting.current) {setAnimate(false);}
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
-function updateAttribute(el: SVGPathElement | null, path: string) {
-  if (el && el.getAttribute('d') !== path) {
-    el.setAttribute('d', path);
-  }
-}
-
-function updateStyle(el: HTMLElement | null, property: 'opacity' | 'transform', value: string) {
-  if (el && el.style[property] !== value) {
-    el.style[property] = value;
-  }
-}
-
-export function bindRitualProgress({
-  root,
-  ring,
-  moonPath,
-  light,
-  bar,
-  onPhaseChange,
-}: RitualProgress) {
-  gsap.registerPlugin(ScrollTrigger);
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let previousIndex = 0;
-  let previousVisual: number | undefined;
-
-  function update({ progress }: { progress: number }) {
-    const index = phaseAt(progress);
-    let visual = progress;
-    if (motion.matches) {
-      visual = index / LAST_PHASE;
-    }
-
-    if (visual !== previousVisual) {
-      const phase = visual * 0.75 + INITIAL_MOON_PHASE;
-      const illumination = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
-      updateAttribute(moonPath, phasePath(150, 150, 118, phase));
-      updateStyle(ring, 'transform', 'rotate(' + (-visual * 270).toFixed(3) + 'deg)');
-      updateStyle(light, 'opacity', (0.28 + 0.42 * illumination).toFixed(3));
-      updateStyle(bar, 'transform', 'scaleX(' + visual.toFixed(4) + ')');
-      previousVisual = visual;
-    }
-
-    if (index !== previousIndex) {
-      previousIndex = index;
-      onPhaseChange(index);
-    }
+  function selectLocal(index: number) {
+    const section = document.getElementById('rituais');
+    const step = ritualSteps[index];
+    if (!section || !step) {return;}
+    const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+    const top = section.getBoundingClientRect().top + window.scrollY + distance * index / lastPhase;
+    selecting.current = true;
+    setAnimate(true);
+    history.pushState(null, '', '#' + step);
+    void import('../../hooks/startMotion').then(({ getLenis }) => {
+      const lenis = getLenis();
+      if (lenis) {lenis.scrollTo(top, { duration: 1 });}
+      else {window.scrollTo({ top, behavior: 'smooth' });}
+    });
+    window.setTimeout(() => { selecting.current = false; }, 1100);
   }
 
-  function syncAnchors() {
-    const scrollPadding = Number.parseFloat(
-      getComputedStyle(document.documentElement).scrollPaddingTop,
-    );
-    root.style.setProperty('--ritual-anchor-offset', (scrollPadding || 0) + 'px');
-  }
-
-  const trigger = ScrollTrigger.create({
-    trigger: root,
-    start: 'top top',
-    end: 'bottom bottom',
-    onUpdate: update,
-    onRefresh(self) {
-      syncAnchors();
-      update(self);
-    },
-  });
-  function onMotionChange() {
-    previousVisual = undefined;
-    update(trigger);
-  }
-  motion.addEventListener('change', onMotionChange);
-  syncAnchors();
-  update(trigger);
-  return () => {
-    motion.removeEventListener('change', onMotionChange);
-    trigger.kill();
-  };
+  const activeIndex = Math.min(lastPhase, Math.round(turn * lastPhase));
+  const illumination = 0.5 - 0.5 * Math.cos((turn * 0.75 + 0.012) * Math.PI * 2);
+  return { activeIndex, animate, selectLocal, turn, illumination };
 }

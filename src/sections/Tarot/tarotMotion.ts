@@ -3,123 +3,81 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   buildStageLayout,
   cardHomeTransform,
-  isMobileViewport,
   type CardSlotLayout,
   type DrawAnimationOptions,
   type StageNodes,
 } from './tarotLayout';
-import { runFullDraw, runReducedDraw } from './tarotTimelines';
+import { runReducedDraw } from './tarotSelection';
+import { runFullDraw } from './tarotTimelines';
+import styles from './Tarot.module.scss';
 
 export interface TarotMotionController {
   readonly draw: (options: DrawAnimationOptions) => boolean;
   readonly destroy: () => void;
 }
 
-function startIdleTweens(
-  nodes: StageNodes,
-  idleTweens: gsap.core.Tween[],
-  reduced: boolean,
-  isPaused: () => boolean,
-) {
-  if (reduced || idleTweens.length > 0 || isPaused() || document.hidden) {
-    return;
-  }
+function placeFloatingCards(nodes: StageNodes, layout: readonly CardSlotLayout[]) {
   nodes.cards.forEach((card, index) => {
-    const inner = nodes.inners[index];
-    if (!inner) {
-      return;
-    }
-    let spinDir = '-=360';
-    if (index % 2 === 1) {
-      spinDir = '+=360';
-    }
-    idleTweens.push(
-      gsap.to(inner, { rotationY: spinDir, duration: 26 + index * 2, ease: 'none', repeat: -1 }),
-      gsap.to(card, {
-        y: `+=${18 + (index % 3) * 8}`,
-        rotationX: 8,
-        duration: 3 + (index % 4) * 0.6,
-        yoyo: true,
-        repeat: -1,
-        ease: 'sine.inOut',
-      }),
-    );
+    const home = cardHomeTransform(layout, index);
+    // Project the old depth lanes once so idle cards keep the same layout in 2D.
+    const scale = 1400 / (1400 - home.z);
+    gsap.set(card, {
+      x: home.x * scale,
+      y: home.y * scale,
+      z: 0,
+      rotationZ: home.rotationZ,
+      scale,
+      zIndex: home.z + 1000,
+      force3D: false,
+    });
   });
 }
 
-function bindStageListeners(
-  nodes: StageNodes,
-  layout: readonly CardSlotLayout[],
-  reduced: boolean,
-  getFlags: () => { busy: boolean; drawn: boolean; activeInView: boolean },
-  onResumeIdle: () => void,
-  onPauseIdle: () => void,
-): () => void {
-  const rx = gsap.quickTo(nodes.stage, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-  const ry = gsap.quickTo(nodes.stage, 'rotationY', { duration: 1.2, ease: 'power3.out' });
+function restoreDrawLayout(nodes: StageNodes, layout: readonly CardSlotLayout[]) {
+  delete nodes.stage.dataset.tarotFlat;
+  nodes.cards.forEach((card, index) => {
+    gsap.set(card, { ...cardHomeTransform(layout, index), zIndex: 'auto', force3D: 'auto' });
+  });
+}
 
-  function onPointerMove(event: PointerEvent) {
-    const flags = getFlags();
-    if (reduced || isMobileViewport() || flags.busy || flags.drawn) {
-      return;
-    }
-    const nx = event.clientX / window.innerWidth - 0.5;
-    const ny = event.clientY / window.innerHeight - 0.5;
-    ry(nx * 14);
-    rx(-ny * 10);
+function freezeFloatingFaces(stage: HTMLElement) {
+  if (!stage.hasAttribute('data-tarot-idle')) {
+    return [];
   }
-  function onResize() {
-    const flags = getFlags();
-    if (flags.drawn || flags.busy) {
-      return;
+  const faces = [...stage.querySelectorAll<HTMLElement>(`.${styles.face}:not(.${styles['face-front']})`)];
+  const transforms = faces.map((face) => getComputedStyle(face).transform);
+  return faces.filter((face, index) => {
+    const transform = transforms[index];
+    if (!transform || transform === 'none') {
+      return false;
     }
-    nodes.cards.forEach((card, index) => {
-      const home = cardHomeTransform(layout, index);
-      gsap.set(card, { x: home.x, y: home.y });
-    });
-  }
-  function onVisibilityChange() {
-    if (document.hidden) {
-      onPauseIdle();
-      return;
-    }
-    const flags = getFlags();
-    if (flags.activeInView && !flags.busy && !flags.drawn) {
-      onResumeIdle();
-    }
-  }
-
-  nodes.root.addEventListener('pointermove', onPointerMove);
-  window.addEventListener('resize', onResize);
-  document.addEventListener('visibilitychange', onVisibilityChange);
-  return () => {
-    nodes.root.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('resize', onResize);
-    document.removeEventListener('visibilitychange', onVisibilityChange);
-  };
+    face.style.transform = transform;
+    return true;
+  });
 }
 
 function initStageContext(
   nodes: StageNodes,
   layout: readonly CardSlotLayout[],
   reduced: boolean,
-  onViewChange: (active: boolean) => void,
+  restored: boolean,
 ) {
   let entranceTween: gsap.core.Tween | null = null;
+  function onVisibilityChange(active: boolean) {
+    nodes.stage.toggleAttribute(
+      'data-tarot-idle',
+      active && !reduced && nodes.stage.hasAttribute('data-tarot-flat'),
+    );
+  }
   const context = gsap.context(() => {
-    nodes.cards.forEach((card, index) => {
-      const home = cardHomeTransform(layout, index);
-      gsap.set(card, { x: home.x, y: home.y, z: home.z, rotationZ: home.rotationZ });
-      const inner = nodes.inners[index];
-      const slot = layout[index];
-      if (inner && slot) {
-        gsap.set(inner, { rotationY: slot.ry });
-      }
-    });
     gsap.set(nodes.reveal, { autoAlpha: 0 });
+    if (restored) {
+      return;
+    }
+    nodes.stage.dataset.tarotFlat = '';
+    placeFloatingCards(nodes, layout);
     if (!reduced) {
       entranceTween = gsap.from(nodes.cards, {
-        z: -1600,
         opacity: 0,
         duration: 2,
         ease: 'expo.out',
@@ -131,50 +89,30 @@ function initStageContext(
       trigger: nodes.root,
       start: 'top bottom',
       end: 'bottom top',
-      onToggle: (self) => onViewChange(self.isActive),
+      onToggle: (self) => onVisibilityChange(self.isActive),
+      onRefresh: (self) => onVisibilityChange(self.isActive),
     });
   }, nodes.root);
   return { context, getEntrance: () => entranceTween };
 }
 
-export function createTarotMotion(nodes: StageNodes, reduced: boolean): TarotMotionController {
+export function createTarotMotion(
+  nodes: StageNodes,
+  reduced: boolean,
+  restored = false,
+): TarotMotionController {
   gsap.registerPlugin(ScrollTrigger);
   const layout = buildStageLayout(nodes.cards.length);
-  const idleTweens: gsap.core.Tween[] = [];
   let busy = false;
-  let drawn = false;
-  let activeInView = false;
   let activeDraw: gsap.core.Timeline | null = null;
-
-  const stopIdle = () => {
-    idleTweens.forEach((tween) => tween.kill());
-    idleTweens.length = 0;
-  };
-  const resumeIdle = () => {
-    startIdleTweens(nodes, idleTweens, reduced, () => busy || drawn);
-    idleTweens.forEach((tween) => tween.resume());
-  };
-  const pauseIdle = () => {
-    idleTweens.forEach((tween) => tween.pause());
-  };
-
-  const { context, getEntrance } = initStageContext(nodes, layout, reduced, (active) => {
-    activeInView = active;
-    if (active && !document.hidden) {
-      resumeIdle();
-    } else {
-      pauseIdle();
+  let frozenFaces: HTMLElement[] = [];
+  const { context, getEntrance } = initStageContext(nodes, layout, reduced, restored);
+  function onResize() {
+    if (nodes.stage.hasAttribute('data-tarot-flat')) {
+      placeFloatingCards(nodes, layout);
     }
-  });
-
-  const unbindListeners = bindStageListeners(
-    nodes,
-    layout,
-    reduced,
-    () => ({ busy, drawn, activeInView }),
-    resumeIdle,
-    pauseIdle,
-  );
+  }
+  window.addEventListener('resize', onResize);
 
   return {
     draw(options) {
@@ -182,26 +120,39 @@ export function createTarotMotion(nodes: StageNodes, reduced: boolean): TarotMot
         return false;
       }
       busy = true;
-      stopIdle();
+      frozenFaces = freezeFloatingFaces(nodes.stage);
+      delete nodes.stage.dataset.tarotIdle;
       const entrance = getEntrance();
       entrance?.scrollTrigger?.kill(false, true);
       entrance?.kill();
+      if (nodes.stage.hasAttribute('data-tarot-flat')) {
+        restoreDrawLayout(nodes, layout);
+      }
       const finish = () => {
         busy = false;
-        drawn = true;
       };
       if (reduced) {
         activeDraw = runReducedDraw(nodes, options, finish);
         return true;
       }
       activeDraw = runFullDraw(nodes, layout, options, finish);
+      if (frozenFaces.length) {
+        activeDraw.to(frozenFaces, {
+          transform: 'none',
+          duration: 0.1,
+          ease: 'sine.inOut',
+          clearProps: 'transform',
+        }, 'gather');
+      }
       return true;
     },
     destroy() {
       activeDraw?.kill();
       activeDraw = null;
-      stopIdle();
-      unbindListeners();
+      frozenFaces.forEach((face) => face.style.removeProperty('transform'));
+      delete nodes.stage.dataset.tarotIdle;
+      delete nodes.stage.dataset.tarotFlat;
+      window.removeEventListener('resize', onResize);
       context.revert();
     },
   };

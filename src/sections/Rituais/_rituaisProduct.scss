@@ -1,0 +1,74 @@
+@use '../../styles/tokens' as *;
+
+.product {
+  min-width: 0;
+}
+
+.suggest {
+  margin: 0 0 0.55rem;
+  color: $sky;
+  font-size: 0.82rem;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #46556b;
+  border-radius: 0.55rem;
+  background: #101825;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $sky;
+  }
+}
+
+.card-art {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: clamp(11rem, 31vh, 18rem);
+  overflow: hidden;
+  place-items: center;
+}
+
+.card-scene,
+.card-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-art:has(canvas) .card-photo {
+  visibility: hidden;
+}
+
+.card-meta {
+  display: grid;
+  gap: 0.22rem;
+  color: $sky;
+  font-size: 0.84rem;
+  line-height: 1.35;
+
+  strong {
+    color: $moon;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+}
+
+.cta {
+  color: $moon;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}

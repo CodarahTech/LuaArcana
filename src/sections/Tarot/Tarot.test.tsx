@@ -24,11 +24,16 @@ function stubMatchMedia(reduced: boolean) {
       dispatchEvent: () => false,
     };
   });
+  Object.defineProperty(Image.prototype, 'decode', {
+    configurable: true,
+    value: vi.fn().mockResolvedValue(undefined),
+  });
 }
 
 afterEach(() => {
   gsap.globalTimeline.timeScale(1);
   cleanup();
+  Reflect.deleteProperty(Image.prototype, 'decode');
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -67,6 +72,7 @@ describe('Tarot', () => {
 
     const floatingCards = container.querySelectorAll('[data-tarot-card]');
     expect(floatingCards).toHaveLength(11);
+    expect(container.querySelectorAll('[data-tarot-front]')).toHaveLength(0);
 
     const drawButton = screen.getByRole('button', { name: /Tirar minha carta/i });
     fireEvent.click(drawButton);
@@ -82,6 +88,7 @@ describe('Tarot', () => {
       { timeout: 4000 },
     );
     const firstName = firstHeading.textContent;
+    expect(container.querySelectorAll('[data-tarot-front]')).toHaveLength(1);
     const firstCard = cartas.find((item) => item.nome === firstName);
     expect(firstCard).toBeDefined();
     expect(screen.getByText(firstCard?.mensagem ?? '')).toBeTruthy();
@@ -123,12 +130,7 @@ describe('Tarot', () => {
 
     const { container } = render(<Tarot />);
     const firstSlot = screen.getByRole('button', { name: /^Tirar carta 1$/i });
-    await waitFor(() => {
-      const imgSrcs = Array.from(container.querySelectorAll('img')).map((img) =>
-        img.getAttribute('src'),
-      );
-      expect(imgSrcs.some((src) => Boolean(src && src.includes('dom/')))).toBe(true);
-    });
+    expect(container.querySelectorAll('[data-tarot-front]')).toHaveLength(0);
 
     fireEvent.click(firstSlot);
 
@@ -141,6 +143,7 @@ describe('Tarot', () => {
       { timeout: 3000 },
     );
     expect(cartas.some((item) => item.nome === heading.textContent)).toBe(true);
+    expect(container.querySelectorAll('[data-tarot-front]')).toHaveLength(1);
   });
 
   it('monta e desmonta em StrictMode sem erros', () => {

@@ -10,8 +10,8 @@ export interface CardSlotLayout {
 
 export interface DrawAnimationOptions {
   readonly chosenSlot: number;
-  readonly isRedraw: boolean;
-  readonly faceReady: Promise<void>;
+  readonly previousSlot: number | null;
+  readonly prepareFace: () => Promise<HTMLImageElement | null>;
   readonly onResult: () => void;
   readonly onComplete: () => void;
 }
@@ -43,15 +43,11 @@ export function buildStageLayout(count = STAGE_CARD_COUNT): readonly CardSlotLay
     if (front) {
       z = 120 + (i % 2) * 120;
     }
-    let flipOffset = 0;
-    if (i % 2 === 1) {
-      flipOffset = 180;
-    }
     slots.push({
       ax: Math.cos(angle) * (0.36 + (i % 2) * 0.08),
       ay: Math.sin(angle),
       z,
-      ry: -40 + seededUnit(i + 1) * 80 + flipOffset,
+      ry: -40 + seededUnit(i + 1) * 80,
       rz: -14 + seededUnit(i + 21) * 28,
     });
   }
@@ -95,7 +91,7 @@ export function resolveRevealTarget(reduced: boolean) {
   let scale = 1.15;
   if (mobile) {
     x = 0;
-    y = -window.innerHeight * 0.21;
+    y = -window.innerHeight * 0.18;
     scale = 0.92;
   }
   if (reduced) {
@@ -106,4 +102,40 @@ export function resolveRevealTarget(reduced: boolean) {
     }
   }
   return { x, y, z, scale };
+}
+
+export interface WheelSlot {
+  readonly angle: number;
+  readonly radius: number;
+  readonly depth: number;
+}
+
+export function buildWheel(layout: readonly CardSlotLayout[]): readonly WheelSlot[] {
+  const order = layout
+    .map((_, index) => index)
+    .sort((a, b) => {
+      return (layout[a]?.z ?? 0) - (layout[b]?.z ?? 0) || a - b;
+    });
+  let radiusRatio = 0.3;
+  if (isMobileViewport()) {
+    radiusRatio = 0.34;
+  }
+  const radius = Math.min(window.innerWidth, window.innerHeight) * radiusRatio;
+  return layout.map((_, index) => ({
+    angle: (index / layout.length) * Math.PI * 2,
+    radius,
+    depth: -440 + order.indexOf(index) * 48,
+  }));
+}
+
+export function wheelPose(slot: WheelSlot, progress: number) {
+  const angle = slot.angle + progress * Math.PI * 2.5;
+  const depthScale = 1 - slot.depth / 1400;
+  const radius = slot.radius * depthScale * (1 - Math.sin(progress * Math.PI) ** 2 * 0.16);
+  return {
+    x: Math.cos(angle) * radius,
+    y: Math.sin(angle) * radius * 0.55,
+    z: slot.depth,
+    rotationZ: (angle * 180) / Math.PI + 90,
+  };
 }

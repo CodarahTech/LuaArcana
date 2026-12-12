@@ -40,6 +40,7 @@ function createGlowTexture(): THREE.CanvasTexture | null {
 }
 
 function addDishToIncense(incense: THREE.Group) {
+  const ashPieces = new THREE.Group();
   const points = DISH_PROFILE.map(([x, y]) => new THREE.Vector2(x, y));
   const ceramic = new THREE.MeshStandardMaterial({
     color: 0x1b2032,
@@ -66,8 +67,10 @@ function addDishToIncense(incense: THREE.Group) {
     const radius = 0.16 + Math.random() * 0.18;
     piece.position.set(Math.cos(angle) * radius, 0.058, Math.sin(angle) * radius);
     piece.rotation.set(Math.PI / 2, 0, Math.random() * Math.PI);
-    incense.add(piece);
+    ashPieces.add(piece);
   }
+  incense.add(ashPieces);
+  return ashPieces;
 }
 
 export interface HeroIncenseAssembly {
@@ -76,12 +79,13 @@ export interface HeroIncenseAssembly {
   readonly emberMat: THREE.ShaderMaterial;
   readonly glow: THREE.Sprite;
   readonly emberLight: THREE.PointLight;
+  readonly ashPieces: THREE.Group;
 }
 
 export function createHeroIncense(uTime: THREE.IUniform<number>): HeroIncenseAssembly {
   const root = new THREE.Group();
   root.position.set(0, -0.98, 0);
-  addDishToIncense(root);
+  const ashPieces = addDishToIncense(root);
 
   const stick = new THREE.Group();
   stick.position.set(0, 0.1, 0);
@@ -151,5 +155,5 @@ export function createHeroIncense(uTime: THREE.IUniform<number>): HeroIncenseAss
   emberLight.position.y = STICK_TOP + 0.1;
   stick.add(emberLight);
 
-  return { root, ember, emberMat, glow, emberLight };
+  return { root, ember, emberMat, glow, emberLight, ashPieces };
 }

@@ -2,12 +2,10 @@
 
 .manifesto {
   position: relative;
-  min-height: 130vh;
-  display: grid;
-  place-items: center;
-  padding: clamp(7rem, 16vh, 10rem) clamp(1.25rem, 4vw, 4rem) 18vh;
+  min-height: 220dvh;
+  padding: var(--section-content-inset) clamp(1.25rem, 4vw, 4rem) clamp(1.25rem, 5vh, 4rem);
   background: radial-gradient(70% 50% at 50% 50%, rgb(18 24 49 / 90%), transparent 70%), $night;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .ash {
@@ -19,7 +17,12 @@
 }
 
 .inner {
-  position: relative;
+  position: sticky;
+  top: 0;
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  margin-inline: auto;
   max-width: 1180px;
   text-align: center;
 }
@@ -51,8 +54,8 @@
   }
 }
 
-.word {
-  will-change: opacity;
+@media (prefers-reduced-motion: reduce) {
+  .word { opacity: 1 !important; }
 }
 
 .stats {

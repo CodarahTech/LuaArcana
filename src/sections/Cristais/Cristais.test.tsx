@@ -1,11 +1,24 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { cristais, incensoDoCristal } from '../../data/cristais';
+import { createSectionStore, SECTION_STATE_KEY } from '../../hooks/sectionScrollStore';
 import { Cristais } from './Cristais';
 
+const mockSectionAdapter = vi.hoisted(() => vi.fn());
+
+vi.mock('../../hooks/useSectionAdapter', () => ({ useSectionAdapter: mockSectionAdapter }));
 vi.mock('../../hooks/useThreeHost', () => ({ useThreeHost: vi.fn() }));
 vi.mock('./useCrystalPreload', () => ({ useCrystalPreload: vi.fn() }));
 vi.mock('./caveAtmosphere', () => ({ bindCaveAtmosphere: vi.fn() }));
+
+beforeEach(() => {
+  window.sessionStorage.removeItem(SECTION_STATE_KEY);
+  mockSectionAdapter.mockReturnValue({
+    controller: { store: createSectionStore() },
+    mounted: true,
+    visible: true,
+  });
+});
 
 afterEach(cleanup);
 

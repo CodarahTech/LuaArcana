@@ -182,7 +182,12 @@ function initMagnetic(scope: Document | HTMLElement): () => void {
 
 export function startMotion(root: HTMLElement) {
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  const lenis = new Lenis({ autoRaf: false, lerp: 0.085, wheelMultiplier: 0.9, anchors: true });
+  const lenis = new Lenis({
+    autoRaf: false,
+    lerp: 0.085,
+    wheelMultiplier: 0.9,
+    anchors: true,
+  });
   activeLenis = lenis;
   const tick = (seconds: number) => lenis.raf(seconds * 1000);
   const update = () => ScrollTrigger.update();

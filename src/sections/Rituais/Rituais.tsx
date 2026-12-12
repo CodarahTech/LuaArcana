@@ -1,53 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
 import { fases } from '../../data/fases';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
-import { PhaseMoonDisk, PhasePanel, RitualTimeline, SuggestedIncenseList } from './RituaisParts';
-import { bindRitualProgress } from './ritualProgress';
+import { PhasePanel, RitualTimeline, SuggestedIncenseList } from './RituaisParts';
+import { PhaseMoonDisk } from './PhaseMoonDisk';
+import { ritualSteps, useRitualPhase } from './ritualProgress';
 import styles from './Rituais.module.scss';
 
 const LIT_MOON_INDICES = [2, 5, 6, 9] as const;
 
 export function Rituais() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const rootRef = useRef<HTMLElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const phasePathRef = useRef<SVGPathElement>(null);
-  const lightRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (root) {
-      return bindRitualProgress({
-        root,
-        ring: ringRef.current,
-        moonPath: phasePathRef.current,
-        light: lightRef.current,
-        bar: barRef.current,
-        onPhaseChange: setActiveIndex,
-      });
-    }
-  }, []);
+  const { activeIndex, animate, selectLocal, turn, illumination } = useRitualPhase();
 
   return (
-    <section id="rituais" ref={rootRef} className={styles.rituais} aria-labelledby="rituais-titulo">
+    <section id="rituais" className={styles.rituais} data-full-bleed aria-labelledby="rituais-titulo">
       <div className={styles.anchors} aria-hidden="true">
-        {fases.map((fase, index) => (
-          <span
-            key={fase.id}
-            id={'ritual-' + fase.id}
-            className={styles.anchor}
-            style={{
-              top:
-                'calc(' +
-                (index * 100) / (fases.length - 1) +
-                '% + var(--ritual-anchor-offset, 0px))',
-            }}
-          />
+        {ritualSteps.map((step) => (
+          <span key={step} id={step} className={styles.anchor} />
         ))}
       </div>
-      <div className={styles.sticky}>
-        <div ref={lightRef} className={styles.bg} />
+      <div className={styles.sticky} data-animate-phase={animate}>
+        <div className={styles.bg} style={{ opacity: (0.28 + 0.42 * illumination).toFixed(3) }} />
         <h2 id="rituais-titulo" className={styles.title} data-reveal="lines">
           Cada fase pede <em>um ritual.</em>
         </h2>
@@ -58,14 +29,14 @@ export function Rituais() {
             ))}
           </div>
           <div className={styles.moon}>
-            <div ref={ringRef} className={styles.ring}>
+            <div className={styles.ring} style={{ transform: `rotate(${-turn * 270}deg)` }}>
               <OrganicMoonRing activeMoon={LIT_MOON_INDICES[activeIndex] ?? 2} />
             </div>
-            <PhaseMoonDisk phasePathRef={phasePathRef} />
+            <PhaseMoonDisk frame={activeIndex * 2} animate={animate} />
           </div>
           <SuggestedIncenseList fases={fases} activeIndex={activeIndex} />
         </div>
-        <RitualTimeline fases={fases} activeIndex={activeIndex} barRef={barRef} />
+        <RitualTimeline fases={fases} activeIndex={activeIndex} turn={turn} select={selectLocal} />
       </div>
     </section>
   );

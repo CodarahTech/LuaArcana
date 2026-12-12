@@ -9,7 +9,6 @@ export const profiles = {
 export function initialTier({
   reducedMotion,
   saveData,
-  memory,
   override,
 }: {
   reducedMotion: boolean;
@@ -17,7 +16,7 @@ export function initialTier({
   memory?: number;
   override?: Tier;
 }): Tier {
-  if (reducedMotion || saveData || (memory !== undefined && memory <= 2)) {
+  if (reducedMotion || saveData) {
     return 'estatico';
   }
   return override ?? 'moderado';
@@ -35,9 +34,6 @@ export function frameTier(
   }
   if (tier === 'moderado' && durations.length > 0) {
     const elapsed = durations.reduce((sum, frame) => sum + frame, 0);
-    if (elapsed >= 3000 && (durations.length * 1000) / elapsed < 30) {
-      return 'estatico';
-    }
     if (canPromote && elapsed >= 5000 && percentile95(durations) < 18) {
       return 'alto';
     }

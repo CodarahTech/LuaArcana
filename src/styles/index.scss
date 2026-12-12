@@ -23,8 +23,15 @@ a {
 }
 
 html {
+  --section-content-inset: 6.5rem;
+
   scroll-padding-top: 6.5rem;
 }
+
+main > section:not([data-full-bleed]) {
+  padding-block-start: var(--section-content-inset);
+}
+
 
 .hero {
   position: relative;

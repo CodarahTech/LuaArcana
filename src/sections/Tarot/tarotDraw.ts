@@ -2,16 +2,10 @@ import type { Dispatch, RefObject, SetStateAction } from 'react';
 import { getAmbient } from '../../app/audio';
 import { cartas, type CartaTarot } from '../../data/cartas.ts';
 import type { Tier } from '../../three/tiers';
-import {
-  STAGE_CARD_COUNT,
-  getInitialStageCards,
-  pickRandomCardIndex,
-  prepareCardFace,
-} from './tarotData';
+import { STAGE_CARD_COUNT, pickRandomCardIndex, prepareCardFace } from './tarotData';
 import type { TarotMotionController } from './tarotMotion';
 
 export interface TarotDeckState {
-  readonly stageCards: readonly CartaTarot[];
   readonly drawnCard: CartaTarot | null;
   readonly chosenSlot: number | null;
   readonly revealed: boolean;
@@ -20,7 +14,6 @@ export interface TarotDeckState {
 
 export function createInitialDeckState(): TarotDeckState {
   return {
-    stageCards: getInitialStageCards(),
     drawnCard: null,
     chosenSlot: null,
     revealed: false,
@@ -66,6 +59,7 @@ function focusCardHeading(
   moveFocus: boolean,
   root: HTMLElement | null,
   heading: HTMLHeadingElement | null,
+  signal: AbortSignal,
 ) {
   const shouldMove =
     moveFocus &&
@@ -74,7 +68,9 @@ function focusCardHeading(
     return;
   }
   window.requestAnimationFrame(() => {
-    heading?.focus({ preventScroll: true });
+    if (!signal.aborted) {
+      heading?.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -86,6 +82,8 @@ export interface DrawRequest {
   readonly lastIndexRef: { current: number | undefined };
   readonly state: TarotDeckState;
   readonly setState: Dispatch<SetStateAction<TarotDeckState>>;
+  readonly signal: AbortSignal;
+  readonly onConfirm: (result: TarotDeckState) => void;
 }
 
 export function performTarotDraw(req: DrawRequest) {
@@ -93,12 +91,6 @@ export function performTarotDraw(req: DrawRequest) {
     return;
   }
   const moveFocus = Boolean(req.root && req.root.contains(document.activeElement));
-  const nextIndex = pickRandomCardIndex(req.lastIndexRef.current);
-  const nextCard = cartas[nextIndex];
-  if (!nextCard) {
-    return;
-  }
-  req.lastIndexRef.current = nextIndex;
   let targetSlot = Math.floor(Math.random() * STAGE_CARD_COUNT);
   if (req.clickedSlot !== undefined) {
     targetSlot = req.clickedSlot;
@@ -108,38 +100,37 @@ export function performTarotDraw(req: DrawRequest) {
     ambient.chime(220);
   }
 
-  const isRedraw = req.state.revealed;
-  req.setState((prev) => ({
-    ...prev,
-    busy: true,
-    revealed: false,
-    chosenSlot: null,
-    stageCards: prev.stageCards.map((card, index) => {
-      if (index === targetSlot) {
-        return nextCard;
-      }
-      return card;
-    }),
-  }));
-
+  let nextIndex: number | undefined;
+  let nextCard: CartaTarot | undefined;
   const started = req.controller.draw({
     chosenSlot: targetSlot,
-    isRedraw,
-    faceReady: prepareCardFace(nextCard.id),
+    previousSlot: req.state.chosenSlot,
+    prepareFace: async () => {
+      nextIndex = pickRandomCardIndex(req.lastIndexRef.current);
+      nextCard = cartas[nextIndex];
+      if (nextCard) {
+        return prepareCardFace(nextCard.id, req.signal);
+      }
+      return null;
+    },
     onResult: () => {
-      req.setState((prev) => ({
-        ...prev,
-        drawnCard: nextCard,
+      req.lastIndexRef.current = nextIndex;
+      const drawnCard = nextCard ?? null;
+      const result = {
+        drawnCard,
         chosenSlot: targetSlot,
         revealed: true,
-      }));
+        busy: false,
+      };
+      req.onConfirm(result);
+      req.setState({ ...result, busy: true });
     },
     onComplete: () => {
       req.setState((prev) => ({ ...prev, busy: false }));
-      focusCardHeading(moveFocus, req.root, req.headingRef.current);
+      focusCardHeading(moveFocus, req.root, req.headingRef.current, req.signal);
     },
   });
-  if (!started) {
-    req.setState((prev) => ({ ...prev, busy: false }));
+  if (started) {
+    req.setState((prev) => ({ ...prev, busy: true, revealed: false }));
   }
 }

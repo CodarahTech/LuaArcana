@@ -1,16 +1,32 @@
 import { useState } from 'react';
 import { cristais } from '../../data/cristais';
+import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import { CrystalCave } from './CrystalCave';
 import { CrystalTable } from './CrystalTable';
 import { CrystalDetails } from './CrystalDetails';
 import { CrystalPairings } from './CrystalPairings';
 import styles from './Cristais.module.scss';
 
+const adapter = { id: 'cristais' };
+
 export function Cristais() {
-  const [selected, select] = useState(1);
+  const { controller, mounted } = useSectionAdapter(adapter);
+  const [selection, setSelection] = useState<{ owner: typeof controller; id: number }>();
+  let selected = controller?.store.read('cristais')?.selection ?? 1;
+  if (selection && selection.owner === controller) {
+    selected = selection.id;
+  }
+  if (!cristais.some(({ n }) => n === selected)) {
+    selected = 1;
+  }
   const crystal = cristais.find(({ n }) => n === selected);
   if (!crystal) {
     return null;
+  }
+
+  function select(id: number) {
+    controller?.store.save('cristais', { selection: id });
+    setSelection({ owner: controller, id });
   }
 
   return (
@@ -26,7 +42,7 @@ export function Cristais() {
         </header>
         <div className={styles.layout}>
           <CrystalTable selected={selected} select={select} />
-          <CrystalDetails crystal={crystal} />
+          <CrystalDetails crystal={crystal} mounted={mounted} />
         </div>
         <CrystalPairings />
       </CrystalCave>

@@ -6,21 +6,6 @@ export type ProdutoTarot = (typeof catalogo)[number];
 
 export const STAGE_CARD_COUNT = 11;
 
-// 11 arcanos maiores para hidratação determinística.
-const INITIAL_STAGE_IDS = [
-  '00-o-louco',
-  '01-o-mago',
-  '02-a-sacerdotisa',
-  '06-os-enamorados',
-  '09-o-eremita',
-  '10-a-roda-da-fortuna',
-  '14-a-temperanca',
-  '17-a-estrela',
-  '18-a-lua',
-  '19-o-sol',
-  '21-o-mundo',
-] as const;
-
 const CARD_INCENSE_MAP: Readonly<Record<string, string>> = {
   'salvia-branca': 'salvia-e-roma',
   'palo-santo': 'palo-santo',
@@ -85,27 +70,16 @@ export function resolveTarotTier(): Tier {
   return base;
 }
 
-export function getInitialStageCards(): readonly CartaTarot[] {
-  const resolved: CartaTarot[] = [];
-  for (const id of INITIAL_STAGE_IDS) {
-    const found = cartas.find((carta) => carta.id === id);
-    if (found) {
-      resolved.push(found);
-    }
-  }
-  if (resolved.length === STAGE_CARD_COUNT) {
-    return resolved;
-  }
-  return cartas.slice(0, STAGE_CARD_COUNT);
-}
-
 export function pickRandomCardIndex(excludeIndex?: number): number {
   if (cartas.length <= 1) {
     return 0;
   }
-  let candidate = Math.floor(Math.random() * cartas.length);
-  if (excludeIndex !== undefined && candidate === excludeIndex) {
-    candidate = (candidate + 1) % cartas.length;
+  if (excludeIndex === undefined) {
+    return Math.floor(Math.random() * cartas.length);
+  }
+  let candidate = Math.floor(Math.random() * (cartas.length - 1));
+  if (candidate >= excludeIndex) {
+    candidate += 1;
   }
   return candidate;
 }
@@ -153,19 +127,46 @@ export function getBackFallbackUrl(): string {
   return getTarotAssetUrl(tarotAtlasManifest.backSvg);
 }
 
-export function getCardFaceUrl(cardId: string): string {
-  const file = tarotAtlasManifest.dom[cardId]?.file;
-  return getTarotAssetUrl(file ?? '');
-}
-
-export async function prepareCardFace(cardId: string): Promise<void> {
-  const src = getCardFaceUrl(cardId);
-  if (!src) {
-    return;
+export async function prepareCardFace(
+  cardId: string,
+  signal?: AbortSignal,
+): Promise<HTMLImageElement | null> {
+  const src = getTarotAssetUrl(tarotAtlasManifest.dom[cardId]?.file ?? '');
+  if (!src || signal?.aborted) {
+    return null;
   }
   const image = new Image();
-  if (typeof image.decode === 'function') {
-    image.src = src;
-    await image.decode().catch(() => {});
+  image.alt = '';
+  image.draggable = false;
+  image.dataset.tarotFront = '';
+  let timeout: number | undefined;
+  let cancel: (() => void) | undefined;
+  try {
+    await new Promise<void>((resolve, reject) => {
+      cancel = () => reject();
+      signal?.addEventListener('abort', cancel, { once: true });
+      image.onerror = reject;
+      timeout = window.setTimeout(reject, 12000);
+      if (typeof image.decode === 'function') {
+        image.src = src;
+        void image.decode().then(resolve, reject);
+      } else {
+        image.onload = () => {
+          resolve();
+        };
+        image.src = src;
+      }
+    });
+    return image;
+  } catch {
+    image.removeAttribute('src');
+    return null;
+  } finally {
+    if (cancel) {
+      signal?.removeEventListener('abort', cancel);
+    }
+    window.clearTimeout(timeout);
+    image.onload = null;
+    image.onerror = null;
   }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 import logoHorizontalClara from '../../assets/logo/logo-horizontal-clara.svg';
 import { getAmbient } from './audio';
 import styles from './Navbar.module.scss';
@@ -67,7 +68,7 @@ async function scrollToSection(target: HTMLElement, header: HTMLElement): Promis
     return;
   }
   if (sectionRestingPosition !== null) {
-    lenis.scrollTo(sectionRestingPosition, { duration: 1.2, lock: true });
+    lenis.scrollTo(sectionRestingPosition, { duration: 1.2 });
     return;
   }
 
@@ -76,7 +77,7 @@ async function scrollToSection(target: HTMLElement, header: HTMLElement): Promis
     scrollPadding = 0;
   }
   const offset = scrollPadding - header.getBoundingClientRect().bottom - NAVBAR_GAP;
-  lenis.scrollTo(target, { offset, duration: 1.2, lock: true });
+  lenis.scrollTo(target, { offset, duration: 1.2 });
 }
 
 function useDrawer(toggle: React.RefObject<HTMLButtonElement | null>) {
@@ -213,7 +214,9 @@ export function Navbar() {
     }
     event.preventDefault();
     event.stopPropagation();
-    setOpen(false);
+    if (open) {
+      flushSync(() => setOpen(false));
+    }
     target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
     if (window.location.hash !== hash) {

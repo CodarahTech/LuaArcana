@@ -1,18 +1,13 @@
 import * as THREE from 'three';
 import type { SceneOptions } from '../hostTypes';
-import {
-  clearHeroControls,
-  markHeroSceneReady,
-  notifyHeroControls,
-  type HeroSceneControls,
-} from './heroBridge';
+import { clearHeroControls, markHeroSceneReady, notifyHeroControls, type HeroSceneControls } from './heroBridge';
+import { createFakeWater } from './fakeWater';
 import { createHeroStep, createPointerTracker, updateHeroViewport } from './heroCamera';
 import { createMoonMesh, getMoonScreenPos } from './moon';
 import { createHeroIncense, type HeroIncenseAssembly } from './plate';
 import { createAirMotes, createSkyDome, createStars, HERO_COLORS } from './sky';
 import { Smoke, type SmokeMouseState } from './smoke';
-import { createWaterMirror, createMistPlanes, HERO_WATER_Y } from './water';
-
+import { clipMoonAtWater, createWaterMirror, createMistPlanes, HERO_WATER_Y } from './water';
 export interface HeroSharedState {
   readonly mobile: boolean;
   readonly camBase: THREE.Vector3;
@@ -24,7 +19,6 @@ export interface HeroSharedState {
   readonly uExposure: THREE.IUniform<number>;
   readonly state: HeroSceneControls['state'];
 }
-
 function setupSceneLighting(scene: THREE.Scene) {
   scene.add(new THREE.HemisphereLight(0x2a3a66, 0x05060a, 0.9));
   const moonLight = new THREE.DirectionalLight(0xbcd0ee, 2.2);
@@ -34,7 +28,6 @@ function setupSceneLighting(scene: THREE.Scene) {
   fill.position.set(4, 2, 6);
   scene.add(fill);
 }
-
 function resolveTierConfig(tier: 'moderado' | 'alto', mobile: boolean) {
   if (tier === 'alto' && !mobile) {
     return { stars: 2200, smoke: 1400, motes: 140, mirrorScale: 0.4 };
@@ -44,13 +37,7 @@ function resolveTierConfig(tier: 'moderado' | 'alto', mobile: boolean) {
   }
   return { stars: 900, smoke: 650, motes: 60, mirrorScale: 0.25 };
 }
-
-function createControlsProxy(
-  options: SceneOptions,
-  shared: HeroSharedState,
-  camera: THREE.PerspectiveCamera,
-  getMoon: () => THREE.Object3D | null,
-): HeroSceneControls {
+function createControlsProxy(options: SceneOptions, shared: HeroSharedState, camera: THREE.PerspectiveCamera, getMoon: () => THREE.Object3D | null): HeroSceneControls {
   const moonHeight = shared.moonPos.y;
   return {
     uIntro: shared.uIntro,
@@ -64,9 +51,9 @@ function createControlsProxy(
       ),
     setExitProgress(progress) {
       const horizon = HERO_WATER_Y;
-      shared.moonPos.y = moonHeight + (horizon - moonHeight) * progress;
+      shared.moonPos.y = moonHeight + (horizon - 4.1 - moonHeight) * progress;
       shared.moonDir.copy(shared.moonPos).sub(shared.camBase).normalize();
-      shared.uExposure.value = 1 - 0.7 * progress;
+      shared.uExposure.value = 1 - progress;
       getMoon()?.position.copy(shared.moonPos);
     },
     setGyro(x, y) {
@@ -74,30 +61,26 @@ function createControlsProxy(
     },
   };
 }
-
-function assembleHeroGroup(
-  shared: HeroSharedState,
-  dpr: number,
-  cfg: { stars: number; smoke: number; motes: number },
-  mirror: THREE.Object3D,
-  incense: HeroIncenseAssembly,
-) {
+function assembleHeroGroup(shared: HeroSharedState, dpr: number, cfg: { stars: number; smoke: number; motes: number }, mirror: THREE.Object3D, incense: HeroIncenseAssembly) {
   const smoke = new Smoke({ count: cfg.smoke, pixelRatio: dpr });
   const moonMesh = createMoonMesh(shared.uTime, shared.uIntro, shared.moonPos);
+  clipMoonAtWater(moonMesh);
+  const stars = createStars(cfg.stars, dpr, shared.uTime, shared.uIntro);
+  const motes = createAirMotes(cfg.motes, HERO_WATER_Y, dpr, shared.uTime, shared.uIntro);
+  const mist = createMistPlanes(shared.uTime, shared.uIntro, shared.uExposure);
   const group = new THREE.Group();
   group.add(
     createSkyDome(shared.uTime, shared.uIntro, shared.moonDir, shared.uExposure),
-    createStars(cfg.stars, dpr, shared.uTime, shared.uIntro),
+    stars,
     moonMesh,
     mirror,
-    ...createMistPlanes(shared.uTime, shared.uIntro, shared.uExposure),
+    ...mist,
     incense.root,
     smoke.points,
-    createAirMotes(cfg.motes, HERO_WATER_Y, dpr, shared.uTime, shared.uIntro),
+    motes,
   );
-  return { group, smoke, moonMesh };
+  return { group, smoke, moonMesh, stars, motes, mist };
 }
-
 function makeDimensionSync(
   options: SceneOptions,
   renderer: THREE.WebGLRenderer,
@@ -133,7 +116,6 @@ function makeDimensionSync(
     );
   };
 }
-
 function createRuntimeRefs(shared: HeroSharedState) {
   return {
     mirror: createWaterMirror(shared.uTime, shared.uExposure),
@@ -144,7 +126,42 @@ function createRuntimeRefs(shared: HeroSharedState) {
     ringInfo: { cx: 0, cy: 1.95, r: 1.3 },
   };
 }
-
+function limitParticles(points: THREE.Points, count: number, scale: number) {
+  const geometry = points.geometry as THREE.BufferGeometry & { setDrawRange(start: number, count: number): void };
+  geometry.setDrawRange(0, Math.round(count * scale));
+}
+function createQualityUpdater(
+  options: SceneOptions,
+  shared: HeroSharedState,
+  refs: ReturnType<typeof createRuntimeRefs>,
+  fakeWater: ReturnType<typeof createFakeWater>,
+  getActive: () => ReturnType<typeof assembleHeroGroup> | undefined,
+  updateDimensions: (mirrorScale: number) => void,
+) {
+  return (quality: number) => {
+    const useMirror = quality < 2;
+    (refs.mirror as unknown as { visible: boolean }).visible = useMirror;
+    fakeWater.visible = !useMirror;
+    (refs.incense.ashPieces as unknown as { visible: boolean }).visible = useMirror;
+    const cfg = resolveTierConfig(options.tier, shared.mobile);
+    const active = getActive();
+    if (active) {
+      for (const plane of active.mist) {
+        (plane as THREE.Mesh & { visible: boolean }).visible = useMirror;
+      }
+      const smokeScale = [1, 0.6, 0.35, 0.2][quality] ?? 1;
+      const particleScale = [1, 0.7, 0.4, 0.25][quality] ?? 1;
+      limitParticles(active.smoke.points, active.smoke.count, smokeScale);
+      limitParticles(active.stars, cfg.stars, particleScale);
+      limitParticles(active.motes, cfg.motes, particleScale);
+    }
+    if (quality === 0) {
+      updateDimensions(cfg.mirrorScale);
+    } else {
+      updateDimensions(0.2);
+    }
+  };
+}
 export function createHeroSetup(
   options: SceneOptions,
   shared: HeroSharedState,
@@ -155,9 +172,9 @@ export function createHeroSetup(
   camera.position.copy(shared.camBase);
   setupSceneLighting(scene);
   const refs = createRuntimeRefs(shared);
+  const fakeWater = createFakeWater(shared);
   let pendingPointer: PointerEvent | undefined;
-  let activeSmoke: Smoke | null = null;
-  let activeMoon: THREE.Object3D | null = null;
+  let active: ReturnType<typeof assembleHeroGroup> | undefined;
   let activeMirrorScale = 0.4;
   const onPointerMove = (event: PointerEvent) => {
     pendingPointer = event;
@@ -170,7 +187,7 @@ export function createHeroSetup(
     shared,
     refs.mirror,
     refs.ringInfo,
-    () => ({ mirrorScale: activeMirrorScale, smoke: activeSmoke, moonMesh: activeMoon }),
+    () => ({ mirrorScale: activeMirrorScale, smoke: active?.smoke ?? null, moonMesh: active?.moonMesh ?? null }),
   );
   scene.onBeforeRender = createHeroStep({
     mobile: shared.mobile,
@@ -184,7 +201,7 @@ export function createHeroSetup(
     pointerTarget: refs.pointerTarget,
     mouse: refs.mouse,
     state: shared.state,
-    getSmoke: () => activeSmoke,
+    getSmoke: () => active?.smoke ?? null,
     syncDimensions: () => syncDimensions(false),
     applyPointer: createPointerTracker(renderer, camera, refs.pointerTarget, refs.mouse),
     consumePointer: () => {
@@ -193,19 +210,14 @@ export function createHeroSetup(
       return ev;
     },
   });
-  const controls = createControlsProxy(options, shared, camera, () => activeMoon);
+  const controls = createControlsProxy(options, shared, camera, () => active?.moonMesh ?? null);
   const load = async (tier: 'moderado' | 'alto') => {
     const cfg = resolveTierConfig(tier, shared.mobile);
     activeMirrorScale = cfg.mirrorScale;
-    const built = assembleHeroGroup(
-      shared,
-      renderer.getPixelRatio(),
-      cfg,
-      refs.mirror,
-      refs.incense,
-    );
-    activeSmoke = built.smoke;
-    activeMoon = built.moonMesh;
+    const dpr = renderer.getPixelRatio();
+    const built = assembleHeroGroup(shared, dpr, cfg, refs.mirror, refs.incense);
+    built.group.add(fakeWater);
+    active = built;
     syncDimensions(true);
     try {
       renderer.compile(scene, camera);
@@ -216,15 +228,18 @@ export function createHeroSetup(
     markHeroSceneReady();
     return built.group;
   };
+  const setQuality = createQualityUpdater(options, shared, refs, fakeWater, () => active, (scale) => {
+    activeMirrorScale = scale;
+    syncDimensions(true);
+  });
   const close = () => {
     window.removeEventListener('pointermove', onPointerMove);
     clearHeroControls(options.host);
     refs.mirror.dispose();
-    activeSmoke?.dispose();
+    active?.smoke.dispose();
   };
-  return { scene, camera, load, close };
+  return { scene, camera, load, close, setQuality };
 }
-
 export function createHeroRenderer(tier: 'moderado' | 'alto', mobile: boolean) {
   const renderer = new THREE.WebGLRenderer({
     antialias: tier === 'alto' && !mobile,

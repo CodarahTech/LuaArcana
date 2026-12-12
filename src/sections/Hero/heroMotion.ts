@@ -1,5 +1,4 @@
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import {
   onHeroSceneControls,
@@ -9,26 +8,32 @@ import {
 import { createGyroAttacher } from './heroGyro';
 import styles from './Hero.module.scss';
 
-const EXIT_START = 0.8;
+interface HeroExitPose {
+  readonly progress: number;
+  readonly drop: number;
+  readonly contentOpacity: number;
+}
 
 function smooth(a: number, b: number, x: number): number {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 }
 
-function exitProgress(progress: number): number {
-  return Math.min(1, Math.max(0, (progress - EXIT_START) / (1 - EXIT_START)));
+export function heroScrollPose(progress: number): HeroExitPose {
+  return { progress, drop: smooth(0, 1, progress), contentOpacity: 1 - smooth(0, 0.45, progress) };
 }
 
-function applySceneProgress(controls: HeroSceneControls, progress: number) {
+function applySceneProgress(controls: HeroSceneControls, { progress, drop }: HeroExitPose) {
   controls.state.progress = progress;
   controls.state.form = smooth(0.08, 0.34, progress) * (1 - smooth(0.58, 0.78, progress));
   controls.state.dissolve = smooth(0.56, 0.84, progress);
-  controls.setExitProgress(exitProgress(progress));
+  controls.setExitProgress(drop);
 }
 
 function queryHeroDom(root: HTMLElement) {
   return {
+    backdrop: root.querySelector<HTMLElement>(`.${styles.backdrop}`),
+    posterSky: root.querySelector<HTMLElement>(`.${styles['poster-sky']} .${styles.poster}`),
     content: root.querySelector<HTMLElement>('[data-hero-content]'),
     eyebrow: root.querySelector<HTMLElement>('[data-hero-eyebrow]'),
     title: root.querySelector<HTMLElement>('[data-hero-title]'),
@@ -110,56 +115,25 @@ function playTitleIntro(
   tl.to([dom.discover, dom.hint], { autoAlpha: 1, duration: 1.2, stagger: 0.2 }, 1.6);
 }
 
-function attachHeroScrollTrigger(
-  root: HTMLElement,
-  dom: ReturnType<typeof queryHeroDom>,
-  onProgress: (progress: number) => void,
-) {
-  const renderScroll = (self: ScrollTrigger) => {
-    const p = self.progress;
-    onProgress(p);
-    if (dom.content) {
-      gsap.set(dom.content, { autoAlpha: 1 - smooth(0.0, 0.12, p), y: -p * 160 });
-    }
-    gsap.set([dom.discover, dom.hint], { autoAlpha: 1 - smooth(0, 0.04, p) });
-    const cIn = smooth(0.24, 0.36, p) * (1 - smooth(0.6, 0.7, p));
-    if (dom.caption) {
-      gsap.set(dom.caption, { autoAlpha: cIn, y: (1 - cIn) * 20 });
-    }
-    if (dom.exitFade) {
-      dom.exitFade.style.opacity = String(smooth(0.1, 1, exitProgress(p)));
-    }
-  };
-  ScrollTrigger.create({
-    trigger: root,
-    start: 'top top',
-    end: 'bottom bottom',
-    scrub: true,
-    onUpdate: renderScroll,
-    onRefresh: renderScroll,
-  });
-}
-
-function attachReducedExit(root: HTMLElement, overlay: HTMLElement | null) {
-  if (!overlay) {
-    return;
+function renderExit(dom: ReturnType<typeof queryHeroDom>, pose: HeroExitPose) {
+  dom.posterSky?.style.setProperty('--hero-poster-drop', `${pose.drop * 38}%`);
+  if (dom.exitFade) {
+    dom.exitFade.style.opacity = String(pose.drop);
   }
-  gsap.to(overlay, {
-    opacity: 1,
-    ease: 'none',
-    scrollTrigger: { trigger: root, start: 'bottom 55%', end: 'bottom 10%', scrub: true },
-  });
+  if (dom.content) {
+    gsap.set(dom.content, { autoAlpha: pose.contentOpacity });
+  }
 }
 
-export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement): () => void {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
+  gsap.registerPlugin(SplitText);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
   const direto = new URLSearchParams(window.location.search).has('direto');
   const dom = queryHeroDom(root);
 
   let controls: HeroSceneControls | null = null;
-  let progress = 0;
+  let pose = heroScrollPose(0);
   let introPlayed = false;
   const gyro = createGyroAttacher(() => controls);
 
@@ -176,24 +150,14 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement): () => 
       gsap.set(dom.caption, { autoAlpha: 0 });
     }
     runIntro();
-    if (reduced) {
-      attachReducedExit(root, dom.exitFade);
-    } else {
-      attachHeroScrollTrigger(root, dom, (next) => {
-        progress = next;
-        if (controls) {
-          applySceneProgress(controls, progress);
-        }
-      });
-    }
   }, root);
 
   const unsubscribeControls = onHeroSceneControls(host, (ctrl) => {
-    applySceneProgress(ctrl, progress);
+    applySceneProgress(ctrl, pose);
     if (controls === ctrl) {
       return;
     }
-    const restoring = controls !== null || progress > 0;
+    const restoring = controls !== null || pose.progress > 0;
     controls = ctrl;
     if (reduced || direto || restoring) {
       ctrl.uIntro.value = 1;
@@ -220,11 +184,28 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement): () => 
     isReady: () => Boolean(controls),
   });
 
-  return () => {
-    unregisterBridge();
-    unsubscribeControls();
-    gyro.detach();
-    context.revert();
-    dom.exitFade?.style.removeProperty('opacity');
+  return {
+    syncStage() {
+      const offset = Math.max(0, -root.getBoundingClientRect().top);
+      dom.backdrop?.style.setProperty('--hero-stage-offset', `${offset}px`);
+    },
+    seek(next: HeroExitPose) {
+      pose = next;
+      renderExit(dom, next);
+      if (controls) {
+        applySceneProgress(controls, next);
+      }
+    },
+    dispose() {
+      unregisterBridge();
+      unsubscribeControls();
+      gyro.detach();
+      context.revert();
+      dom.posterSky?.style.removeProperty('--hero-poster-drop');
+      dom.backdrop?.style.removeProperty('--hero-stage-offset');
+      dom.exitFade?.style.removeProperty('opacity');
+      dom.content?.style.removeProperty('opacity');
+      dom.content?.style.removeProperty('visibility');
+    },
   };
 }

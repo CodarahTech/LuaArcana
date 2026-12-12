@@ -36,6 +36,8 @@ class Runtime {
   elapsed = 0;
   model;
   previousTime;
+  quality = 0;
+  qualityUntil = 0;
 
   constructor(options, adapter) {
     this.options = options;
@@ -66,12 +68,16 @@ class Runtime {
   resize = () => {
     const { clientWidth, clientHeight } = this.options.host;
     if (clientWidth && clientHeight) {
-      const pixelRatios = [globalThis.devicePixelRatio || 1, profiles[this.level].dpr];
+      const scale = [1, 0.8, 0.65, 0.6][this.quality];
+      let maxDpr = profiles[this.level].dpr;
       if (this.mobile) {
-        pixelRatios.push(1);
+        maxDpr = 1;
       }
-      this.renderer.setPixelRatio(Math.min(...pixelRatios));
+      this.renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, maxDpr) * scale);
       this.renderer.setSize(clientWidth, clientHeight, false);
+      this.canvas.dataset.renderScale = String(scale);
+      this.canvas.dataset.quality = String(this.quality);
+      this.content.setQuality?.(this.quality);
       this.content.camera.aspect = clientWidth / clientHeight;
       this.content.camera.updateProjectionMatrix();
     }
@@ -142,6 +148,28 @@ class Runtime {
   };
 
   evaluateFrames() {
+    if (this.content.setQuality) {
+      if (this.elapsed < 2000 || globalThis.performance.now() < this.qualityUntil) {
+        return;
+      }
+      const sorted = [...this.frames].sort((a, b) => a - b);
+      const p95 = sorted[Math.ceil(sorted.length * 0.95) - 1] || 0;
+      let target = 30;
+      if (this.quality === 0) {
+        target = 24;
+      }
+      if (p95 > target && this.quality < 3) {
+        this.quality += 1;
+        this.qualityUntil = globalThis.performance.now() + 4000;
+        this.resize();
+      } else if (p95 < 15 && this.quality > 0) {
+        this.quality -= 1;
+        this.qualityUntil = globalThis.performance.now() + 8000;
+        this.resize();
+      }
+      this.resetSamples();
+      return;
+    }
     if (this.level === 'alto' && this.frames.length < 120) {
       return;
     }

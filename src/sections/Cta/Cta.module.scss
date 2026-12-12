@@ -35,21 +35,36 @@
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  max-width: calc(100% - 2rem);
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
   margin-top: 2vh;
 }
 
 .title {
+  position: relative;
+  isolation: isolate;
   margin: 0 auto 2.2rem;
   max-width: 14ch;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 300;
   font-size: clamp(2.6rem, 6.4vw, 6.2rem);
   line-height: 0.98;
-  color: $night;
+  color: $moon;
   letter-spacing: -0.005em;
+  text-shadow: 0 2px 0.28em rgb(0 0 0 / 65%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -0.95em -1.8em;
+    background:
+      radial-gradient(ellipse closest-side, rgb(10 12 20 / 88%) 72%, rgb(10 12 20 / 76%) 86%, transparent);
+    pointer-events: none;
+  }
 
   em {
+    color: $sky;
     font-style: italic;
   }
 }
@@ -61,7 +76,6 @@
   flex-wrap: wrap;
 }
 
-/* Botões sempre opacos sobre a lua: primário escuro preenchido, secundário contornado. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -74,9 +88,9 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid rgb(10 12 20 / 45%);
-  background: transparent;
-  color: $night;
+  border: 1px solid $sky;
+  background: rgb(10 12 20 / 73%);
+  color: $moon;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
@@ -85,15 +99,15 @@
   &:hover,
   &:focus-visible {
     background: $night;
-    border-color: $night;
+    border-color: $moon;
     color: $moon;
   }
 }
 
 .btn-solid {
-  background: $night;
-  color: $moon;
-  border-color: $night;
+  background: $moon;
+  color: $night;
+  border-color: $moon;
 
   &:hover,
   &:focus-visible {
@@ -201,6 +215,24 @@
   .ft-links {
     flex-direction: column;
     gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title[data-cta-glow] {
+    animation: arrival-glow 1s ease-out;
+  }
+}
+
+@keyframes arrival-glow {
+  0% {
+    opacity: 0.72;
+    text-shadow: 0 0 1.5rem rgb(186 198 214 / 90%);
+  }
+
+  100% {
+    opacity: 1;
+    text-shadow: 0 2px 0.28em rgb(0 0 0 / 65%);
   }
 }
 

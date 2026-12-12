@@ -153,9 +153,9 @@
   }
 
   .aside {
-    position: sticky;
-    top: 5.5rem;
-    z-index: 2;
+    position: relative;
+    top: auto;
+    z-index: auto;
     order: -1;
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
