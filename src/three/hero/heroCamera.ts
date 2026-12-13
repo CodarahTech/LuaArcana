@@ -1,7 +1,21 @@
 import * as THREE from 'three';
 import type { Reflector } from 'three/examples/jsm/objects/Reflector.js';
+import type { HeroSharedState } from './heroAdapter';
 import type { HeroIncenseAssembly } from './plate';
 import type { Smoke, SmokeMouseState } from './smoke';
+import { HERO_WATER_Y } from './water';
+
+export function applyMoonExitProgress(
+  shared: Pick<HeroSharedState, 'camBase' | 'moonPos' | 'moonDir' | 'moonBaseY' | 'exitProgress' | 'uExposure'>,
+  moonMesh: THREE.Object3D | null,
+  progress = shared.exitProgress,
+) {
+  shared.exitProgress = progress;
+  shared.moonPos.y = shared.moonBaseY + (HERO_WATER_Y - 4.1 - shared.moonBaseY) * progress;
+  shared.moonDir.copy(shared.moonPos).sub(shared.camBase).normalize();
+  shared.uExposure.value = 1 - progress;
+  moonMesh?.position.copy(shared.moonPos);
+}
 
 export interface RingInfo {
   cx: number;
@@ -9,14 +23,32 @@ export interface RingInfo {
   r: number;
 }
 
+export function resolveMobileViewportPose(w: number, h: number) {
+  let fov = 35;
+  let moonX = -7.4;
+  let moonY = 6.2;
+  let incenseX = 0;
+  let incenseZ = 0;
+  if (w / h < 0.8) {
+    fov = 42;
+    if (w <= 600) {
+      moonX = -2.6;
+      moonY = 7.6;
+      // Keep the dish above water and stage the stick beside the portrait copy.
+      incenseX = Math.min(1.32, (2.8 * w) / h);
+      incenseZ = -2.55;
+    } else {
+      moonX = -3.4;
+    }
+  }
+  return { fov, moonX, moonY, incenseX, incenseY: -0.98, incenseZ };
+}
+
 export function updateHeroViewport(
   host: HTMLElement,
   renderer: THREE.WebGLRenderer,
   camera: THREE.PerspectiveCamera,
-  camBase: THREE.Vector3,
-  lookAt: THREE.Vector3,
-  moonPos: THREE.Vector3,
-  moonDir: THREE.Vector3,
+  shared: Pick<HeroSharedState, 'camBase' | 'lookAt' | 'moonPos' | 'moonDir' | 'moonBaseY' | 'incenseBase' | 'exitProgress' | 'uExposure'>,
   moonMesh: THREE.Object3D | null,
   mirror: Reflector,
   mirrorScale: number,
@@ -26,27 +58,23 @@ export function updateHeroViewport(
   const w = host.clientWidth || window.innerWidth;
   const h = host.clientHeight || window.innerHeight;
   const dpr = renderer.getPixelRatio();
-  let fov = 35;
-  let moonX = -7.4;
-  if (w / h < 0.8) {
-    fov = 42;
-    moonX = -3.4;
-  }
+  const { fov, moonX, moonY, incenseX, incenseY, incenseZ } = resolveMobileViewportPose(w, h);
   camera.fov = fov;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  moonPos.x = moonX;
-  moonDir.copy(moonPos).sub(camBase).normalize();
-  moonMesh?.position.copy(moonPos);
+  shared.moonPos.x = moonX;
+  shared.moonBaseY = moonY;
+  shared.incenseBase.set(incenseX, incenseY, incenseZ);
+  applyMoonExitProgress(shared, moonMesh);
 
   const rt = mirror.getRenderTarget();
   const reflScale = Math.min(dpr * mirrorScale, 512 / Math.max(w, h));
   rt.setSize(Math.max(1, Math.round(w * reflScale)), Math.max(1, Math.round(h * reflScale)));
 
-  const halfH = Math.tan((fov * Math.PI) / 360) * camBase.z;
+  const halfH = Math.tan((fov * Math.PI) / 360) * shared.camBase.z;
   const halfW = halfH * camera.aspect;
   ringInfo.r = Math.min(0.7, halfW * 0.6, halfH * 0.32);
-  ringInfo.cy = lookAt.y + halfH * 0.48;
+  ringInfo.cy = shared.lookAt.y + halfH * 0.48;
   if (smoke) {
     smoke.setScale(h, fov);
     smoke.setRing(ringInfo.cx, ringInfo.cy, ringInfo.r);
@@ -58,6 +86,7 @@ export function createPointerTracker(
   camera: THREE.PerspectiveCamera,
   pointerTarget: THREE.Vector2,
   mouse: SmokeMouseState,
+  incenseBase: THREE.Vector3,
 ) {
   const ray = new THREE.Raycaster();
   const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
@@ -76,6 +105,7 @@ export function createPointerTracker(
     );
     pointerTarget.copy(ndc);
     ray.setFromCamera(ndc, camera);
+    hitPlane.constant = -incenseBase.z;
     if (ray.ray.intersectPlane(hitPlane, hit)) {
       const now = performance.now();
       if (lastWorld) {
@@ -102,6 +132,7 @@ export interface HeroStepParams {
   readonly uTime: THREE.IUniform<number>;
   readonly uExposure: THREE.IUniform<number>;
   readonly incense: HeroIncenseAssembly;
+  readonly incenseBase: THREE.Vector3;
   readonly pointer: THREE.Vector2;
   readonly pointerTarget: THREE.Vector2;
   readonly mouse: SmokeMouseState;
@@ -160,7 +191,8 @@ export function createHeroStep(params: HeroStepParams) {
       params.lookAt.y + p * 0.35,
       params.lookAt.z,
     );
-    params.incense.root.position.y = -0.98 + Math.sin(elapsed * 0.6) * 0.035;
+    params.incense.root.position.copy(params.incenseBase);
+    params.incense.root.position.y += Math.sin(elapsed * 0.6) * 0.035;
     params.incense.root.rotation.y = Math.sin(elapsed * 0.2) * 0.25 + 0.4;
     params.incense.root.rotation.z = Math.sin(elapsed * 0.45) * 0.015;
 

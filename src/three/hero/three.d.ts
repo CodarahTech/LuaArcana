@@ -156,6 +156,7 @@ declare module 'three' {
   }
 
   export class Plane {
+    constant: number;
     constructor(normal?: Vector3, constant?: number);
   }
 

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { SceneOptions } from '../hostTypes';
 import { clearHeroControls, markHeroSceneReady, notifyHeroControls, type HeroSceneControls } from './heroBridge';
 import { createFakeWater } from './fakeWater';
-import { createHeroStep, createPointerTracker, updateHeroViewport } from './heroCamera';
+import { applyMoonExitProgress, createHeroStep, createPointerTracker, updateHeroViewport } from './heroCamera';
 import { createMoonMesh, getMoonScreenPos } from './moon';
 import { createHeroIncense, type HeroIncenseAssembly } from './plate';
 import { createAirMotes, createSkyDome, createStars, HERO_COLORS } from './sky';
@@ -14,6 +14,9 @@ export interface HeroSharedState {
   readonly lookAt: THREE.Vector3;
   readonly moonPos: THREE.Vector3;
   readonly moonDir: THREE.Vector3;
+  moonBaseY: number;
+  readonly incenseBase: THREE.Vector3;
+  exitProgress: number;
   readonly uTime: THREE.IUniform<number>;
   readonly uIntro: THREE.IUniform<number>;
   readonly uExposure: THREE.IUniform<number>;
@@ -38,7 +41,6 @@ function resolveTierConfig(tier: 'moderado' | 'alto', mobile: boolean) {
   return { stars: 900, smoke: 650, motes: 60, mirrorScale: 0.25 };
 }
 function createControlsProxy(options: SceneOptions, shared: HeroSharedState, camera: THREE.PerspectiveCamera, getMoon: () => THREE.Object3D | null): HeroSceneControls {
-  const moonHeight = shared.moonPos.y;
   return {
     uIntro: shared.uIntro,
     state: shared.state,
@@ -50,11 +52,7 @@ function createControlsProxy(options: SceneOptions, shared: HeroSharedState, cam
         options.host.clientHeight || window.innerHeight,
       ),
     setExitProgress(progress) {
-      const horizon = HERO_WATER_Y;
-      shared.moonPos.y = moonHeight + (horizon - 4.1 - moonHeight) * progress;
-      shared.moonDir.copy(shared.moonPos).sub(shared.camBase).normalize();
-      shared.uExposure.value = 1 - progress;
-      getMoon()?.position.copy(shared.moonPos);
+      applyMoonExitProgress(shared, getMoon(), progress);
     },
     setGyro(x, y) {
       shared.state.gyro = { x, y };
@@ -104,10 +102,7 @@ function makeDimensionSync(
       options.host,
       renderer,
       camera,
-      shared.camBase,
-      shared.lookAt,
-      shared.moonPos,
-      shared.moonDir,
+      shared,
       moonMesh,
       mirror,
       mirrorScale,
@@ -197,13 +192,14 @@ export function createHeroSetup(
     uTime: shared.uTime,
     uExposure: shared.uExposure,
     incense: refs.incense,
+    incenseBase: shared.incenseBase,
     pointer: refs.pointer,
     pointerTarget: refs.pointerTarget,
     mouse: refs.mouse,
     state: shared.state,
     getSmoke: () => active?.smoke ?? null,
     syncDimensions: () => syncDimensions(false),
-    applyPointer: createPointerTracker(renderer, camera, refs.pointerTarget, refs.mouse),
+    applyPointer: createPointerTracker(renderer, camera, refs.pointerTarget, refs.mouse, shared.incenseBase),
     consumePointer: () => {
       const ev = pendingPointer;
       pendingPointer = undefined;
