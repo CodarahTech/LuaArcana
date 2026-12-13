@@ -2,7 +2,8 @@
 
 .manifesto {
   position: relative;
-  min-height: 220dvh;
+  min-height: 100dvh;
+  display: grid;
   padding: var(--section-content-inset) clamp(1.25rem, 4vw, 4rem) clamp(1.25rem, 5vh, 4rem);
   background: radial-gradient(70% 50% at 50% 50%, rgb(18 24 49 / 90%), transparent 70%), $night;
   overflow: clip;
@@ -17,12 +18,10 @@
 }
 
 .inner {
-  position: sticky;
-  top: 0;
-  min-height: 100dvh;
   display: grid;
   align-content: center;
   margin-inline: auto;
+  width: 100%;
   max-width: 1180px;
   text-align: center;
 }

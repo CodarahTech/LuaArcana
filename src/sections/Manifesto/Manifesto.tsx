@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { setupManifestoMotion } from './manifestoMotion';
 import styles from './Manifesto.module.scss';
 
@@ -27,12 +27,13 @@ const words = quote.flatMap(({ text, emphatic, suffix = '' }, part) =>
 function useManifestoAtmosphere(
   rootRef: RefObject<HTMLElement | null>,
   canvasRef: RefObject<HTMLCanvasElement | null>,
-  visible: boolean,
+  textRef: RefObject<HTMLParagraphElement | null>,
 ) {
   useEffect(() => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
-    if (!visible || !root || !canvas) {
+    const text = textRef.current;
+    if (!root || !canvas || !text) {
       return;
     }
 
@@ -42,7 +43,7 @@ function useManifestoAtmosphere(
       stop?.();
       stop = undefined;
       if (!preference.matches) {
-        stop = setupManifestoMotion(root, canvas);
+        stop = setupManifestoMotion(root, canvas, text);
       }
     };
 
@@ -52,25 +53,14 @@ function useManifestoAtmosphere(
       preference.removeEventListener('change', syncMotion);
       stop?.();
     };
-  }, [rootRef, canvasRef, visible]);
+  }, [rootRef, canvasRef, textRef]);
 }
 
 export function Manifesto() {
-  const [progress, setProgress] = useState(1);
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  useManifestoAtmosphere(rootRef, canvasRef, true);
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) {return;}
-    const update = () => {
-      const distance = Math.max(1, root.offsetHeight - window.innerHeight);
-      setProgress(Math.max(0, Math.min(1, -root.getBoundingClientRect().top / distance)));
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    return () => window.removeEventListener('scroll', update);
-  }, []);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  useManifestoAtmosphere(rootRef, canvasRef, textRef);
 
   return (
     <section
@@ -84,12 +74,9 @@ export function Manifesto() {
         <h2 id="manifesto-titulo" className={styles['sr-only']}>
           Manifesto
         </h2>
-        <p
-          className={styles.text}
-        >
-          {words.map(({ key, content, suffix }, index) => (
-            <span key={key} className={styles.word} style={{ opacity: Math.max(0.15, Math.min(1,
-              (progress * words.length - index) * 0.85 + 0.15)) }}>
+        <p ref={textRef} className={styles.text}>
+          {words.map(({ key, content, suffix }) => (
+            <span key={key} className={styles.word}>
               {content}{suffix}{' '}
             </span>
           ))}

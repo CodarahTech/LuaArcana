@@ -121,7 +121,11 @@ function startAshCanvas(root: HTMLElement, canvas: HTMLCanvasElement, mobile: bo
   };
 }
 
-export function setupManifestoMotion(root: HTMLElement, canvas: HTMLCanvasElement): () => void {
+export function setupManifestoMotion(
+  root: HTMLElement,
+  canvas: HTMLCanvasElement,
+  text: HTMLParagraphElement,
+): () => void {
   gsap.registerPlugin(ScrollTrigger);
   const mobile = window.matchMedia('(max-width: 768px)').matches;
   const stats = [...root.querySelectorAll<HTMLElement>('[data-stat-to]')].map((el) => ({
@@ -130,6 +134,18 @@ export function setupManifestoMotion(root: HTMLElement, canvas: HTMLCanvasElemen
   }));
 
   const context = gsap.context(() => {
+    gsap.fromTo(
+      Array.from(text.children),
+      { opacity: 0.15 },
+      {
+        opacity: 1,
+        duration: 1,
+        stagger: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: text, start: 'top 88%', end: 'bottom 54%', scrub: true },
+      },
+    );
+
     for (const { el } of stats) {
       const target = Number.parseFloat(el.dataset.statTo ?? '0');
       const suffix = el.dataset.suffix ?? '';
