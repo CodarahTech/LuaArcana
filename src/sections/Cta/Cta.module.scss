@@ -3,7 +3,7 @@
 
 .cta {
   position: relative;
-  height: 180vh;
+  height: 140svh;
   background: $night;
 }
 
@@ -52,6 +52,10 @@
   color: $night;
   letter-spacing: -0.005em;
   text-shadow: 0 1px 0 rgb(255 255 255 / 45%);
+
+  span {
+    display: inline-block;
+  }
 
   em {
     color: #142f48;
@@ -186,7 +190,7 @@
 
 @media (max-width: 900px) {
   .cta {
-    height: 130svh;
+    height: 115svh;
   }
 
   .content {
@@ -218,6 +222,78 @@
     opacity: 0;
     pointer-events: none;
   }
+
+  .cta[data-cta-reveal]:not(:focus-within) {
+    .moon-halo {
+      animation: cta-halo-pulse 700ms ease-in-out;
+    }
+
+    .title span {
+      animation: cta-ink-rise 400ms cubic-bezier(0.2, 0.75, 0.28, 1) 40ms backwards;
+    }
+
+    .title > span:nth-child(2) { animation-delay: 100ms; }
+    .title > span:nth-child(3) { animation-delay: 160ms; }
+
+    .title em span {
+      animation:
+        cta-ink-rise 400ms cubic-bezier(0.2, 0.75, 0.28, 1) 270ms backwards,
+        cta-ink-sheen 230ms ease-out 480ms;
+    }
+
+    .title em span + span {
+      animation-delay: 330ms, 540ms;
+    }
+
+    .actions {
+      animation: cta-actions-rise 260ms ease-out 750ms backwards;
+    }
+  }
+}
+
+@keyframes cta-halo-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  45% {
+    opacity: 0.92;
+    transform: scale(1.055);
+  }
+}
+
+@keyframes cta-ink-rise {
+  0% {
+    clip-path: inset(-0.2em -0.2em 100%);
+    transform: translateY(0.16em);
+    filter: blur(1px);
+  }
+
+  65% { filter: blur(0); }
+
+  100% {
+    clip-path: inset(-0.2em -0.2em -0.32em);
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cta-ink-sheen {
+  0%, 100% { text-shadow: 0 1px 0 rgb(255 255 255 / 45%); }
+  45% { text-shadow: 0 0 0.34em rgb(236 247 255 / 75%); }
+}
+
+@keyframes cta-actions-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -239,5 +315,14 @@
     position: relative;
     top: auto;
     transform: none;
+  }
+
+  .cta[data-cta-reveal]:not(:focus-within) {
+    .moon-halo,
+    .title span,
+    .title em span,
+    .actions {
+      animation: none;
+    }
   }
 }

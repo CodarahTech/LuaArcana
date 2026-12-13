@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, type RefObject, useSyncExternalStore } from 'react';
 import logoHorizontalClara from '../../../assets/logo/logo-horizontal-clara.svg';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
 import { getServerCtaTier, resolveCtaTier, subscribeCtaTier } from './ctaMoonTier';
@@ -9,6 +9,8 @@ const CATALOGO_URL = 'https://wa.me/c/556892627164';
 const INSTAGRAM_URL = 'https://www.instagram.com/_luaarcana';
 const INSTAGRAM_HANDLE = '@_luaarcana';
 const MOON_SWEEP_END = 0.9;
+// The settled disk radius is 38% of the moon width and its center sits 4% lower.
+const CENTERED_DISK_RADIUS = 0.34;
 
 function CtaFooter() {
   return (
@@ -41,30 +43,90 @@ function CtaFooter() {
   );
 }
 
-export function Cta() {
-  const ctaRef = useRef<HTMLElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
+function useCtaSweep(
+  ctaRef: RefObject<HTMLElement | null>,
+  stickyRef: RefObject<HTMLDivElement | null>,
+  titleRef: RefObject<HTMLHeadingElement | null>,
+) {
   useLayoutEffect(() => {
     const section = ctaRef.current;
     const sticky = stickyRef.current;
-    if (!section || !sticky) {
+    const title = titleRef.current;
+    if (!section || !sticky || !title) {
       return;
     }
+    let latched = false;
+    const clearReveal = () => section.removeAttribute('data-cta-reveal');
     const update = () => {
+      if (latched) {
+        section.style.setProperty('--cta-reading', '1');
+        section.removeAttribute('data-cta-sweeping');
+        return;
+      }
       const viewportHeight = Math.max(sticky.offsetHeight, window.innerHeight);
       const distance = Math.max(1, section.offsetHeight - viewportHeight) * MOON_SWEEP_END;
       const fraction = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
+      const sweeping = fraction < 1;
+      if (!sweeping) {
+        latched = true;
+        section.style.setProperty('--cta-reading', '1');
+        const wasSweeping = section.hasAttribute('data-cta-sweeping');
+        section.removeAttribute('data-cta-sweeping');
+        if (wasSweeping && !section.matches(':focus-within')) {
+          section.setAttribute('data-cta-reveal', '');
+        }
+        return;
+      }
       section.style.setProperty('--cta-reading', String(fraction));
-      section.toggleAttribute('data-cta-sweeping', fraction < 1);
+      section.setAttribute('data-cta-sweeping', '');
+      clearReveal();
     };
+    const syncSize = () => {
+      const stage = sticky.getBoundingClientRect();
+      const heading = title.getBoundingClientRect();
+      const centerX = stage.left + stage.width / 2;
+      const centerY = stage.top + stage.height / 2;
+      let safeRadius = 0;
+      for (const word of title.querySelectorAll('span')) {
+        const left = heading.left + word.offsetLeft;
+        const top = heading.top + word.offsetTop;
+        const x = Math.max(Math.abs(left - centerX), Math.abs(left + word.offsetWidth - centerX));
+        const y = Math.max(
+          Math.abs(top - word.offsetHeight * 0.16 - centerY),
+          Math.abs(top + word.offsetHeight - centerY),
+        );
+        safeRadius = Math.max(safeRadius, Math.hypot(x, y));
+      }
+      sticky.style.setProperty(
+        '--cta-moon-min-size',
+        String(Math.ceil((safeRadius + 8) / CENTERED_DISK_RADIUS)) + 'px',
+      );
+      update();
+    };
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncSize);
+      observer.observe(sticky);
+      observer.observe(title);
+    }
+    section.addEventListener('focusin', clearReveal);
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    window.addEventListener('resize', syncSize);
+    syncSize();
     return () => {
+      observer?.disconnect();
+      section.removeEventListener('focusin', clearReveal);
       window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      window.removeEventListener('resize', syncSize);
     };
-  }, []);
+  }, [ctaRef, stickyRef, titleRef]);
+}
+
+export function Cta() {
+  const ctaRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useCtaSweep(ctaRef, stickyRef, titleRef);
   const tier = useSyncExternalStore(subscribeCtaTier, resolveCtaTier, getServerCtaTier);
 
   let moonClassName = styles.moon;
@@ -92,8 +154,11 @@ export function Cta() {
             </div>
           </div>
           <div className={styles.content}>
-            <h2 id="catalogo-titulo" className={styles.title}>
-              Sua próxima intenção <em>começa aqui.</em>
+            <h2 id="catalogo-titulo" className={styles.title} ref={titleRef}>
+              <span>Sua</span>{' '}
+              <span>próxima</span>{' '}
+              <span>intenção</span>{' '}
+              <em><span>começa</span>{' '}<span>aqui.</span></em>
             </h2>
             <div className={styles.actions}>
               <a

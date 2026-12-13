@@ -49,6 +49,7 @@ test('não exibe eyebrow e mantém título e botões sem mistura de cor', () => 
   const title = container.querySelector('#catalogo-titulo');
   expect(title).not.toBeNull();
   expect(title?.className).toContain('title');
+  expect(title?.textContent).toBe('Sua próxima intenção começa aqui.');
 
   const buttons = container.querySelectorAll('a[class*="btn"]');
   expect(buttons).toHaveLength(2);
@@ -60,7 +61,7 @@ test('não exibe eyebrow e mantém título e botões sem mistura de cor', () => 
   expect(moon?.className).toContain('moon-simplified');
 });
 
-test('só libera a leitura com o disco assentado e volta a ocultá-la no retorno', () => {
+test('só libera a leitura com o disco assentado e trava após concluir', () => {
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
     addEventListener() {},
@@ -74,16 +75,27 @@ test('só libera a leitura com o disco assentado e volta a ocultá-la no retorno
   Object.defineProperty(sticky, 'offsetHeight', { value: 1000 });
   const rect = vi.spyOn(section, 'getBoundingClientRect');
 
-  for (const [top, sweeping] of [[-220, true], [-270, false], [-260, true]] as const) {
+  for (const [top, sweeping] of [[-220, true], [-270, false], [-260, false], [-100, false]] as const) {
     rect.mockReturnValue(new DOMRect(0, top, 390, 1300));
     window.dispatchEvent(new Event('scroll'));
     expect(section.hasAttribute('data-cta-sweeping')).toBe(sweeping);
     expect(Number(section.style.getPropertyValue('--cta-reading')) < 1).toBe(sweeping);
+    expect(section.hasAttribute('data-cta-reveal')).toBe(!sweeping);
   }
 
   vi.stubGlobal('innerHeight', 1100);
   rect.mockReturnValue(new DOMRect(0, -200, 390, 1300));
   window.dispatchEvent(new Event('resize'));
+  expect(section.hasAttribute('data-cta-sweeping')).toBe(false);
+  expect(section.style.getPropertyValue('--cta-reading')).toBe('1');
+  expect(section.hasAttribute('data-cta-reveal')).toBe(true);
+
+  const catalogLink = section.querySelector('a')!;
+  catalogLink.focus();
+  expect(section.hasAttribute('data-cta-reveal')).toBe(false);
+  catalogLink.blur();
+  window.dispatchEvent(new Event('scroll'));
+  expect(section.hasAttribute('data-cta-reveal')).toBe(false);
   expect(section.hasAttribute('data-cta-sweeping')).toBe(false);
 });
 
