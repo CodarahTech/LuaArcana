@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import logoHorizontalClara from '../../../assets/logo/logo-horizontal-clara.svg';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
 import { getServerCtaTier, resolveCtaTier, subscribeCtaTier } from './ctaMoonTier';
@@ -8,8 +8,7 @@ const WHATSAPP_URL = 'https://wa.me/556892627164';
 const CATALOGO_URL = 'https://wa.me/c/556892627164';
 const INSTAGRAM_URL = 'https://www.instagram.com/_luaarcana';
 const INSTAGRAM_HANDLE = '@_luaarcana';
-const GLOW_THRESHOLD = 0.05;
-
+const MOON_SWEEP_END = 0.9;
 
 function CtaFooter() {
   return (
@@ -42,51 +41,29 @@ function CtaFooter() {
   );
 }
 
-function useCtaGlow(titleRef: RefObject<HTMLHeadingElement | null>, ready: boolean) {
-  const played = useRef(false);
-  useEffect(() => {
-    const title = titleRef.current;
-    if (!title || !ready || played.current) {
-      return;
-    }
-    played.current = true;
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (preference.matches) {
-      return;
-    }
-
-    const clearGlow = () => {
-      title.removeAttribute('data-cta-glow');
-      title.removeEventListener('animationend', clearGlow);
-      preference.removeEventListener('change', clearGlow);
-    };
-    title.addEventListener('animationend', clearGlow);
-    preference.addEventListener('change', clearGlow);
-    title.setAttribute('data-cta-glow', '');
-    return clearGlow;
-  }, [ready, titleRef]);
-}
-
 export function Cta() {
   const ctaRef = useRef<HTMLElement>(null);
-  const [arrived, setArrived] = useState(false);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const reachedGlowThreshold = useRef(false);
-  useEffect(() => {
+  const stickyRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
     const section = ctaRef.current;
-    if (!section) {return;}
+    const sticky = stickyRef.current;
+    if (!section || !sticky) {
+      return;
+    }
     const update = () => {
-      const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+      const viewportHeight = Math.max(sticky.offsetHeight, window.innerHeight);
+      const distance = Math.max(1, section.offsetHeight - viewportHeight) * MOON_SWEEP_END;
       const fraction = Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance));
       section.style.setProperty('--cta-reading', String(fraction));
-      if (!reachedGlowThreshold.current && fraction >= GLOW_THRESHOLD) {
-        reachedGlowThreshold.current = true;
-        setArrived(true);
-      }
+      section.toggleAttribute('data-cta-sweeping', fraction < 1);
     };
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     update();
-    return () => window.removeEventListener('scroll', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
   const tier = useSyncExternalStore(subscribeCtaTier, resolveCtaTier, getServerCtaTier);
 
@@ -94,8 +71,6 @@ export function Cta() {
   if (tier !== 'alto') {
     moonClassName = `${styles.moon} ${styles['moon-simplified']}`;
   }
-
-  useCtaGlow(titleRef, arrived);
 
   return (
     <>
@@ -107,7 +82,7 @@ export function Cta() {
         data-nav-offset="trigger-end"
         data-full-bleed
       >
-        <div className={styles.sticky}>
+        <div className={styles.sticky} ref={stickyRef}>
           <div className={styles.stars} aria-hidden="true" />
           <div className={moonClassName} data-cta-tier={tier} aria-hidden="true">
             <div className={styles['moon-halo']} />
@@ -117,7 +92,7 @@ export function Cta() {
             </div>
           </div>
           <div className={styles.content}>
-            <h2 id="catalogo-titulo" className={styles.title} ref={titleRef}>
+            <h2 id="catalogo-titulo" className={styles.title}>
               Sua próxima intenção <em>começa aqui.</em>
             </h2>
             <div className={styles.actions}>

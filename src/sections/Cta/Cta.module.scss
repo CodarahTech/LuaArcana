@@ -49,22 +49,12 @@
   font-weight: 300;
   font-size: clamp(2.6rem, 6.4vw, 6.2rem);
   line-height: 0.98;
-  color: $moon;
+  color: $night;
   letter-spacing: -0.005em;
-  text-shadow: 0 2px 0.28em rgb(0 0 0 / 65%);
-
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -0.95em -1.8em;
-    background:
-      radial-gradient(ellipse closest-side, rgb(10 12 20 / 88%) 72%, rgb(10 12 20 / 76%) 86%, transparent);
-    pointer-events: none;
-  }
+  text-shadow: 0 1px 0 rgb(255 255 255 / 45%);
 
   em {
-    color: $sky;
+    color: #142f48;
     font-style: italic;
   }
 }
@@ -88,9 +78,9 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid $sky;
-  background: rgb(10 12 20 / 73%);
-  color: $moon;
+  border: 1px solid rgb(10 12 20 / 55%);
+  background: rgb(236 238 242 / 84%);
+  color: $night;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
@@ -98,22 +88,26 @@
 
   &:hover,
   &:focus-visible {
-    background: $night;
-    border-color: $moon;
-    color: $moon;
+    background: #fff;
+    border-color: $night;
+    color: $night;
+    outline: 2px solid $night;
+    outline-offset: 4px;
   }
 }
 
 .btn-solid {
-  background: $moon;
-  color: $night;
-  border-color: $moon;
+  background: $night;
+  color: $moon;
+  border-color: $night;
 
   &:hover,
   &:focus-visible {
-    background: #287097;
-    border-color: #287097;
+    background: #1c4160;
+    border-color: #1c4160;
     color: $moon;
+    outline: 2px solid $night;
+    outline-offset: 4px;
   }
 }
 
@@ -219,20 +213,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .title[data-cta-glow] {
-    animation: arrival-glow 1s ease-out;
-  }
-}
-
-@keyframes arrival-glow {
-  0% {
-    opacity: 0.72;
-    text-shadow: 0 0 1.5rem rgb(186 198 214 / 90%);
-  }
-
-  100% {
-    opacity: 1;
-    text-shadow: 0 2px 0.28em rgb(0 0 0 / 65%);
+  // Keep the links keyboard-reachable and settle the disk in the same frame as focus.
+  .cta[data-cta-sweeping]:not(:focus-within) .content {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 

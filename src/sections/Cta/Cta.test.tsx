@@ -60,6 +60,33 @@ test('não exibe eyebrow e mantém título e botões sem mistura de cor', () => 
   expect(moon?.className).toContain('moon-simplified');
 });
 
+test('só libera a leitura com o disco assentado e volta a ocultá-la no retorno', () => {
+  vi.stubGlobal('matchMedia', () => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+  }));
+
+  const { container } = render(<Cta />);
+  const section = container.querySelector<HTMLElement>('#catalogo')!;
+  const sticky = section.firstElementChild!;
+  Object.defineProperty(section, 'offsetHeight', { value: 1300 });
+  Object.defineProperty(sticky, 'offsetHeight', { value: 1000 });
+  const rect = vi.spyOn(section, 'getBoundingClientRect');
+
+  for (const [top, sweeping] of [[-220, true], [-270, false], [-260, true]] as const) {
+    rect.mockReturnValue(new DOMRect(0, top, 390, 1300));
+    window.dispatchEvent(new Event('scroll'));
+    expect(section.hasAttribute('data-cta-sweeping')).toBe(sweeping);
+    expect(Number(section.style.getPropertyValue('--cta-reading')) < 1).toBe(sweeping);
+  }
+
+  vi.stubGlobal('innerHeight', 1100);
+  rect.mockReturnValue(new DOMRect(0, -200, 390, 1300));
+  window.dispatchEvent(new Event('resize'));
+  expect(section.hasAttribute('data-cta-sweeping')).toBe(false);
+});
+
 test('monta e desmonta todas as seções da fatia 2b em StrictMode sem erros', () => {
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
