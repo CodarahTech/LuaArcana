@@ -8,7 +8,7 @@ import {
   SphereGeometry,
   Vector2,
 } from 'three';
-import { makeRandom } from '../effects/noise';
+import { makeRandom } from '../../src/three/effects/noise';
 
 // Photo-matched proportions in scene units. The photos do not supply physical measurements.
 const reference = {

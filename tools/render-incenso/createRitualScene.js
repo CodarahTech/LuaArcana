@@ -10,7 +10,7 @@ import {
   ShaderMaterial,
   WebGLRenderer,
 } from 'three';
-import { disposeTree, runScene } from '../runScene';
+import { disposeTree, runScene } from '../../src/three/runScene';
 import { makeHolder, makeVareta } from './ritualIncenseModel';
 import { makeSmoke } from './ritualSmoke';
 

@@ -151,7 +151,7 @@ export function bindMoonFrames(layers: HTMLElement, initial: HTMLImageElement, i
 
     running = true;
     // Divide the transition across the intermediate frames of a scroll jump.
-    let stepDuration = 450 / Math.max(1, Math.abs(target - current));
+    let stepDuration = 560 / Math.max(1, Math.abs(target - current));
     while (!disposed && current !== target) {
       const next = nextFrame();
       const image = await cache.get(next);
@@ -165,10 +165,12 @@ export function bindMoonFrames(layers: HTMLElement, initial: HTMLImageElement, i
         break;
       }
 
-      stepDuration = Math.min(stepDuration, 450 / Math.abs(target - current));
+      stepDuration = Math.min(stepDuration, 560 / Math.max(1, Math.abs(target - current)));
       let duration = stepDuration;
-      if (!animate || motion.matches) {
+      if (!animate) {
         duration = 0;
+      } else if (motion.matches) {
+        duration = 120;
       }
 
       if (await display.show(image, duration)) {

@@ -10,20 +10,35 @@
   font-size: 0.82rem;
 }
 
+.card-wrap {
+  position: relative;
+  min-width: 0;
+}
+
 .card {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 0.6rem;
+  display: block;
   min-width: 0;
   padding: 0.8rem 0.95rem;
   border: 1px solid #46556b;
   border-radius: 0.55rem;
   background: #101825;
   text-decoration: none;
+  transition: border-color 0.25s ease;
 
   &:hover {
     border-color: $sky;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.card-inner {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  min-width: 0;
 }
 
 .card-art {
@@ -35,7 +50,6 @@
   place-items: center;
 }
 
-.card-scene,
 .card-photo {
   position: absolute;
   inset: 0;
@@ -48,13 +62,10 @@
   object-fit: contain;
 }
 
-.card-art:has(canvas) .card-photo {
-  visibility: hidden;
-}
-
 .card-meta {
   display: grid;
   gap: 0.22rem;
+  padding-left: 2.3rem;
   color: $sky;
   font-size: 0.84rem;
   line-height: 1.35;
@@ -71,4 +82,15 @@
   color: $moon;
   text-decoration: underline;
   text-underline-offset: 0.22em;
+}
+
+.card-incense {
+  position: absolute;
+  bottom: -0.95rem;
+  left: -1.35rem;
+  z-index: 1;
+  width: auto;
+  height: clamp(9.5rem, 23vh, 13.5rem);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgb(4 6 12 / 65%));
 }

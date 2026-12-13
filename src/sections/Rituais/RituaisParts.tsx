@@ -1,4 +1,4 @@
-import { type MouseEvent } from 'react';
+import { type MouseEvent, useEffect, useRef } from 'react';
 import type { FaseRitual } from '../../data/fases';
 import { MoonPhase } from '../../components/MoonPhase/MoonPhase';
 import { IncenseArt } from './IncenseArt';
@@ -21,6 +21,59 @@ export function PhasePanel({
   );
 }
 
+function animateCrossfade(element: HTMLElement | null, reduced: boolean): Animation | null {
+  if (!element || typeof element.animate !== 'function') {
+    return null;
+  }
+  if (reduced) {
+    return element.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+      duration: 120,
+      easing: 'ease',
+    });
+  }
+  return element.animate(
+    [
+      { opacity: 0.15, transform: 'translateY(4px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+    {
+      duration: 520,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    },
+  );
+}
+
+function useCardCrossfade(activeIndex: number) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const incenseRef = useRef<HTMLImageElement>(null);
+  const prevIndexRef = useRef(activeIndex);
+  const animsRef = useRef<Animation[]>([]);
+
+  useEffect(() => {
+    if (prevIndexRef.current === activeIndex) {
+      return;
+    }
+    prevIndexRef.current = activeIndex;
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const anim of animsRef.current) {
+      anim.cancel();
+    }
+    animsRef.current = [innerRef.current, incenseRef.current]
+      .map((el) => animateCrossfade(el, reduced))
+      .filter((anim): anim is Animation => anim !== null);
+  }, [activeIndex]);
+
+  useEffect(() => () => {
+    for (const anim of animsRef.current) {
+      anim.cancel();
+    }
+  }, []);
+
+  return { innerRef, incenseRef };
+}
+
 export function SuggestedIncenseList({
   fases,
   activeIndex,
@@ -28,6 +81,15 @@ export function SuggestedIncenseList({
   readonly fases: readonly FaseRitual[];
   readonly activeIndex: number;
 }) {
+  const { innerRef, incenseRef } = useCardCrossfade(activeIndex);
+
+  useEffect(() => {
+    for (const fase of fases) {
+      const preload = new Image();
+      preload.src = `${import.meta.env.BASE_URL}rituais/incenso-canto-${fase.incenso.slug}.webp`;
+    }
+  }, [fases]);
+
   const product = fases[activeIndex]?.incenso;
   if (!product) {
     return null;
@@ -36,21 +98,37 @@ export function SuggestedIncenseList({
   return (
     <div className={styles.product}>
       <p className={styles.suggest}>Incenso sugerido</p>
-      <a
-        className={styles.card}
-        aria-label={product.nome + ', ' + product.preco + '. Pedir no WhatsApp'}
-        data-incense-card
-        href={product.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <IncenseArt product={product} />
-        <div className={styles['card-meta']}>
-          <strong>{product.nome}</strong>
-          <span>{product.preco}</span>
-          <span className={styles.cta}>Pedir no WhatsApp</span>
-        </div>
-      </a>
+      <div className={styles['card-wrap']}>
+        <a
+          className={styles.card}
+          aria-label={product.nome + ', ' + product.preco + '. Pedir no WhatsApp'}
+          data-incense-card
+          href={product.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div ref={innerRef} className={styles['card-inner']}>
+            <IncenseArt product={product} />
+            <div className={styles['card-meta']}>
+              <strong>{product.nome}</strong>
+              <span>{product.preco}</span>
+              <span className={styles.cta}>Pedir no WhatsApp</span>
+            </div>
+          </div>
+        </a>
+        <img
+          key={product.slug}
+          ref={incenseRef}
+          className={styles['card-incense']}
+          src={`${import.meta.env.BASE_URL}rituais/incenso-canto-${product.slug}.webp`}
+          alt=""
+          width="282"
+          height="776"
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
     </div>
   );
 }

@@ -8,6 +8,7 @@ export function useRitualPhase() {
   const [turn, setTurn] = useState(0);
   const [animate, setAnimate] = useState(false);
   const selecting = useRef(false);
+  const selectTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const section = document.getElementById('rituais');
@@ -20,7 +21,10 @@ export function useRitualPhase() {
     };
     window.addEventListener('scroll', update, { passive: true });
     update();
-    return () => window.removeEventListener('scroll', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.clearTimeout(selectTimer.current);
+    };
   }, []);
 
   function selectLocal(index: number) {
@@ -37,7 +41,8 @@ export function useRitualPhase() {
       if (lenis) {lenis.scrollTo(top, { duration: 1 });}
       else {window.scrollTo({ top, behavior: 'smooth' });}
     });
-    window.setTimeout(() => { selecting.current = false; }, 1100);
+    window.clearTimeout(selectTimer.current);
+    selectTimer.current = window.setTimeout(() => { selecting.current = false; }, 1100);
   }
 
   const activeIndex = Math.min(lastPhase, Math.round(turn * lastPhase));
