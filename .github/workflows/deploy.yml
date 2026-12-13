@@ -1,0 +1,177 @@
+name: Deploy
+
+'on':
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    name: Publish dist to deploy branch
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+      - name: Reject Git metadata in downloaded site
+        shell: bash
+        run: |
+          site="$GITHUB_WORKSPACE/site"
+          git_entry=$(find "$site" -iname .git -print -quit)
+          if [ -n "$git_entry" ]; then
+            echo "The site artifact contains a .git entry." >&2
+            exit 1
+          fi
+      - name: Publish built site to deploy branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          # Keep this validator in sync with luaarcana-prod-update.sh.
+          validar_release() {
+            local dir=$1
+            [ -f "$dir/index.html" ] && [ ! -L "$dir/index.html" ] && [ -s "$dir/index.html" ] || return 1
+            python3 -I - "$dir" <<'PYTHON'
+          import re
+          import sys
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+
+          class ReleaseHTML(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.root_tag = None
+                  self.rendered = False
+                  self.template_pending = False
+                  self.blocked = False
+                  self.assets = {"js": set(), "css": set()}
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = {key: value or "" for key, value in attrs}
+                  if self.root_tag and tag not in {"script", "style", "template", "link", "meta"}:
+                      self.rendered = True
+                  if attrs.get("id") == "root":
+                      self.root_tag = tag
+                  if tag == "meta" and attrs.get("name", "").lower() in {"robots", "googlebot", "bingbot"}:
+                      directives = re.split(r"[\s,]+", attrs.get("content", "").lower())
+                      self.blocked |= bool({"noindex", "none"}.intersection(directives))
+                  if tag == "script":
+                      self.add_asset(attrs.get("src", ""), "js")
+                  if tag == "link" and "stylesheet" in attrs.get("rel", "").lower().split():
+                      self.add_asset(attrs.get("href", ""), "css")
+
+              def handle_endtag(self, tag):
+                  if tag == self.root_tag:
+                      self.root_tag = None
+
+              def handle_comment(self, data):
+                  if data.strip() == "app-html":
+                      self.template_pending = True
+
+              def add_asset(self, url, ext):
+                  if url.startswith("/assets/") and url.endswith(f".{ext}"):
+                      if not re.fullmatch(r"/assets/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+", url):
+                          sys.exit(f"URL de asset inválida: {url}")
+                      if {".", ".."}.intersection(url.split("/")):
+                          sys.exit(f"caminho de asset inválido: {url}")
+                      self.assets[ext].add(url)
+
+
+          release = Path(sys.argv[1])
+          html = ReleaseHTML()
+          html.feed((release / "index.html").read_text(encoding="utf-8"))
+          html.close()
+          if not html.rendered or html.template_pending or html.blocked:
+              sys.exit("HTML da release precisa ter conteúdo pré-renderizado na raiz da aplicação e permitir indexação")
+          for ext, urls in html.assets.items():
+              if not urls:
+                  sys.exit(f"HTML da release sem entrada {ext.upper()} em /assets/")
+              for url in sorted(urls):
+                  asset = release / url.lstrip("/")
+                  if not asset.is_file() or asset.is_symlink() or not asset.stat().st_size:
+                      sys.exit(f"asset ausente, vazio ou link simbólico na release: {url}")
+                  print(url)
+          PYTHON
+          }
+
+          deploy_dir=$(mktemp -d "$RUNNER_TEMP/luaarcana-deploy.XXXXXX")
+          cd "$deploy_dir"
+          git init -b deploy
+          cp -a -- "$GITHUB_WORKSPACE/site/." .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config credential.helper '!gh auth git-credential'
+          git remote add origin "https://github.com/$GH_REPO.git"
+          git add --force --all
+          git commit -m 'chore: publicando build de produção'
+
+          # The board checks the extracted archive, including Git export attributes.
+          release=$(mktemp -d "$RUNNER_TEMP/luaarcana-release.XXXXXX")
+          git archive --format=tar HEAD |
+            tar --extract --directory="$release" --no-same-owner --no-same-permissions
+          symlink=$(find "$release" -type l -print -quit)
+          if [ -n "$symlink" ]; then
+            echo "The archived site contains a symbolic link." >&2
+            exit 1
+          fi
+          if ! validar_release "$release"; then
+            echo "The archived site failed static release validation." >&2
+            exit 1
+          fi
+
+          deploy_ref=refs/heads/deploy
+          published_sha=
+          published_ref=$(git ls-remote --refs origin "$deploy_ref")
+          if [ -n "$published_ref" ]; then
+            git fetch --quiet --depth=1 origin "$deploy_ref:refs/remotes/origin/deploy"
+            published_sha=$(git rev-parse --verify 'refs/remotes/origin/deploy^{commit}')
+            published_tree=$(git rev-parse "$published_sha^{tree}")
+            built_tree=$(git rev-parse 'HEAD^{tree}')
+            if [ "$built_tree" = "$published_tree" ]; then
+              echo "The deploy branch already has this site. Skipping push."
+              exit 0
+            fi
+          fi
+
+          current=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [ "$current" != "$SOURCE_SHA" ]; then
+            echo "A newer commit is on main. Skipping this build."
+            exit 0
+          fi
+          # An empty expected SHA requires the remote ref to be absent.
+          git push --force-with-lease="$deploy_ref:$published_sha" origin "HEAD:$deploy_ref"
