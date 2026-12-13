@@ -28,6 +28,9 @@
   position: absolute;
   inset: 0;
 
+  // Keep the card depth and stacking inside the stage, below the intro.
+  z-index: 0;
+
   &:not([data-tarot-flat]) {
     transform-style: preserve-3d;
   }
@@ -35,12 +38,17 @@
 
 .title-wrap {
   position: absolute;
+  z-index: 1;
   left: 50%;
   top: 50%;
   width: min(92vw, 1100px);
   transform: translate(-50%, -50%);
   text-align: center;
-  transform-style: preserve-3d;
+  pointer-events: none;
+
+  &:not([inert]) > * {
+    pointer-events: auto;
+  }
 }
 
 .title {
@@ -132,11 +140,11 @@
 .stage[data-tarot-idle] .card {
   --float-delay: -1s;
 
-  &:nth-child(2n) {
+  &:nth-child(2n + 1) {
     --float-delay: -3s;
   }
 
-  &:nth-child(3n) {
+  &:nth-child(3n + 2) {
     --float-delay: -5s;
   }
 
@@ -221,10 +229,6 @@
   margin-top: 0.2rem;
 }
 
-.title-wrap[inert] {
-  pointer-events: none;
-}
-
 @media (max-width: 820px) {
   .tarot {
     min-height: max(640px, calc(100svh - 6.5rem));
@@ -233,13 +237,13 @@
   .card {
     --w: clamp(68px, 19vw, 104px);
   }
-
-  .stage[data-tarot-idle] .card:not(:nth-child(3n + 1)) .face:not(.face-front) {
-    animation: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stage[data-tarot-idle] .card .face:not(.face-front) {
+    animation: none;
+  }
+
   .title-wrap,
   .card,
   .reveal {

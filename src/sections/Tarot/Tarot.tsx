@@ -101,12 +101,6 @@ function TarotStage({
   return (
     <div className={styles.scene}>
       <div ref={stageRef} className={styles.stage} style={stageStyle}>
-        <TarotTitleOverlay
-          titleWrapRef={titleWrapRef}
-          inert={state.revealed || state.busy}
-          disabled={controlsDisabled}
-          onDraw={() => onDraw()}
-        />
         {slots.map((slot) => {
           let result = null;
           if (state.revealed && state.chosenSlot === slot) {
@@ -123,6 +117,12 @@ function TarotStage({
           );
         })}
       </div>
+      <TarotTitleOverlay
+        titleWrapRef={titleWrapRef}
+        inert={state.revealed || state.busy}
+        disabled={controlsDisabled}
+        onDraw={() => onDraw()}
+      />
     </div>
   );
 }
