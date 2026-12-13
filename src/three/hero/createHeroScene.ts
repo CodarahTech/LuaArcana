@@ -34,7 +34,7 @@ export function createHeroScene(options: SceneOptions) {
   };
 
   return runScene(options, {
-    createRenderer: () => createHeroRenderer(options.tier, mobile),
+    createRenderer: () => createHeroRenderer(options.tier),
     setup: (renderer: THREE.WebGLRenderer) => createHeroSetup(options, shared, renderer),
   });
 }

@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import type { SceneOptions } from '../hostTypes';
 import { clearHeroControls, markHeroSceneReady, notifyHeroControls, type HeroSceneControls } from './heroBridge';
-import { createFakeWater } from './fakeWater';
 import { applyMoonExitProgress, createHeroStep, createPointerTracker, updateHeroViewport } from './heroCamera';
 import { createMoonMesh, getMoonScreenPos } from './moon';
 import { createHeroIncense, type HeroIncenseAssembly } from './plate';
@@ -31,12 +30,9 @@ function setupSceneLighting(scene: THREE.Scene) {
   fill.position.set(4, 2, 6);
   scene.add(fill);
 }
-function resolveTierConfig(tier: 'moderado' | 'alto', mobile: boolean) {
-  if (tier === 'alto' && !mobile) {
+function resolveTierConfig(tier: 'moderado' | 'alto') {
+  if (tier === 'alto') {
     return { stars: 2200, smoke: 1400, motes: 140, mirrorScale: 0.4 };
-  }
-  if (mobile) {
-    return { stars: 520, smoke: 360, motes: 36, mirrorScale: 0.18 };
   }
   return { stars: 900, smoke: 650, motes: 60, mirrorScale: 0.25 };
 }
@@ -121,42 +117,6 @@ function createRuntimeRefs(shared: HeroSharedState) {
     ringInfo: { cx: 0, cy: 1.95, r: 1.3 },
   };
 }
-function limitParticles(points: THREE.Points, count: number, scale: number) {
-  const geometry = points.geometry as THREE.BufferGeometry & { setDrawRange(start: number, count: number): void };
-  geometry.setDrawRange(0, Math.round(count * scale));
-}
-function createQualityUpdater(
-  options: SceneOptions,
-  shared: HeroSharedState,
-  refs: ReturnType<typeof createRuntimeRefs>,
-  fakeWater: ReturnType<typeof createFakeWater>,
-  getActive: () => ReturnType<typeof assembleHeroGroup> | undefined,
-  updateDimensions: (mirrorScale: number) => void,
-) {
-  return (quality: number) => {
-    const useMirror = quality < 2;
-    (refs.mirror as unknown as { visible: boolean }).visible = useMirror;
-    fakeWater.visible = !useMirror;
-    (refs.incense.ashPieces as unknown as { visible: boolean }).visible = useMirror;
-    const cfg = resolveTierConfig(options.tier, shared.mobile);
-    const active = getActive();
-    if (active) {
-      for (const plane of active.mist) {
-        (plane as THREE.Mesh & { visible: boolean }).visible = useMirror;
-      }
-      const smokeScale = [1, 0.6, 0.35, 0.2][quality] ?? 1;
-      const particleScale = [1, 0.7, 0.4, 0.25][quality] ?? 1;
-      limitParticles(active.smoke.points, active.smoke.count, smokeScale);
-      limitParticles(active.stars, cfg.stars, particleScale);
-      limitParticles(active.motes, cfg.motes, particleScale);
-    }
-    if (quality === 0) {
-      updateDimensions(cfg.mirrorScale);
-    } else {
-      updateDimensions(0.2);
-    }
-  };
-}
 export function createHeroSetup(
   options: SceneOptions,
   shared: HeroSharedState,
@@ -167,7 +127,6 @@ export function createHeroSetup(
   camera.position.copy(shared.camBase);
   setupSceneLighting(scene);
   const refs = createRuntimeRefs(shared);
-  const fakeWater = createFakeWater(shared);
   let pendingPointer: PointerEvent | undefined;
   let active: ReturnType<typeof assembleHeroGroup> | undefined;
   let activeMirrorScale = 0.4;
@@ -208,11 +167,10 @@ export function createHeroSetup(
   });
   const controls = createControlsProxy(options, shared, camera, () => active?.moonMesh ?? null);
   const load = async (tier: 'moderado' | 'alto') => {
-    const cfg = resolveTierConfig(tier, shared.mobile);
+    const cfg = resolveTierConfig(tier);
     activeMirrorScale = cfg.mirrorScale;
     const dpr = renderer.getPixelRatio();
     const built = assembleHeroGroup(shared, dpr, cfg, refs.mirror, refs.incense);
-    built.group.add(fakeWater);
     active = built;
     syncDimensions(true);
     try {
@@ -224,21 +182,17 @@ export function createHeroSetup(
     markHeroSceneReady();
     return built.group;
   };
-  const setQuality = createQualityUpdater(options, shared, refs, fakeWater, () => active, (scale) => {
-    activeMirrorScale = scale;
-    syncDimensions(true);
-  });
   const close = () => {
     window.removeEventListener('pointermove', onPointerMove);
     clearHeroControls(options.host);
     refs.mirror.dispose();
     active?.smoke.dispose();
   };
-  return { scene, camera, load, close, setQuality };
+  return { scene, camera, load, close };
 }
-export function createHeroRenderer(tier: 'moderado' | 'alto', mobile: boolean) {
+export function createHeroRenderer(tier: 'moderado' | 'alto') {
   const renderer = new THREE.WebGLRenderer({
-    antialias: tier === 'alto' && !mobile,
+    antialias: tier === 'alto',
     powerPreference: 'high-performance',
   });
   renderer.setClearColor(HERO_COLORS.night, 1);

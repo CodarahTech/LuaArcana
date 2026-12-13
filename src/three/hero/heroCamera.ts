@@ -158,9 +158,6 @@ export function createHeroStep(params: HeroStepParams) {
   return () => {
     params.syncDimensions();
     const now = performance.now();
-    if (params.mobile && now - lastClock < 32) {
-      return;
-    }
     const dt = Math.min((now - lastClock) / 1000, 0.05);
     lastClock = now;
     const ptrEvent = params.consumePointer();

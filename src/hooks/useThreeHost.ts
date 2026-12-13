@@ -128,15 +128,9 @@ async function loadScene(
   signal: AbortSignal,
   onFallback: () => void,
 ) {
-  const signals = navigator as Navigator & {
-    deviceMemory?: number;
-    connection?: { saveData?: boolean };
-  };
   const override = readOverride(allowTierOverride);
   const tier = initialTier({
     reducedMotion,
-    saveData: signals.connection?.saveData,
-    memory: signals.deviceMemory,
     override,
   });
   if (tier === 'estatico' || !window.WebGL2RenderingContext) {
