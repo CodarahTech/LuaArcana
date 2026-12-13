@@ -152,6 +152,22 @@ html[class~='has-cursor'] .product-dialog :is(a, button) {
     400 0.82rem / 1.6 Montserrat,
     system-ui,
     sans-serif;
+
+  &:has(+ .dialog-details) {
+    margin-block-end: 0;
+  }
+}
+
+.dialog-details {
+  width: 100%;
+  margin: 0;
+  padding-block-start: 0.65rem;
+  border-top: 1px solid rgb(232 162 92 / 28%);
+  color: #e8a25c;
+  font:
+    italic 500 1.05rem / 1.35 'Cormorant Garamond',
+    Georgia,
+    serif;
 }
 
 .dialog-price {

@@ -105,7 +105,11 @@ export const catalogo = [
     "linha": "Vitalidade, coragem e prosperidade",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Uma combinação vibrante que une o frescor cítrico da laranja ao toque quente e marcante da pimenta. Associado à energia, à coragem e à prosperidade, é ideal para acompanhar novos projetos, despertar a motivação e fortalecer as intenções de crescimento. Incenso 100% artesanal Lua Arcana • Duração aproximada: 1 hora por vareta.",
+    "descricao": "Uma combinação vibrante que une o frescor cítrico da laranja ao toque quente e marcante da pimenta. Associado à energia, à coragem e à prosperidade, é ideal para acompanhar novos projetos, despertar a motivação e fortalecer as intenções de crescimento.",
+    "detalhes": [
+      "Incenso 100% artesanal Lua Arcana",
+      "Duração aproximada: 1 hora por vareta."
+    ],
     "cores": {
       "vareta": [
         "vermelho-alaranjado"
@@ -135,7 +139,11 @@ export const catalogo = [
     "linha": "Amor, harmonia e encanto",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Floral, elegante e envolvente, a gardênia inspira delicadeza, afeto e serenidade. Seu perfume é perfeito para criar uma atmosfera acolhedora, acompanhar rituais de amor-próprio e trazer um toque de encanto ao cotidiano. Incenso 100% artesanal Lua Arcana • Duração aproximada: 1 hora por vareta.",
+    "descricao": "Floral, elegante e envolvente, a gardênia inspira delicadeza, afeto e serenidade. Seu perfume é perfeito para criar uma atmosfera acolhedora, acompanhar rituais de amor-próprio e trazer um toque de encanto ao cotidiano.",
+    "detalhes": [
+      "Incenso 100% artesanal Lua Arcana",
+      "Duração aproximada: 1 hora por vareta."
+    ],
     "cores": {
       "vareta": [
         "amarelo vivo"
@@ -165,7 +173,11 @@ export const catalogo = [
     "linha": "Espiritualidade, equilíbrio e proteção",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Com aroma amadeirado, aconchegante e profundo, o sândalo é tradicionalmente utilizado em práticas meditativas e espirituais. Ideal para momentos de oração, concentração, equilíbrio interior e conexão com o sagrado. Incenso artesanal Lua Arcana • Duração aproximada: 1 hora por vareta.",
+    "descricao": "Com aroma amadeirado, aconchegante e profundo, o sândalo é tradicionalmente utilizado em práticas meditativas e espirituais. Ideal para momentos de oração, concentração, equilíbrio interior e conexão com o sagrado.",
+    "detalhes": [
+      "Incenso artesanal Lua Arcana",
+      "Duração aproximada: 1 hora por vareta."
+    ],
     "cores": {
       "vareta": [
         "marrom-escuro"
@@ -195,7 +207,12 @@ export const catalogo = [
     "linha": "Introspecção e conexão espiritual",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Uma combinação especial de sândalo, rosas, Palo Santo e gardênia, reunindo notas amadeiradas e florais. Criado para acompanhar momentos de introspecção, autocuidado e conexão com a própria espiritualidade. Seleção artesanal Lua Arcana • 4 aromas • Duração aproximada: 1 hora por vareta.",
+    "descricao": "Uma combinação especial de sândalo, rosas, Palo Santo e gardênia, reunindo notas amadeiradas e florais. Criado para acompanhar momentos de introspecção, autocuidado e conexão com a própria espiritualidade.",
+    "detalhes": [
+      "Seleção artesanal Lua Arcana",
+      "4 aromas",
+      "Duração aproximada: 1 hora por vareta."
+    ],
     "cores": {
       "vareta": [
         "amarela",
@@ -228,7 +245,11 @@ export const catalogo = [
     "linha": "Limpeza, proteção e clareza",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Com aroma amadeirado e marcante, o Palo Santo é tradicionalmente associado à purificação e à proteção espiritual. Ideal para acompanhar rituais de limpeza energética, meditação e renovação das intenções. Incenso artesanal Lua Arcana • Duração aproximada: 1 hora por vareta.",
+    "descricao": "Com aroma amadeirado e marcante, o Palo Santo é tradicionalmente associado à purificação e à proteção espiritual. Ideal para acompanhar rituais de limpeza energética, meditação e renovação das intenções.",
+    "detalhes": [
+      "Incenso artesanal Lua Arcana",
+      "Duração aproximada: 1 hora por vareta."
+    ],
     "cores": {
       "vareta": [
         "marrom-dourado"
@@ -258,7 +279,11 @@ export const catalogo = [
     "linha": "Amor, tranquilidade e autoestima",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Com um perfume floral delicado e romântico, o incenso de rosas é um convite ao amor-próprio, à ternura e ao acolhimento. Perfeito para momentos de autocuidado, conexão afetiva e harmonização do ambiente. Incenso 100% artesanal Lua Arcana • Duração aproximada: 1 hora por vareta.",
+    "descricao": "Com um perfume floral delicado e romântico, o incenso de rosas é um convite ao amor-próprio, à ternura e ao acolhimento. Perfeito para momentos de autocuidado, conexão afetiva e harmonização do ambiente.",
+    "detalhes": [
+      "Incenso 100% artesanal Lua Arcana",
+      "Duração aproximada: 1 hora por vareta."
+    ],
     "cores": {
       "vareta": [
         "magenta",
@@ -289,7 +314,11 @@ export const catalogo = [
     "linha": "Proteção e limpeza energética",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Inspirado no simbolismo protetor da turmalina negra, é indicado para rituais de purificação, afastamento de energias densas e fortalecimento da proteção espiritual. Uma escolha para momentos de renovação e equilíbrio do ambiente. Incenso artesanal Lua Arcana • Duração aproximada: 40 minutos por vareta.",
+    "descricao": "Inspirado no simbolismo protetor da turmalina negra, é indicado para rituais de purificação, afastamento de energias densas e fortalecimento da proteção espiritual. Uma escolha para momentos de renovação e equilíbrio do ambiente.",
+    "detalhes": [
+      "Incenso artesanal Lua Arcana",
+      "Duração aproximada: 40 minutos por vareta."
+    ],
     "cores": {
       "vareta": [
         "preta"
@@ -319,7 +348,11 @@ export const catalogo = [
     "linha": "Alegria, bem-estar e renovação",
     "categoria": "incenso",
     "preco": "R$ 18,00",
-    "descricao": "Um encontro delicado de aromas florais que transmite leveza, alegria e frescor. Ideal para perfumar o ambiente, renovar as intenções e transformar momentos simples em experiências de bem-estar. Incenso 100% artesanal Lua Arcana • Duração aproximada: 1 hora por vareta.",
+    "descricao": "Um encontro delicado de aromas florais que transmite leveza, alegria e frescor. Ideal para perfumar o ambiente, renovar as intenções e transformar momentos simples em experiências de bem-estar.",
+    "detalhes": [
+      "Incenso 100% artesanal Lua Arcana",
+      "Duração aproximada: 1 hora por vareta."
+    ],
     "cores": {
       "vareta": [
         "roxo-berinjela"

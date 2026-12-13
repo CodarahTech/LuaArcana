@@ -146,12 +146,20 @@ export function ProductModal({
   const { dialogRef, closeRef, orderRef, onKeyDown } = useProductDialog(trigger, dismiss);
   const titleId = `${vitrineAnchorId(item.slug)}-dialog-titulo`;
   const descriptionId = `${titleId}-descricao`;
+  const details = item.detalhes?.join(' · ');
+  let descriptionIds = descriptionId;
+  let detailRow;
+  if (details) {
+    const detailsId = `${titleId}-detalhes`;
+    descriptionIds += ` ${detailsId}`;
+    detailRow = <p id={detailsId} className={styles['dialog-details']}>{details}</p>;
+  }
   return (
     <dialog
       ref={dialogRef}
       className={styles['product-dialog']}
       aria-labelledby={titleId}
-      aria-describedby={descriptionId}
+      aria-describedby={descriptionIds}
       data-section-scroll-native
       data-lenis-prevent
       onCancel={(event) => {
@@ -176,6 +184,7 @@ export function ProductModal({
         <div className={styles['dialog-content']}>
           <h2 id={titleId} className={styles['dialog-title']}>{item.nome}</h2>
           <p id={descriptionId} className={styles['dialog-description']}>{item.descricao}</p>
+          {detailRow}
           <p className={styles['dialog-price']}>{item.preco}</p>
           <a ref={orderRef} className={styles['dialog-cta']} href={item.whatsappUrl} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon /> Pedir no WhatsApp

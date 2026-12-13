@@ -14,6 +14,7 @@ export interface ProdutoVitrine {
   readonly preco: string;
   readonly precoCentavos: number;
   readonly descricao: string;
+  readonly detalhes?: readonly string[];
   readonly whatsappUrl: string;
   readonly dimensoes: { readonly largura: number; readonly altura: number };
 }

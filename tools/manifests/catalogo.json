@@ -2,7 +2,7 @@
   "encoder": "sharp 0.34.5",
   "quality": 75,
   "maxWidth": 640,
-  "sourceJsonSha256": "2c7a18c961ebea08184db4b860fc3eed34e1bfff3dff4a7ff4c366a8407d06a6",
+  "sourceJsonSha256": "f07e1ac50ce71106ec2bf52fcd6582f980227eb20315b9b553680881e0dc4a0b",
   "produtos": [
     {
       "slug": "baunilha-black",
