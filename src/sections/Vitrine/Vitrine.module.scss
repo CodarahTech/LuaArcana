@@ -17,7 +17,7 @@
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.65rem 1.5rem;
 }
@@ -38,6 +38,14 @@
   em {
     color: $sky;
   }
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0.55rem 0 0;
+  color: $sky;
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 .chips {
@@ -187,6 +195,16 @@
     width: 0.85rem;
     height: 0.85rem;
     flex-shrink: 0;
+  }
+}
+
+.store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+
+  .cta {
+    font-size: 0.8125rem;
   }
 }
 

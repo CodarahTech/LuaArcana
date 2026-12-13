@@ -3,6 +3,7 @@ import { catalogo } from '../../data/catalogo.js';
 import { CollectionLinks, ProductCard } from './VitrineParts';
 import { VitrineErro } from './VitrineFallback';
 import {
+  CATALOGO_GERAL_URL,
   defaultFotos,
   listarColecoes,
   type ColecaoVitrine,
@@ -14,6 +15,41 @@ import { bindVitrineMotion } from './vitrineMotion';
 import styles from './Vitrine.module.scss';
 
 export type { FotoCatalogo, ProdutoVitrine, VitrineProps } from './vitrineCatalog';
+
+const COMO_CHEGAR_URL =
+  'https://www.google.com/maps/search/?api=1&query=Lua+Arcana+Via+Verde+Shopping+Rio+Branco';
+
+function StoreIntro() {
+  return (
+    <div>
+      <h2 id="produtos-titulo" className={styles.title}>
+        Incensos para cada <em>intenção.</em>
+      </h2>
+      <p className={styles.intro}>
+        Encontre incensos e incensários em Rio Branco na loja da Lua Arcana, no Via Verde
+        Shopping. Lá também tem cristais. As vendas são só na cidade.
+      </p>
+      <div className={styles['store-links']}>
+        <a
+          className={styles.cta}
+          href={CATALOGO_GERAL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Catálogo no WhatsApp
+        </a>
+        <a
+          className={styles.cta}
+          href={COMO_CHEGAR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Como chegar
+        </a>
+      </div>
+    </div>
+  );
+}
 
 function ShowcaseSection({
   colecoes,
@@ -44,9 +80,7 @@ function ShowcaseSection({
     >
       <div className={styles.content}>
         <header className={styles.head}>
-          <h2 id="produtos-titulo" className={styles.title}>
-            Incensos para cada <em>intenção.</em>
-          </h2>
+          <StoreIntro />
           <CollectionLinks colecoes={colecoes} />
         </header>
         {colecoes.map((colecao, index) => (
