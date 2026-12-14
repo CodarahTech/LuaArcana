@@ -52,13 +52,11 @@ function resolveProfile(quality: Quality, mobile: boolean, still: boolean): Hero
 }
 
 function setupSceneLighting(scene: THREE.Scene) {
-  scene.add(new THREE.HemisphereLight(0x2a3a66, 0x05060a, 0.9));
   const moonLight = new THREE.DirectionalLight(0xbcd0ee, 2.2);
   moonLight.position.set(-2, 8, -12);
-  scene.add(moonLight);
   const fill = new THREE.DirectionalLight(0x6f8fbf, 0.35);
   fill.position.set(4, 2, 6);
-  scene.add(fill);
+  scene.add(new THREE.HemisphereLight(0x2a3a66, 0x05060a, 0.9), moonLight, fill);
 }
 
 function createControls(
@@ -70,16 +68,12 @@ function createControls(
   return {
     uIntro: shared.uIntro,
     state: shared.state,
-    moonScreen: () =>
-      getMoonScreenPos(
-        camera,
-        shared.moonPos,
-        host.clientWidth || window.innerWidth,
-        host.clientHeight || window.innerHeight,
-      ),
-    setExitProgress(progress) {
-      applyMoonExitProgress(shared, moon, progress);
+    moonScreen() {
+      const width = host.clientWidth || window.innerWidth;
+      const height = host.clientHeight || window.innerHeight;
+      return getMoonScreenPos(camera, shared.moonPos, width, height);
     },
+    setExitProgress: (progress) => applyMoonExitProgress(shared, moon, progress),
     setGyro(x, y) {
       shared.state.gyro = { x, y };
     },
@@ -92,39 +86,46 @@ function createHeroGroup(shared: HeroSharedState, initial: HeroProfile) {
   const moon = createMoonMesh(uTime, uIntro, shared.moonPos);
   clipMoonAtWater(moon);
   const incense = createHeroIncense(uTime);
-  const stars = createStars(initial.stars, initial.dpr, uTime, uIntro);
+  const maxStars = resolveProfile('alto', shared.mobile, initial.still).stars;
+  const stars = createStars(maxStars, initial.dpr, uTime, uIntro);
   let smoke = new Smoke({ count: initial.smoke, pixelRatio: initial.dpr });
   let mirror: ReturnType<typeof createWaterMirror> | null = null;
   let highEffects: THREE.Group | null = null;
   let motes: ReturnType<typeof createAirMotes> | undefined;
-  if (initial.label === 'alto') {
-    mirror = createWaterMirror(uTime, uExposure);
-    highEffects = new THREE.Group();
-    motes = createAirMotes(initial.motes, HERO_WATER_Y, initial.dpr, uTime, uIntro);
-    highEffects.add(motes, ...createMistPlanes(uTime, uIntro, uExposure));
-    group.add(mirror, highEffects);
-  } else {
-    group.add(createFakeWater(shared));
-  }
+  let fakeWater: ReturnType<typeof createFakeWater> | null = null;
   group.add(createSkyDome(uTime, uIntro, shared.moonDir, uExposure), moon, incense.root, stars, smoke.points);
 
   function disposeMirror() {
-    if (mirror) {
-      mirror.removeFromParent();
-      mirror.geometry.dispose();
-      mirror.dispose();
-      mirror = null;
+    mirror?.removeFromParent();
+    mirror?.geometry.dispose();
+    mirror?.dispose();
+    mirror = null;
+  }
+
+  function syncEnvironment(next: HeroProfile) {
+    if (next.label === 'alto' && !mirror) {
+      mirror = createWaterMirror(uTime, uExposure);
+      motes = createAirMotes(next.motes, HERO_WATER_Y, next.dpr, uTime, uIntro);
+      highEffects = new THREE.Group().add(motes, ...createMistPlanes(uTime, uIntro, uExposure));
+      group.add(mirror, highEffects);
+      if (fakeWater) {
+        disposeTree(fakeWater);
+        fakeWater = null;
+      }
+    } else if (next.label !== 'alto' && !fakeWater) {
+      fakeWater = createFakeWater(shared);
+      group.add(fakeWater);
+      disposeMirror();
+      if (highEffects) {
+        disposeTree(highEffects);
+        highEffects = null;
+        motes = undefined;
+      }
     }
   }
 
   function applyProfile(next: HeroProfile) {
-    if (highEffects && next.label !== 'alto') {
-      group.add(createFakeWater(shared));
-      disposeMirror();
-      disposeTree(highEffects);
-      highEffects = null;
-      motes = undefined;
-    }
+    syncEnvironment(next);
     stars.geometry.setDrawRange(0, next.stars);
     if (next.smoke !== smoke.count) {
       const replacement = new Smoke({ count: next.smoke, pixelRatio: next.dpr });
@@ -142,6 +143,7 @@ function createHeroGroup(shared: HeroSharedState, initial: HeroProfile) {
     }
   }
 
+  applyProfile(initial);
   return {
     group, moon, incense, applyProfile, disposeMirror, updatePixelRatio,
     getMirror: () => mirror,
@@ -179,13 +181,12 @@ export function createHeroSetup(
   const built = createHeroGroup(shared, profiles.initialProfile);
   const pointerTarget = new THREE.Vector2();
   const mouse: SmokeMouseState = { x: 0, y: 0, vx: 0, vy: 0, active: false, lastMove: 0 };
-  const ringInfo = { cx: 0, cy: 1.95, r: 1.3 };
   let pendingPointer: PointerEvent | undefined;
   const onPointerMove = (event: PointerEvent) => {
     pendingPointer = event;
   };
   window.addEventListener('pointermove', onPointerMove, { passive: true });
-  const syncDimensions = createDimensionSync(options.host, renderer, camera, shared, built, ringInfo);
+  const syncDimensions = createDimensionSync(options.host, renderer, camera, shared, built);
   const beforeRender = createHeroStep({
     mobile: shared.mobile,
     camBase: shared.camBase,
@@ -234,19 +235,18 @@ function createDimensionSync(
   camera: THREE.PerspectiveCamera,
   shared: HeroSharedState,
   built: ReturnType<typeof createHeroGroup>,
-  ringInfo: { cx: number; cy: number; r: number },
 ) {
-  let lastSize = '';
-  let lastSmoke: Smoke | undefined;
+  const ringInfo = { cx: 0, cy: 1.95, r: 1.3 };
+  let lastViewport: { size: string; smoke: Smoke; mirror: ReturnType<typeof built.getMirror> } | undefined;
   return () => {
     const smoke = built.getSmoke();
+    const mirror = built.getMirror();
     const dpr = renderer.getPixelRatio();
     const size = `${host.clientWidth}x${host.clientHeight}x${dpr}`;
-    if (size !== lastSize || smoke !== lastSmoke) {
-      updateHeroViewport(host, renderer, camera, shared, built.moon, built.getMirror(), 0.4, ringInfo, smoke);
+    if (size !== lastViewport?.size || smoke !== lastViewport.smoke || mirror !== lastViewport.mirror) {
+      updateHeroViewport(host, renderer, camera, shared, built.moon, mirror, 0.4, ringInfo, smoke);
       built.updatePixelRatio(dpr);
-      lastSize = size;
-      lastSmoke = smoke;
+      lastViewport = { size, smoke, mirror };
     }
   };
 }
