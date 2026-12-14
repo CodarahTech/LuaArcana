@@ -1,4 +1,5 @@
 import { type MouseEvent, useEffect, useRef } from 'react';
+import { useQuality } from '../../app/quality';
 import type { FaseRitual } from '../../data/fases';
 import { MoonPhase } from '../../components/MoonPhase/MoonPhase';
 import { IncenseArt } from './IncenseArt';
@@ -11,8 +12,14 @@ export function PhasePanel({
   readonly fase: FaseRitual;
   readonly active: boolean;
 }) {
+  const quality = useQuality();
   return (
-    <article className={styles.panel} data-active={active} aria-hidden={!active}>
+    <article
+      className={styles.panel}
+      data-active={active}
+      data-quality={quality}
+      aria-hidden={!active}
+    >
       <h3 className={styles.name}>{fase.nome}</h3>
       <p className={styles.intent}>{fase.intencao}</p>
       <p className={styles.text}>{fase.texto}</p>
@@ -44,6 +51,7 @@ function animateCrossfade(element: HTMLElement | null, reduced: boolean): Animat
 }
 
 function useCardCrossfade(activeIndex: number) {
+  const quality = useQuality();
   const innerRef = useRef<HTMLDivElement>(null);
   const incenseRef = useRef<HTMLImageElement>(null);
   const prevIndexRef = useRef(activeIndex);
@@ -54,16 +62,20 @@ function useCardCrossfade(activeIndex: number) {
       return;
     }
     prevIndexRef.current = activeIndex;
-    const reduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const anim of animsRef.current) {
       anim.cancel();
     }
+    if (quality === 'baixo') {
+      animsRef.current = [];
+      return;
+    }
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     animsRef.current = [innerRef.current, incenseRef.current]
       .map((el) => animateCrossfade(el, reduced))
       .filter((anim): anim is Animation => anim !== null);
-  }, [activeIndex]);
+  }, [activeIndex, quality]);
 
   useEffect(() => () => {
     for (const anim of animsRef.current) {

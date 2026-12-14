@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { type Quality, useQuality } from '../../app/quality';
 import { setupManifestoMotion } from './manifestoMotion';
 import styles from './Manifesto.module.scss';
 
@@ -28,6 +29,7 @@ function useManifestoAtmosphere(
   rootRef: RefObject<HTMLElement | null>,
   canvasRef: RefObject<HTMLCanvasElement | null>,
   textRef: RefObject<HTMLParagraphElement | null>,
+  quality: Quality,
 ) {
   useEffect(() => {
     const root = rootRef.current;
@@ -42,8 +44,8 @@ function useManifestoAtmosphere(
     const syncMotion = () => {
       stop?.();
       stop = undefined;
-      if (!preference.matches) {
-        stop = setupManifestoMotion(root, canvas, text);
+      if (!preference.matches && quality !== 'baixo') {
+        stop = setupManifestoMotion(root, canvas, text, quality);
       }
     };
 
@@ -53,14 +55,15 @@ function useManifestoAtmosphere(
       preference.removeEventListener('change', syncMotion);
       stop?.();
     };
-  }, [rootRef, canvasRef, textRef]);
+  }, [rootRef, canvasRef, textRef, quality]);
 }
 
 export function Manifesto() {
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
-  useManifestoAtmosphere(rootRef, canvasRef, textRef);
+  const quality = useQuality();
+  useManifestoAtmosphere(rootRef, canvasRef, textRef, quality);
 
   return (
     <section

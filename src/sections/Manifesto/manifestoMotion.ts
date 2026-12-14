@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { Quality } from '../../app/quality';
 
 interface AshParticle {
   x: number;
@@ -38,6 +39,7 @@ function drawAshFrame(
   dpr: number,
   time: number,
   dt: number,
+  useShadowBlur: boolean,
 ) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, width, height);
@@ -57,8 +59,12 @@ function drawAshFrame(
     ctx.arc(part.x, part.y, part.r, 0, Math.PI * 2);
     if (part.ember) {
       ctx.fillStyle = `rgba(232,162,92,${0.35 + flick * 0.55})`;
-      ctx.shadowColor = 'rgba(232,162,92,.9)';
-      ctx.shadowBlur = 8;
+      if (useShadowBlur) {
+        ctx.shadowColor = 'rgba(232,162,92,.9)';
+        ctx.shadowBlur = 8;
+      } else {
+        ctx.shadowBlur = 0;
+      }
     } else {
       ctx.fillStyle = `rgba(186,198,214,${0.08 + flick * 0.18})`;
       ctx.shadowBlur = 0;
@@ -68,7 +74,15 @@ function drawAshFrame(
   ctx.shadowBlur = 0;
 }
 
-function startAshCanvas(root: HTMLElement, canvas: HTMLCanvasElement, mobile: boolean): () => void {
+function startAshCanvas(
+  root: HTMLElement,
+  canvas: HTMLCanvasElement,
+  mobile: boolean,
+  quality: Quality,
+): () => void {
+  if (quality === 'baixo') {
+    return () => {};
+  }
   const ctx = canvas.getContext('2d');
   if (!ctx) {
     return () => {};
@@ -77,6 +91,14 @@ function startAshCanvas(root: HTMLElement, canvas: HTMLCanvasElement, mobile: bo
   let particleCount = 120;
   if (mobile) {
     particleCount = 60;
+  }
+  if (quality === 'medio') {
+    particleCount = 45;
+  }
+  const useShadowBlur = quality === 'alto';
+  let minFrameMs = 0;
+  if (quality === 'medio') {
+    minFrameMs = 1000 / 30;
   }
   let width = 0;
   let height = 0;
@@ -90,8 +112,19 @@ function startAshCanvas(root: HTMLElement, canvas: HTMLCanvasElement, mobile: bo
   window.addEventListener('resize', resize);
 
   const parts = createAshParticles(particleCount, width, height);
+  let elapsedMs = 0;
   const tick = (time: number, dtMs: number) => {
-    drawAshFrame(ctx, parts, width, height, dpr, time, Math.min(dtMs / 1000, 0.05));
+    if (minFrameMs > 0) {
+      elapsedMs += dtMs;
+      if (elapsedMs < minFrameMs) {
+        return;
+      }
+      const stepSec = Math.min(elapsedMs / 1000, 0.05);
+      elapsedMs = 0;
+      drawAshFrame(ctx, parts, width, height, dpr, time, stepSec, useShadowBlur);
+      return;
+    }
+    drawAshFrame(ctx, parts, width, height, dpr, time, Math.min(dtMs / 1000, 0.05), useShadowBlur);
   };
   const bounds = root.getBoundingClientRect();
   let inView = bounds.top < window.innerHeight && bounds.bottom > 0;
@@ -118,6 +151,8 @@ function startAshCanvas(root: HTMLElement, canvas: HTMLCanvasElement, mobile: bo
     observer?.disconnect();
     window.removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', updateTicker);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
   };
 }
 
@@ -125,7 +160,11 @@ export function setupManifestoMotion(
   root: HTMLElement,
   canvas: HTMLCanvasElement,
   text: HTMLParagraphElement,
+  quality: Quality = 'alto',
 ): () => void {
+  if (quality === 'baixo') {
+    return () => {};
+  }
   gsap.registerPlugin(ScrollTrigger);
   const mobile = window.matchMedia('(max-width: 768px)').matches;
   const stats = [...root.querySelectorAll<HTMLElement>('[data-stat-to]')].map((el) => ({
@@ -168,7 +207,7 @@ export function setupManifestoMotion(
     }
   }, root);
 
-  const stopAsh = startAshCanvas(root, canvas, mobile);
+  const stopAsh = startAshCanvas(root, canvas, mobile, quality);
   return () => {
     stopAsh();
     context.revert();

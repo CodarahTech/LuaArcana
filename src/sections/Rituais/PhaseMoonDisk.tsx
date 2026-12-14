@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { useQuality } from '../../app/quality';
 import { bindMoonFrames, moonImage } from './moonFrames';
 import styles from './Rituais.module.scss';
 
 export function PhaseMoonDisk({ frame, animate }: { readonly frame: number; readonly animate: boolean }) {
+  const quality = useQuality();
   const [initialFrame] = useState(frame);
   const layersRef = useRef<HTMLDivElement>(null);
   const initialRef = useRef<HTMLImageElement>(null);
@@ -29,8 +31,14 @@ export function PhaseMoonDisk({ frame, animate }: { readonly frame: number; read
     const prev = prevFrameRef.current;
     prevFrameRef.current = frame;
     const changed = frame !== prev;
-    controllerRef.current?.show(frame, animate || changed);
+    const allowMotion = quality !== 'baixo';
+    controllerRef.current?.show(frame, allowMotion && (animate || changed));
 
+    if (!allowMotion) {
+      sweepAnimRef.current?.cancel();
+      sweepAnimRef.current = null;
+      return;
+    }
     if (!changed) {
       return;
     }
@@ -58,7 +66,7 @@ export function PhaseMoonDisk({ frame, animate }: { readonly frame: number; read
         easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
       },
     );
-  }, [frame, animate]);
+  }, [frame, animate, quality]);
 
   return (
     <div className={styles.disk} aria-hidden="true">

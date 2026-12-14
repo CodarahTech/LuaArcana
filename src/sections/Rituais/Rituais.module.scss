@@ -285,6 +285,20 @@
   }
 }
 
+.panel[data-quality='baixo'],
+.panel[data-quality='baixo'][data-active='true'] {
+  transition: none;
+
+  .name,
+  .intent,
+  .text,
+  .ritual {
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
+  }
+}
+
 @media (max-width: 900px) {
   .rituais {
     min-height: 205svh;
