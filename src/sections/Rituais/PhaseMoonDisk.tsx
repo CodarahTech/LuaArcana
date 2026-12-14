@@ -3,8 +3,26 @@ import { useQuality } from '../../app/quality';
 import { bindMoonFrames, moonImage } from './moonFrames';
 import styles from './Rituais.module.scss';
 
+function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
+  return reduced;
+}
+
 export function PhaseMoonDisk({ frame, animate }: { readonly frame: number; readonly animate: boolean }) {
   const quality = useQuality();
+  const reduced = useReducedMotion();
   const [initialFrame] = useState(frame);
   const layersRef = useRef<HTMLDivElement>(null);
   const initialRef = useRef<HTMLImageElement>(null);
@@ -31,10 +49,9 @@ export function PhaseMoonDisk({ frame, animate }: { readonly frame: number; read
     const prev = prevFrameRef.current;
     prevFrameRef.current = frame;
     const changed = frame !== prev;
-    const allowMotion = quality !== 'baixo';
-    controllerRef.current?.show(frame, allowMotion && (animate || changed));
+    controllerRef.current?.show(frame, !reduced && (animate || changed));
 
-    if (!allowMotion) {
+    if (reduced) {
       sweepAnimRef.current?.cancel();
       sweepAnimRef.current = null;
       return;
@@ -43,10 +60,7 @@ export function PhaseMoonDisk({ frame, animate }: { readonly frame: number; read
       return;
     }
     const sweep = sweepRef.current;
-    const reduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!sweep || reduced || typeof sweep.animate !== 'function') {
+    if (!sweep || typeof sweep.animate !== 'function') {
       return;
     }
 
@@ -66,13 +80,13 @@ export function PhaseMoonDisk({ frame, animate }: { readonly frame: number; read
         easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
       },
     );
-  }, [frame, animate, quality]);
+  }, [frame, animate, reduced]);
 
   return (
     <div className={styles.disk} aria-hidden="true">
       <img ref={initialRef} {...moonImage(initialFrame)} width="640" height="640" alt="" loading="lazy" />
       <div ref={layersRef} className={styles['disk-layers']} />
-      <div ref={sweepRef} className={styles['disk-sweep']} />
+      <div ref={sweepRef} className={styles['disk-sweep']} data-quality={quality} />
     </div>
   );
 }

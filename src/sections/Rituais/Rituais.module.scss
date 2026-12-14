@@ -218,6 +218,10 @@
   opacity: 0;
   pointer-events: none;
   filter: blur(8px);
+
+  &[data-quality='baixo'] {
+    filter: none;
+  }
 }
 
 .timeline {

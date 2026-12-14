@@ -162,9 +162,6 @@ export function setupManifestoMotion(
   text: HTMLParagraphElement,
   quality: Quality = 'alto',
 ): () => void {
-  if (quality === 'baixo') {
-    return () => {};
-  }
   gsap.registerPlugin(ScrollTrigger);
   const mobile = window.matchMedia('(max-width: 768px)').matches;
   const stats = [...root.querySelectorAll<HTMLElement>('[data-stat-to]')].map((el) => ({

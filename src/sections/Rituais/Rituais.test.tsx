@@ -2,6 +2,8 @@ import { cleanup, render } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import * as qualityModule from '../../app/quality';
 import { fases } from '../../data/fases';
+import * as moonFramesModule from './moonFrames';
+import { PhaseMoonDisk } from './PhaseMoonDisk';
 import { SuggestedIncenseList } from './RituaisParts';
 
 afterEach(() => {
@@ -40,5 +42,46 @@ test('não executa crossfade no card de incenso quando a qualidade é baixo', ()
     expect(animateSpy).not.toHaveBeenCalled();
   } finally {
     HTMLElement.prototype.animate = originalAnimate;
+  }
+});
+
+test('mantém crossfade da lua em qualidade baixo sem reduced motion e troca instantaneamente com reduced motion', () => {
+  vi.spyOn(qualityModule, 'useQuality').mockReturnValue('baixo');
+  const showSpy = vi.fn();
+  vi.spyOn(moonFramesModule, 'bindMoonFrames').mockReturnValue({
+    show: showSpy,
+    dispose: vi.fn(),
+  });
+  const originalDecode = HTMLImageElement.prototype.decode;
+  HTMLImageElement.prototype.decode = vi.fn().mockResolvedValue(undefined);
+  const originalMatchMedia = window.matchMedia;
+  let reduced = false;
+  window.matchMedia = vi.fn().mockImplementation((query: string) => {
+    let matches = false;
+    if (query === '(prefers-reduced-motion: reduce)') {
+      matches = reduced;
+    }
+    return {
+      matches,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+  }) as unknown as typeof window.matchMedia;
+
+  try {
+    const { rerender, unmount } = render(<PhaseMoonDisk frame={0} animate={false} />);
+    rerender(<PhaseMoonDisk frame={2} animate={false} />);
+    expect(showSpy).toHaveBeenLastCalledWith(2, true);
+    unmount();
+
+    reduced = true;
+    showSpy.mockClear();
+    const reducedRender = render(<PhaseMoonDisk frame={0} animate={false} />);
+    reducedRender.rerender(<PhaseMoonDisk frame={2} animate={false} />);
+    expect(showSpy).toHaveBeenLastCalledWith(2, false);
+  } finally {
+    HTMLImageElement.prototype.decode = originalDecode;
+    window.matchMedia = originalMatchMedia;
   }
 });

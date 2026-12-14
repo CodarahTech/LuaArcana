@@ -44,7 +44,7 @@ function useManifestoAtmosphere(
     const syncMotion = () => {
       stop?.();
       stop = undefined;
-      if (!preference.matches && quality !== 'baixo') {
+      if (!preference.matches) {
         stop = setupManifestoMotion(root, canvas, text, quality);
       }
     };
