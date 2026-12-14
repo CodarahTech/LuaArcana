@@ -74,6 +74,7 @@ class MockContext {
 }
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   qualityState.quality = 'alto';
@@ -164,4 +165,55 @@ test('does not schedule the replacement bowl timer when stepping down to baixo',
   expect(vi.getTimerCount()).toBe(1);
   ambient.dispose();
   vi.useRealTimers();
+});
+
+test('upgrades baixo to alto while playing and restores bowls and worker effects', async () => {
+  vi.useFakeTimers();
+  qualityState.quality = 'baixo';
+  Object.defineProperty(window, 'AudioContext', { configurable: true, value: MockContext });
+  const workers: Array<{
+    onmessage: ((event: MessageEvent) => void) | null;
+    terminate: ReturnType<typeof vi.fn>;
+  }> = [];
+  vi.stubGlobal('Worker', class {
+    onerror: (() => void) | null = null;
+    onmessage: ((event: MessageEvent) => void) | null = null;
+    terminate = vi.fn();
+    postMessage() { workers.push(this); }
+  });
+
+  const { createAmbient } = await import('./audio');
+  const ambient = createAmbient();
+  await ambient.play();
+  const ctx = MockContext.latest;
+  const lowOscillators = [...ctx.oscillators];
+  expect(lowOscillators).toHaveLength(2);
+  expect(workers).toHaveLength(0);
+
+  qualityState.quality = 'alto';
+  qualityState.listener?.('alto');
+  expect(ctx.oscillators).toHaveLength(8);
+  expect(workers).toHaveLength(1);
+
+  const worker = workers[0];
+  worker?.onmessage?.({
+    data: {
+      type: 'buffers',
+      session: 1,
+      playback: 2,
+      tier: 'alto',
+      sampleRate: 44100,
+      irChannels: [new Float32Array(4).buffer, new Float32Array(4).buffer],
+      noise: new Float32Array(4).buffer,
+    },
+  } as MessageEvent);
+  expect(ctx.convolverCount).toBe(1);
+  expect(ctx.bufferSourceCount).toBe(1);
+
+  await vi.advanceTimersByTimeAsync(170);
+  expect(lowOscillators.every((oscillator) => oscillator.connections.length === 0)).toBe(true);
+  await vi.advanceTimersByTimeAsync(730);
+  expect(ctx.oscillators).toHaveLength(16);
+
+  ambient.dispose();
 });

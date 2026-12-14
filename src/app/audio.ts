@@ -13,7 +13,6 @@ import {
 
 const AUDIO_SRC: string | null = null;
 const BOWL_NOTES = [174, 196, 220, 164.8];
-const RANK: Readonly<Record<Quality, number>> = { baixo: 0, medio: 1, alto: 2 };
 const CROSSFADE_SECONDS = 0.15;
 const SHORT_FADE_SECONDS = 0.18;
 
@@ -105,7 +104,7 @@ function scheduleBowls(state: AmbientState, graph: Graph): void {
 function transitionQuality(state: AmbientState, next: Quality): void {
   const current = state.graph;
   const ctx = state.ctx;
-  if (!state.playing || !current || !ctx || RANK[next] >= RANK[current.tier]) { return; }
+  if (!state.playing || !current || !ctx || next === current.tier) { return; }
   state.playback += 1;
   const playback = state.playback;
   cancelGraphWork(current);
