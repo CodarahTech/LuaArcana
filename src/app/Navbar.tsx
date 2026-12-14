@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import logoHorizontalClara from '../../assets/logo/logo-horizontal-clara.svg';
 import { getAmbient } from './audio';
 import styles from './Navbar.module.scss';
+import { QualityToggle } from './QualityToggle';
 
 const links = [
   ['#rituais', 'Rituais'],
@@ -249,6 +250,7 @@ export function Navbar() {
         {links.map(([href, label]) => <a key={href} href={href} onClick={onAnchor}>{label}</a>)}
         <a className={styles.catalogo} href="#catalogo" onClick={onAnchor}>Catálogo</a>
       </nav>
+      <QualityToggle />
       <SoundButton on={on} onClick={toggleSound} />
       <button ref={toggle} type="button" className={styles.burger} aria-expanded={open} aria-controls="menu-principal" onClick={onToggle}>
         {toggleLabel}

@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
 export type Quality = 'alto' | 'medio' | 'baixo';
+type QualityMode = 'auto' | 'manual';
 
 const STORAGE_KEY = 'lua:qualidade:v1';
+const MANUAL_KEY = 'lua:qualidade:manual:v1';
 const INITIAL_GRACE_MS = 1500;
 const RESUME_GRACE_MS = 1000;
 const COOLDOWN_MS = 4000;
@@ -23,40 +25,45 @@ interface ConnectionLike {
 
 const s = {
   init: false, q: 'alto' as Quality, over: false, loaderOut: false, heroDone: false,
+  manual: null as Quality | null, automatic: null as Quality | null,
   heroFail: false, initialPending: true, heroTimer: null as number | null, raf: 0,
   lastTs: null as number | null, winStart: null as number | null, lastEval: null as number | null,
   pauseLast: null as number | null, pauseLeft: 0, hits: 0,
   samples: [] as Array<{ t: number; dt: number }>, lts: [] as number[],
   obs: null as PerformanceObserver | null, motionMql: null as MediaQueryList | null,
-  conn: null as ConnectionLike | null, bound: false,
+  conn: null as ConnectionLike | null,
 };
 const listeners = new Set<(quality: Quality) => void>();
+const modeListeners = new Set<() => void>();
 
 const isQ = (v: string | null): v is Quality => v === 'alto' || v === 'medio' || v === 'baixo';
 const isVis = () => typeof document === 'undefined' || document.visibilityState === 'visible';
 const getConn = () => (navigator as Navigator & { connection?: ConnectionLike }).connection;
-const isReady = () => s.init && !s.over && s.q !== 'baixo' && s.loaderOut && s.heroDone;
+const isAutomatic = () => s.init && !s.over && s.manual === null;
+const isReady = () => isAutomatic() && s.q !== 'baixo' && s.loaderOut && s.heroDone;
 const canRun = () => isReady() && isVis();
 
-function readStored(): Quality | null {
+function readStored(storage: 'localStorage' | 'sessionStorage', key: string): Quality | null {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const raw = window[storage].getItem(key);
     if (isQ(raw)) { return raw; }
   } catch { return null; }
   return null;
 }
 
-function writeStored(q: Quality): void {
-  if (s.over) { return; }
-  try { window.sessionStorage.setItem(STORAGE_KEY, q); } catch { /* ignore */ }
+function writeStored(storage: 'localStorage' | 'sessionStorage', key: string, q: Quality | null) {
+  try {
+    if (q === null) { window[storage].removeItem(key); }
+    else { window[storage].setItem(key, q); }
+  } catch { /* keep memory state */ }
 }
 
-function readSignal(): { q: Quality; reason: string | null } {
-  if (typeof window === 'undefined') { return { q: 'alto', reason: null }; }
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { return { q: 'baixo', reason: 'reduced-motion' }; }
-  if (getConn()?.saveData === true) { return { q: 'baixo', reason: 'save-data' }; }
-  if (typeof window.WebGL2RenderingContext !== 'function') { return { q: 'baixo', reason: 'sem-webgl2' }; }
-  return { q: 'alto', reason: null };
+function lowQualityReason(): string | null {
+  if (s.heroFail) { return 'hero-indisponivel'; }
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { return 'reduced-motion'; }
+  if (getConn()?.saveData === true) { return 'save-data'; }
+  if (typeof window.WebGL2RenderingContext !== 'function') { return 'sem-webgl2'; }
+  return null;
 }
 
 function logDebug(anterior: Quality, atual: Quality, motivo: string, p90?: number, lt?: number) {
@@ -72,30 +79,38 @@ function resetWin(pauseMs = 0): void {
   if (pauseMs > 0) { s.lastTs = null; s.pauseLast = null; s.pauseLeft = pauseMs; }
 }
 
-function detachListeners(): void {
-  if (!s.bound) { return; }
-  s.bound = false;
-  document.removeEventListener('visibilitychange', onVisibilityChange);
-  document.removeEventListener('freeze', resetForResume);
-  window.removeEventListener('pagehide', resetForResume);
-  s.motionMql?.removeEventListener('change', onSignalChange);
-  s.conn?.removeEventListener?.('change', onSignalChange);
+function bindMeterEvents(method: 'addEventListener' | 'removeEventListener'): void {
+  document[method]('visibilitychange', onVisibilityChange);
+  document[method]('freeze', resetForResume);
+  window[method]('pagehide', resetForResume);
+  s.motionMql?.[method]('change', onSignalChange);
+  s.conn?.[method]?.('change', onSignalChange);
+}
+
+function stopMeter(): void {
+  resetWin(INITIAL_GRACE_MS);
+  if (s.raf !== 0) { window.cancelAnimationFrame(s.raf); s.raf = 0; }
+  s.obs?.disconnect();
+  s.obs = null;
+  bindMeterEvents('removeEventListener');
   s.motionMql = null;
   s.conn = null;
 }
 
-function stepDown(next: Quality, motivo: string, p90?: number, lt?: number): void {
-  if (RANK[next] >= RANK[s.q]) { return; }
-  const prev = s.q; s.q = next;
-  writeStored(next);
-  logDebug(prev, next, motivo, p90, lt);
-  if (next === 'baixo') {
-    resetWin();
-    if (s.raf !== 0) { window.cancelAnimationFrame(s.raf); s.raf = 0; }
-    s.lastTs = null; s.obs?.disconnect(); s.obs = null;
-    detachListeners();
-  } else { resetWin(COOLDOWN_MS); }
-  for (const cb of listeners) { cb(s.q); }
+function applyQuality(next: Quality, reason: string, p90?: number, lt?: number): void {
+  const previous = s.q;
+  s.q = next;
+  logDebug(previous, next, reason, p90, lt);
+  if (previous !== next) { listeners.forEach(cb => cb(next)); }
+}
+
+function stepDown(next: Quality, reason: string, p90?: number, lt?: number): void {
+  if (!isAutomatic() || RANK[next] >= RANK[s.q]) { return; }
+  s.automatic = next;
+  writeStored('sessionStorage', STORAGE_KEY, next);
+  if (next === 'baixo') { stopMeter(); }
+  else { resetWin(COOLDOWN_MS); }
+  applyQuality(next, reason, p90, lt);
 }
 
 function ensureObserver(): void {
@@ -135,14 +150,9 @@ function onFrame(ts: number): void {
   s.raf = 0;
   if (!canRun()) { return; }
   if (s.pauseLeft > 0) {
-    if (s.pauseLast !== null) {
-      const elapsed = ts - s.pauseLast;
-      if (elapsed > MAX_HEAVY_FRAME_MS) {
-        s.pauseLeft = Math.max(s.pauseLeft, RESUME_GRACE_MS);
-      } else {
-        s.pauseLeft = Math.max(0, s.pauseLeft - elapsed);
-      }
-    }
+    const elapsed = ts - (s.pauseLast ?? ts);
+    if (elapsed > MAX_HEAVY_FRAME_MS) { s.pauseLeft = Math.max(s.pauseLeft, RESUME_GRACE_MS); }
+    else { s.pauseLeft = Math.max(0, s.pauseLeft - elapsed); }
     s.pauseLast = ts;
     if (s.pauseLeft === 0) { s.lastTs = ts; s.winStart = ts; }
     s.raf = window.requestAnimationFrame(onFrame);
@@ -184,37 +194,60 @@ function onVisibilityChange(): void {
 }
 
 function onSignalChange(): void {
-  if (s.over) { return; }
-  const sig = readSignal();
-  if (sig.q === 'baixo' && sig.reason) { stepDown('baixo', sig.reason); }
+  const reason = lowQualityReason();
+  if (reason) { stepDown('baixo', reason); }
+}
+
+function startAutomatic(): void {
+  const stored = s.automatic ?? readStored('sessionStorage', STORAGE_KEY);
+  const signal = lowQualityReason();
+  s.automatic = stored ?? 'alto';
+  if (signal) { s.automatic = 'baixo'; }
+  writeStored('sessionStorage', STORAGE_KEY, s.automatic);
+  applyQuality(s.automatic, signal ?? 'automatico');
+  if (s.automatic === 'baixo') { return; }
+  s.initialPending = true;
+  s.motionMql = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
+  s.conn = getConn() ?? null;
+  bindMeterEvents('addEventListener');
+  startIfReady();
 }
 
 export function initQuality(): void {
-  if (s.init) { return; }
+  if (s.init || typeof window === 'undefined') { return; }
   s.init = true;
-  if (import.meta.env.DEV && typeof window !== 'undefined') {
-    const devOverride = new URLSearchParams(window.location.search).get('qualidade');
-    if (isQ(devOverride)) { s.over = true; s.q = devOverride; logDebug('alto', devOverride, 'override'); return; }
+  if (import.meta.env.DEV) {
+    const override = new URLSearchParams(window.location.search).get('qualidade');
+    if (isQ(override)) { s.over = true; applyQuality(override, 'override'); return; }
   }
-  const stored = readStored();
-  const sig = readSignal();
-  let resolved: Quality = sig.q;
-  let reason = sig.reason ?? 'inicial';
-  if (stored) {
-    resolved = stored; reason = 'sessao';
-    if (RANK[sig.q] < RANK[stored] && sig.reason) { resolved = sig.q; reason = sig.reason; }
+  s.manual = readStored('localStorage', MANUAL_KEY);
+  if (s.manual) { applyQuality(s.manual, 'manual'); return; }
+  startAutomatic();
+}
+
+export function setManualQuality(q: Quality | null): void {
+  initQuality();
+  if (s.over || q === s.manual) { return; }
+  const previousMode = getQualityMode();
+  s.manual = q;
+  writeStored('localStorage', MANUAL_KEY, q);
+  if (q === null) {
+    startAutomatic();
+  } else {
+    if (previousMode === 'auto' && s.q !== 'baixo') { stopMeter(); }
+    applyQuality(q, 'manual');
   }
-  s.q = resolved; writeStored(resolved); logDebug('alto', resolved, reason);
-  if (resolved === 'baixo') { return; }
-  s.bound = true;
-  document.addEventListener('visibilitychange', onVisibilityChange);
-  document.addEventListener('freeze', resetForResume);
-  window.addEventListener('pagehide', resetForResume);
-  s.motionMql = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
-  s.motionMql?.addEventListener('change', onSignalChange);
-  s.conn = getConn() ?? null;
-  s.conn?.addEventListener?.('change', onSignalChange);
-  startIfReady();
+  if (getQualityMode() !== previousMode) { modeListeners.forEach(cb => cb()); }
+}
+
+export function getQualityMode(): QualityMode {
+  if (s.manual === null) { return 'auto'; }
+  return 'manual';
+}
+
+export function subscribeQualityMode(cb: () => void): () => void {
+  modeListeners.add(cb);
+  return () => { modeListeners.delete(cb); };
 }
 
 export function getQuality(): Quality { return s.q; }
@@ -238,9 +271,7 @@ export function markHeroRendered(): void {
   startIfReady();
 }
 export function markHeroUnavailable(): void {
-  if (s.heroFail) { return; }
   s.heroFail = true;
-  s.heroDone = true;
-  if (s.heroTimer !== null) { window.clearTimeout(s.heroTimer); s.heroTimer = null; }
-  if (!s.over) { stepDown('baixo', 'hero-indisponivel'); }
+  stepDown('baixo', 'hero-indisponivel');
+  markHeroRendered();
 }

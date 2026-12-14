@@ -150,6 +150,7 @@ function setupEnvironment(options: {
 }
 
 beforeEach(() => {
+  window.localStorage.clear();
   vi.useFakeTimers();
   vi.resetModules();
   vi.spyOn(console, 'debug').mockImplementation(() => {});
@@ -607,4 +608,107 @@ test('uma pausa de mais de 1 s durante a carência não conta como tempo visíve
 
   raf.advance(600, 25);
   expect(mod.getQuality()).toBe('medio');
+});
+
+test('seleção manual sobe e desce de nível sem substituir o nível automático da sessão', async () => {
+  setupEnvironment({ stored: 'medio' });
+  const mod = await import('./quality');
+  mod.initQuality();
+  const onQuality = vi.fn();
+  const onMode = vi.fn();
+  const unsubscribeQuality = mod.subscribeQuality(onQuality);
+  const unsubscribeMode = mod.subscribeQualityMode(onMode);
+
+  mod.setManualQuality('medio');
+  expect(mod.getQualityMode()).toBe('manual');
+  expect(onQuality).not.toHaveBeenCalled();
+  expect(onMode).toHaveBeenCalledOnce();
+
+  mod.setManualQuality('baixo');
+  mod.setManualQuality('alto');
+  expect(mod.getQuality()).toBe('alto');
+  expect(onQuality.mock.calls).toEqual([['baixo'], ['alto']]);
+  expect(window.sessionStorage.getItem('lua:qualidade:v1')).toBe('medio');
+  expect(window.localStorage.getItem('lua:qualidade:manual:v1')).toBe('alto');
+
+  unsubscribeMode();
+  unsubscribeQuality();
+});
+
+test('preferência manual válida volta na recarga e valor desconhecido cai no automático', async () => {
+  setupEnvironment({ stored: 'medio' });
+  let mod = await import('./quality');
+  mod.initQuality();
+  mod.setManualQuality('baixo');
+
+  vi.resetModules();
+  const { raf } = setupEnvironment({ stored: 'medio' });
+  mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+  expect(mod.getQualityMode()).toBe('manual');
+  expect(mod.getQuality()).toBe('baixo');
+  expect(raf.hasPending()).toBe(false);
+
+  vi.resetModules();
+  window.localStorage.setItem('lua:qualidade:manual:v1', 'invalido');
+  mod = await import('./quality');
+  mod.initQuality();
+  expect(mod.getQualityMode()).toBe('auto');
+  expect(mod.getQuality()).toBe('medio');
+});
+
+test('manual pausa a medição e null retoma o automático com uma nova janela', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+  raf.advance(1600, 16);
+  raf.advance(3100, 30);
+  expect(raf.hasPending()).toBe(true);
+
+  mod.setManualQuality('alto');
+  expect(raf.hasPending()).toBe(false);
+  raf.advance(15000, 60);
+  expect(mod.getQuality()).toBe('alto');
+
+  mod.setManualQuality(null);
+  expect(mod.getQualityMode()).toBe('auto');
+  expect(window.localStorage.getItem('lua:qualidade:manual:v1')).toBeNull();
+  expect(raf.hasPending()).toBe(true);
+  raf.advance(4500, 30);
+  expect(mod.getQuality()).toBe('alto');
+  raf.advance(1500, 30);
+  expect(mod.getQuality()).toBe('medio');
+});
+
+test('manual funciona em memória quando localStorage está indisponível', async () => {
+  setupEnvironment({ stored: 'medio' });
+  vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+    throw new DOMException('Storage disabled', 'SecurityError');
+  });
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.setManualQuality('alto');
+  expect(mod.getQualityMode()).toBe('manual');
+  expect(mod.getQuality()).toBe('alto');
+  mod.setManualQuality(null);
+  expect(mod.getQualityMode()).toBe('auto');
+  expect(mod.getQuality()).toBe('medio');
+});
+
+test('override de desenvolvimento prevalece sobre escolhas manuais sem alterar a preferência salva', async () => {
+  const { raf } = setupEnvironment({ url: '/?qualidade=baixo' });
+  window.localStorage.setItem('lua:qualidade:manual:v1', 'medio');
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+  mod.setManualQuality('alto');
+  mod.setManualQuality(null);
+  expect(window.localStorage.getItem('lua:qualidade:manual:v1')).toBe('medio');
+  expect(mod.getQuality()).toBe('baixo');
+  expect(raf.hasPending()).toBe(false);
 });
