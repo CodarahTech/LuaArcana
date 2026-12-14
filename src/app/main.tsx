@@ -10,7 +10,10 @@ import '@fontsource/montserrat/500.css';
 import { hydrateRoot } from 'react-dom/client';
 import { StrictMode } from 'react';
 import { App } from './App';
+import { initQuality } from './quality';
 import '../styles/index.scss';
+
+initQuality();
 
 const root = document.getElementById('root');
 if (!root) {

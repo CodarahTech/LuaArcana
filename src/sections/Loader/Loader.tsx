@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { getAmbient } from '../../app/audio';
+import { markLoaderExited } from '../../app/quality';
 import { notifyHeroReveal, requestHeroGyro } from '../../three/hero/heroBridge';
 import { OrganicMoonRing } from './OrganicMoonRing';
 import { playExitTimeline, startIntroTimeline } from './loaderMotion';
@@ -107,6 +108,43 @@ function observeHeroExit(onLeaveHero: () => void): () => void {
   return () => observer.disconnect();
 }
 
+function useLoaderLifecycle(
+  showPanel: boolean,
+  rootRef: RefObject<HTMLElement | null>,
+  exitCleanupRef: RefObject<(() => void) | null>,
+  onCollapse: () => void,
+) {
+  useEffect(() => {
+    if (!getClientShouldShow()) {
+      markLoaderExited();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!showPanel || !rootRef.current) {
+      return;
+    }
+    return startIntroTimeline(rootRef.current, () => {});
+  }, [showPanel, rootRef]);
+
+  useEffect(() => {
+    if (!showPanel) {
+      return;
+    }
+    return observeHeroExit(() => {
+      onCollapse();
+      markLoaderExited();
+    });
+  }, [showPanel, onCollapse]);
+
+  useEffect(() => {
+    return () => {
+      exitCleanupRef.current?.();
+      exitCleanupRef.current = null;
+    };
+  }, [exitCleanupRef]);
+}
+
 export function Loader() {
   const shouldShowInitial = useSyncExternalStore(
     subscribeNoop,
@@ -122,27 +160,9 @@ export function Loader() {
 
   const showPanel = shouldShowInitial && !dismissed && !collapsed;
   const showToggle = shouldShowInitial && (dismissed || collapsed);
+  const handleCollapse = useCallback(() => setCollapsed(true), []);
 
-  useEffect(() => {
-    if (!showPanel || !rootRef.current) {
-      return;
-    }
-    return startIntroTimeline(rootRef.current, () => {});
-  }, [showPanel]);
-
-  useEffect(() => {
-    if (!showPanel) {
-      return;
-    }
-    return observeHeroExit(() => setCollapsed(true));
-  }, [showPanel]);
-
-  useEffect(() => {
-    return () => {
-      exitCleanupRef.current?.();
-      exitCleanupRef.current = null;
-    };
-  }, []);
+  useLoaderLifecycle(showPanel, rootRef, exitCleanupRef, handleCollapse);
 
   function handleEnter(withSound: boolean) {
     if (entering) {
@@ -157,6 +177,7 @@ export function Loader() {
     if (!rootRef.current) {
       notifyHeroReveal();
       setDismissed(true);
+      markLoaderExited();
       return;
     }
     exitCleanupRef.current?.();
@@ -165,6 +186,7 @@ export function Loader() {
       () => {
         exitCleanupRef.current = null;
         setDismissed(true);
+        markLoaderExited();
       },
       notifyHeroReveal,
     );
