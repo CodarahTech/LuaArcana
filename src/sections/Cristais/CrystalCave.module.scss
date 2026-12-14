@@ -74,6 +74,16 @@
   animation-play-state: running;
 }
 
+.atmosphere[data-cave-quality='baixo'] {
+  .rays i {
+    animation-play-state: paused;
+  }
+
+  .entry {
+    animation: none;
+  }
+}
+
 .content {
   position: relative;
 }

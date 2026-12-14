@@ -250,3 +250,24 @@
     transition: opacity 0.25s ease;
   }
 }
+
+.tarot[data-tarot-quality='medio'],
+.tarot[data-tarot-quality='baixo'] {
+  .stage[data-tarot-idle] .card .face:not(.face-front) {
+    animation: none;
+  }
+
+  .card:not(:disabled):is(:hover, :focus-visible) .face {
+    box-shadow:
+      0 24px 48px rgb(0 0 0 / 50%),
+      0 0 0 2px $sky;
+  }
+}
+
+.tarot[data-tarot-quality='baixo'] {
+  .title-wrap,
+  .card,
+  .btn {
+    transition: opacity 0.2s ease;
+  }
+}

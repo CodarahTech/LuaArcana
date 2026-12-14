@@ -1,3 +1,5 @@
+import type { Quality } from '../../app/quality';
+
 function createMotes(count: number) {
   return Array.from({ length: count }, () => ({
     x: Math.random(),
@@ -8,16 +10,32 @@ function createMotes(count: number) {
   }));
 }
 
-export function bindCaveAtmosphere(layer: HTMLDivElement, canvas: HTMLCanvasElement) {
+function resolveMoteConfig(quality: Quality) {
+  const mobile = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+  if (quality === 'medio') {
+    return { moteCount: 24, frameInterval: 50 };
+  }
+  if (mobile) {
+    return { moteCount: 24, frameInterval: 48 };
+  }
+  return { moteCount: 48, frameInterval: 32 };
+}
+
+export function bindCaveAtmosphere(
+  layer: HTMLDivElement,
+  canvas: HTMLCanvasElement,
+  quality: Quality = 'alto',
+) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const context = canvas.getContext('2d');
-  const mobile = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
-  let moteCount = 48;
-  let frameInterval = 32;
-  if (mobile) {
-    moteCount = 24;
-    frameInterval = 48;
+  if (quality === 'baixo') {
+    layer.dataset.active = 'false';
+    if (context) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    return () => {};
   }
+  const { moteCount, frameInterval } = resolveMoteConfig(quality);
   const motes = createMotes(moteCount);
   let frame = 0;
   let last = 0;

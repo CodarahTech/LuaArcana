@@ -1,20 +1,18 @@
 import { useRef, useSyncExternalStore, type CSSProperties, type RefObject } from 'react';
+import { useQuality, type Quality } from '../../app/quality';
 import type { Tier } from '../../three/tiers';
 import { TarotCard } from './TarotCard';
 import { TarotReveal } from './TarotReveal';
 import {
   getBackFallbackUrl,
   getBackImageUrl,
-  resolveTarotTier,
   STAGE_CARD_COUNT,
 } from './tarotData';
 import {
   getClientReducedMotion,
   getServerReducedMotion,
-  getServerTier,
   subscribeNoop,
   subscribeReducedMotion,
-  subscribeTier,
   type TarotDeckState,
 } from './tarotDraw';
 import { useTarotAdapter } from './useTarotAdapter';
@@ -127,8 +125,19 @@ function TarotStage({
   );
 }
 
+function qualityToTier(quality: Quality): Tier {
+  if (quality === 'alto') {
+    return 'alto';
+  }
+  if (quality === 'medio') {
+    return 'moderado';
+  }
+  return 'estatico';
+}
+
 export function Tarot() {
-  const tier = useSyncExternalStore(subscribeTier, resolveTarotTier, getServerTier);
+  const quality = useQuality();
+  const tier = qualityToTier(quality);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getClientReducedMotion,
@@ -147,13 +156,20 @@ export function Tarot() {
   const { state, startDraw } = useTarotAdapter(
     { rootRef, stageRef, titleWrapRef, revealRef, cardNameRef },
     reducedMotion,
+    quality,
   );
   let labelId = 'tarot-titulo';
   if (state.revealed) {
     labelId = 'tarot-reading-title';
   }
   return (
-    <section id="tarot" ref={rootRef} className={styles.tarot} aria-labelledby={labelId}>
+    <section
+      id="tarot"
+      ref={rootRef}
+      className={styles.tarot}
+      data-tarot-quality={quality}
+      aria-labelledby={labelId}
+    >
       <div className={styles.bg} data-eclipse="circle" aria-hidden="true" />
       <TarotReadingTitle visible={state.revealed} />
       <TarotStage

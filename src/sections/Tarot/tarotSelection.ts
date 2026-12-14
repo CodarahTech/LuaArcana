@@ -5,6 +5,17 @@ function revealedFace(nodes: StageNodes, slot: number) {
   return nodes.inners[slot]?.querySelector('[data-tarot-reveal-face]');
 }
 
+export function resolveFlatRevealTarget() {
+  const base = resolveRevealTarget(false);
+  const depthScale = 1400 / (1400 - base.z);
+  return {
+    x: base.x * depthScale,
+    y: base.y * depthScale,
+    z: 0,
+    scale: base.scale * depthScale,
+  };
+}
+
 export function clearFace(nodes: StageNodes, slot: number | null) {
   if (slot !== null) {
     revealedFace(nodes, slot)?.replaceChildren();
@@ -130,7 +141,7 @@ export function runReducedDraw(
   });
   timeline
     .call(() => clearFace(nodes, previousSlot))
-    .set(card, { ...resolveRevealTarget(true), rotationX: 0, rotationZ: 0, autoAlpha: 0 })
+    .set(card, { ...resolveFlatRevealTarget(), rotationX: 0, rotationZ: 0, autoAlpha: 0 })
     .set(inner, { rotationY: 0 });
   waitForFace(timeline, revealedFace(nodes, chosenSlot), prepareFace, (hasFace) => {
     if (hasFace) {

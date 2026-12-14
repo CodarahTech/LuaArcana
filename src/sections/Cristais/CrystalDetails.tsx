@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useQuality } from '../../app/quality';
 import { cristais, incensoDoCristal, type Cristal } from '../../data/cristais';
 import { useThreeHost } from '../../hooks/useThreeHost';
 import type { LoadScene } from '../../three/hostTypes';
@@ -61,6 +62,7 @@ function CrystalViewer({
   readonly crystal: Cristal;
   readonly mounted: boolean;
 }) {
+  const quality = useQuality();
   const nextSrc = spritePath(crystal.n);
   const [shownSrc, setShownSrc] = useState(nextSrc);
 
@@ -89,7 +91,7 @@ function CrystalViewer({
   }, [nextSrc, shownSrc]);
 
   let viewer = null;
-  if (mounted) {
+  if (mounted && quality === 'alto') {
     viewer = <CrystalWebGL crystal={crystal} />;
   }
   return (
@@ -97,6 +99,7 @@ function CrystalViewer({
       className={styles.preview}
       style={{ '--crystal-color': crystal.cor } as CSSProperties}
       data-forma={crystal.forma}
+      data-crystal-quality={quality}
       aria-hidden="true"
     >
       <img

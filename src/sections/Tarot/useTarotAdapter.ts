@@ -1,16 +1,13 @@
 import gsap from 'gsap';
-import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type Dispatch, type RefObject, type SetStateAction } from 'react';
+import type { Quality } from '../../app/quality';
 import { cartaPorId, cartas } from '../../data/cartas.ts';
 import { useSectionAdapter } from '../../hooks/useSectionAdapter';
 import { prepareCardFace } from './tarotData';
 import { createInitialDeckState, performTarotDraw, type TarotDeckState } from './tarotDraw';
-import {
-  buildStageLayout,
-  cardHomeTransform,
-  resolveRevealTarget,
-  type StageNodes,
-} from './tarotLayout';
+import { buildStageLayout, cardHomeTransform, resolveRevealTarget, type StageNodes } from './tarotLayout';
 import { createTarotMotion, type TarotMotionController } from './tarotMotion';
+import { resolveFlatRevealTarget } from './tarotSelection';
 
 const adapter = { id: 'tarot' };
 
@@ -23,25 +20,17 @@ interface StageRefs {
 }
 
 function readNodes(refs: StageRefs): StageNodes | undefined {
-  const { rootRef, stageRef, titleWrapRef, revealRef } = refs;
-  const { current: root } = rootRef;
-  const { current: stage } = stageRef;
-  const { current: titleWrap } = titleWrapRef;
-  const { current: reveal } = revealRef;
-  if (!root || !stage || !titleWrap || !reveal) {
-    return;
-  }
-  return {
-    root,
-    stage,
-    titleWrap,
-    reveal,
-    cards: [...stage.querySelectorAll<HTMLButtonElement>('[data-tarot-card]')],
-    inners: [...stage.querySelectorAll<HTMLElement>('[data-tarot-inner]')],
-  };
+  const { current: root } = refs.rootRef;
+  const { current: stage } = refs.stageRef;
+  const { current: titleWrap } = refs.titleWrapRef;
+  const { current: reveal } = refs.revealRef;
+  if (!root || !stage || !titleWrap || !reveal) { return; }
+  const cards = [...stage.querySelectorAll<HTMLButtonElement>('[data-tarot-card]')];
+  const inners = [...stage.querySelectorAll<HTMLElement>('[data-tarot-inner]')];
+  return { root, stage, titleWrap, reveal, cards, inners };
 }
 
-function restoreStage(nodes: StageNodes, slot: number | null, reduced: boolean, visible: boolean) {
+function restoreStage(nodes: StageNodes, slot: number | null, flat: boolean, visible: boolean) {
   gsap.set(nodes.stage, { rotationX: 0, rotationY: 0 });
   gsap.set(nodes.titleWrap, { autoAlpha: 1 });
   gsap.set(nodes.reveal, { autoAlpha: 0, y: 0 });
@@ -63,8 +52,9 @@ function restoreStage(nodes: StageNodes, slot: number | null, reduced: boolean, 
   const card = nodes.cards[slot];
   const inner = nodes.inners[slot];
   if (card && inner) {
+    const target = [resolveRevealTarget(false), resolveFlatRevealTarget()][Number(flat)];
     gsap.set(nodes.cards, { autoAlpha: 0 });
-    gsap.set(card, { ...resolveRevealTarget(reduced), rotationX: 0, rotationZ: 0, autoAlpha: 1 });
+    gsap.set(card, { ...target, rotationX: 0, rotationZ: 0, autoAlpha: 1 });
     gsap.set(inner, { rotationY: 0 });
     gsap.set(nodes.titleWrap, { autoAlpha: 0 });
     gsap.set(nodes.reveal, { autoAlpha: 1 });
@@ -74,13 +64,12 @@ function restoreStage(nodes: StageNodes, slot: number | null, reduced: boolean, 
 
 function restoreFace(nodes: StageNodes, result: TarotDeckState, image: HTMLImageElement | null) {
   const slot = result.chosenSlot;
-  if (slot === null || !image) {
-    return;
-  }
-  const inner = nodes.inners[slot];
-  if (inner) {
-    inner.querySelector('[data-tarot-reveal-face]')?.append(image);
-    gsap.set(inner, { rotationY: 180 });
+  if (slot !== null && image) {
+    const inner = nodes.inners[slot];
+    if (inner) {
+      inner.querySelector('[data-tarot-reveal-face]')?.append(image);
+      gsap.set(inner, { rotationY: 180 });
+    }
   }
 }
 
@@ -96,13 +85,10 @@ function storedReading(
     card = cartaPorId(saved.result);
   }
   const index = cartas.findIndex(({ id }) => id === saved.lastCard);
-  let lastIndex: number | undefined;
-  if (index >= 0) {
-    lastIndex = index;
-  }
-  let result = createInitialDeckState();
+  const lastIndex = [index].find((value) => value >= 0);
+  const result = createInitialDeckState();
   if (card) {
-    result = { drawnCard: card, chosenSlot: 0, revealed: true, busy: false };
+    return { result: { drawnCard: card, chosenSlot: 0, revealed: true, busy: false }, lastIndex };
   }
   return { result, lastIndex };
 }
@@ -128,10 +114,78 @@ function bindRestoredFace(
   return null;
 }
 
-export function useTarotAdapter(refs: StageRefs, reduced: boolean) {
+function syncSavedReading(
+  controller: ReturnType<typeof useSectionAdapter>['controller'],
+  owner: RefObject<ReturnType<typeof useSectionAdapter>['controller'] | undefined>,
+  confirmed: RefObject<TarotDeckState>,
+  lastIndex: RefObject<number | undefined>,
+  art: RefObject<HTMLImageElement | null | undefined>,
+) {
+  if (!controller || controller === owner.current) {
+    return;
+  }
+  const saved = storedReading(controller);
+  if (saved) {
+    confirmed.current = saved.result;
+    lastIndex.current = saved.lastIndex;
+    art.current = undefined;
+  }
+  owner.current = controller;
+}
+
+function syncState(
+  setState: Dispatch<SetStateAction<TarotDeckState>>,
+  result: TarotDeckState,
+  signal: AbortSignal,
+) {
+  queueMicrotask(() => {
+    if (!signal.aborted) {
+      setState((prev) => {
+        if (prev.busy) {
+          return prev;
+        }
+        return result;
+      });
+    }
+  });
+}
+
+function useDeferredReduced(reduced: boolean, busy: boolean) {
+  const [activeReduced, setActiveReduced] = useState(reduced);
+  const drawingRef = useRef(false);
+
+  useEffect(() => {
+    if (busy) {
+      drawingRef.current = true;
+      return;
+    }
+    if (activeReduced === reduced) {
+      drawingRef.current = false;
+      return;
+    }
+    if (!drawingRef.current) {
+      setActiveReduced(reduced);
+      return;
+    }
+    drawingRef.current = false;
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => setActiveReduced(reduced));
+    });
+    return () => {
+      window.cancelAnimationFrame(outer);
+      window.cancelAnimationFrame(inner);
+    };
+  }, [activeReduced, busy, reduced]);
+
+  return { activeReduced, drawingRef };
+}
+
+export function useTarotAdapter(refs: StageRefs, reduced: boolean, quality: Quality = 'alto') {
   const { rootRef, stageRef, titleWrapRef, revealRef, cardNameRef } = refs;
   const { controller, visible } = useSectionAdapter(adapter);
   const [state, setState] = useState<TarotDeckState>(createInitialDeckState);
+  const { activeReduced, drawingRef } = useDeferredReduced(reduced, state.busy);
   const confirmed = useRef<TarotDeckState>(createInitialDeckState());
   const lastIndex = useRef<number | undefined>(undefined);
   const owner = useRef<typeof controller>(undefined);
@@ -139,7 +193,7 @@ export function useTarotAdapter(refs: StageRefs, reduced: boolean) {
   const motion = useRef<TarotMotionController | null>(null);
   const lease = useRef<AbortController | null>(null);
   const restoringArt = useRef<AbortController | null>(null);
-
+  const qualityRef = useRef<Quality>(quality);
   useLayoutEffect(() => {
     const nodes = readNodes({ rootRef, stageRef, titleWrapRef, revealRef, cardNameRef });
     if (!nodes) {
@@ -147,32 +201,20 @@ export function useTarotAdapter(refs: StageRefs, reduced: boolean) {
     }
     const lifetime = new AbortController();
     lease.current = lifetime;
-
-    if (controller && controller !== owner.current) {
-      const saved = storedReading(controller);
-      if (saved) {
-        confirmed.current = saved.result;
-        lastIndex.current = saved.lastIndex;
-        art.current = undefined;
-      }
-      owner.current = controller;
-    }
-
+    syncSavedReading(controller, owner, confirmed, lastIndex, art);
     const result = confirmed.current;
-    restoreStage(nodes, result.chosenSlot, reduced, visible);
+    const flat = activeReduced || qualityRef.current === 'baixo';
+    restoreStage(nodes, result.chosenSlot, flat, visible);
     if (visible) {
-      motion.current = createTarotMotion(nodes, reduced, result.revealed);
+      motion.current = createTarotMotion(nodes, activeReduced, result.revealed, qualityRef.current);
       if (result.revealed) {
-        restoreStage(nodes, result.chosenSlot, reduced, true);
+        restoreStage(nodes, result.chosenSlot, flat, true);
       }
     }
-    queueMicrotask(() => {
-      if (!lifetime.signal.aborted) {
-        setState(result);
-      }
-    });
+    syncState(setState, result, lifetime.signal);
     restoringArt.current = bindRestoredFace(nodes, result, visible, art);
     return () => {
+      drawingRef.current = false;
       lifetime.abort();
       restoringArt.current?.abort();
       restoringArt.current = null;
@@ -180,12 +222,18 @@ export function useTarotAdapter(refs: StageRefs, reduced: boolean) {
       motion.current?.destroy();
       motion.current = null;
     };
-  }, [cardNameRef, controller, reduced, revealRef, rootRef, stageRef, titleWrapRef, visible]);
+  }, [activeReduced, cardNameRef, controller, drawingRef, revealRef, rootRef, stageRef, titleWrapRef, visible]);
+
+  useEffect(() => {
+    qualityRef.current = quality;
+    motion.current?.setQuality(quality);
+  }, [quality]);
 
   function startDraw(clickedSlot?: number) {
     if (!lease.current || !motion.current || state.busy) {
       return;
     }
+    drawingRef.current = true;
     restoringArt.current?.abort();
     performTarotDraw({
       controller: motion.current,
