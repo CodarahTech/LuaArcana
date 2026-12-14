@@ -36,6 +36,11 @@
   will-change: transform;
 }
 
+.marquee[data-marquee-quality='baixo'] .track {
+  transform: none !important;
+  will-change: auto;
+}
+
 .item {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;

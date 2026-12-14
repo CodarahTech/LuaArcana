@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { getQuality, subscribeQuality, type Quality } from '../app/quality';
 
 export { gsap, Lenis, ScrollTrigger, SplitText };
 
@@ -101,9 +102,21 @@ function initCounters(root: HTMLElement): () => void {
   };
 }
 
-function initEclipses(root: HTMLElement): void {
+function initEclipses(root: HTMLElement, quality: Quality): void {
   const elements = gsap.utils.toArray<HTMLElement>('[data-eclipse]', root);
   for (const el of elements) {
+    if (quality === 'medio') {
+      gsap.fromTo(
+        el,
+        { opacity: 0.45 },
+        {
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 65%', scrub: true },
+        },
+      );
+      continue;
+    }
     const mode = el.dataset.eclipse || 'circle';
     if (mode === 'phase') {
       gsap.fromTo(
@@ -168,6 +181,7 @@ function initMagnetic(scope: Document | HTMLElement): () => void {
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
       gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: 'transform' });
       el.style.removeProperty('--hx');
       el.style.removeProperty('--hy');
     });
@@ -180,8 +194,7 @@ function initMagnetic(scope: Document | HTMLElement): () => void {
   };
 }
 
-export function startMotion(root: HTMLElement) {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+function startSmoothScroll(): () => void {
   const lenis = new Lenis({
     autoRaf: false,
     lerp: 0.085,
@@ -191,24 +204,51 @@ export function startMotion(root: HTMLElement) {
   activeLenis = lenis;
   const tick = (seconds: number) => lenis.raf(seconds * 1000);
   const update = () => ScrollTrigger.update();
-
-  let restoreCounters: (() => void) | null = null;
-  const stopMagnetic = initMagnetic(root.ownerDocument);
-  const context = gsap.context(() => {
-    initReveals(root);
-    restoreCounters = initCounters(root);
-    initEclipses(root);
-  }, root);
-
   lenis.on('scroll', update);
   gsap.ticker.add(tick);
   return () => {
     gsap.ticker.remove(tick);
     lenis.off('scroll', update);
-    stopMagnetic();
-    context.revert();
-    restoreCounters?.();
     activeLenis = null;
     lenis.destroy();
+  };
+}
+
+export function startMotion(root: HTMLElement) {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  let restoreCounters: (() => void) | null = null;
+  const context = gsap.context(() => {
+    initReveals(root);
+    restoreCounters = initCounters(root);
+  }, root);
+  let eclipseContext: ReturnType<typeof gsap.context> | undefined;
+  let stopSmoothScroll: (() => void) | undefined;
+  let stopMagnetic: (() => void) | undefined;
+  const stopOptionalMotion = () => {
+    stopSmoothScroll?.();
+    stopSmoothScroll = undefined;
+    stopMagnetic?.();
+    stopMagnetic = undefined;
+  };
+  const applyQuality = (quality: Quality) => {
+    eclipseContext?.revert();
+    eclipseContext = undefined;
+    if (quality === 'baixo') {
+      stopOptionalMotion();
+      return;
+    }
+    stopSmoothScroll ??= startSmoothScroll();
+    stopMagnetic ??= initMagnetic(root.ownerDocument);
+    eclipseContext = gsap.context(() => initEclipses(root, quality), root);
+  };
+  applyQuality(getQuality());
+  const unsubscribe = subscribeQuality(applyQuality);
+  return () => {
+    unsubscribe();
+    stopOptionalMotion();
+    eclipseContext?.revert();
+    context.revert();
+    restoreCounters?.();
   };
 }

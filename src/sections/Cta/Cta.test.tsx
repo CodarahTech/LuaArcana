@@ -1,13 +1,21 @@
 import { StrictMode } from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import { useQuality } from '../../app/quality';
 import { Manifesto } from '../Manifesto/Manifesto';
 import { Marquee } from '../Marquee/Marquee';
 import { Rituais } from '../Rituais/Rituais';
 import { Cta } from './Cta';
 
+vi.mock(import('../../app/quality'), async (importOriginal) => {
+  const store = await importOriginal();
+  return { ...store, useQuality: vi.fn(store.useQuality) };
+});
+
 afterEach(() => {
   cleanup();
+  vi.mocked(useQuality).mockReset();
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -35,13 +43,7 @@ test('exibe âncora #catalogo, Instagram confirmado e links de catálogo/WhatsAp
 });
 
 test('não exibe eyebrow e mantém título e botões sem mistura de cor', () => {
-  vi.stubGlobal('matchMedia', () => ({
-    matches: true,
-    addEventListener() {},
-    removeEventListener() {},
-    addListener() {},
-    removeListener() {},
-  }));
+  vi.mocked(useQuality).mockReturnValue('baixo');
 
   const { container } = render(<Cta />);
   expect(screen.queryByText(/Catálogo completo no WhatsApp/i)).toBeNull();
@@ -57,16 +59,13 @@ test('não exibe eyebrow e mantém título e botões sem mistura de cor', () => 
   const ringSvg = container.querySelector('[class*="moon-ring"] svg');
   expect(ringSvg).not.toBeNull();
   const moon = container.querySelector('[data-cta-tier]');
-  expect(moon?.getAttribute('data-cta-tier')).toBe('estatico');
+  expect(moon?.getAttribute('data-cta-tier')).toBe('baixo');
   expect(moon?.className).toContain('moon-simplified');
 });
 
 test('só libera a leitura com o disco assentado e trava após concluir', () => {
-  vi.stubGlobal('matchMedia', () => ({
-    matches: false,
-    addEventListener() {},
-    removeEventListener() {},
-  }));
+  vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
+  vi.stubGlobal('innerHeight', 1000);
 
   const { container } = render(<Cta />);
   const section = container.querySelector<HTMLElement>('#catalogo')!;
@@ -75,9 +74,19 @@ test('só libera a leitura com o disco assentado e trava após concluir', () => 
   Object.defineProperty(sticky, 'offsetHeight', { value: 1000 });
   const rect = vi.spyOn(section, 'getBoundingClientRect');
 
-  for (const [top, sweeping] of [[-220, true], [-270, false], [-260, false], [-100, false]] as const) {
-    rect.mockReturnValue(new DOMRect(0, top, 390, 1300));
+  const positions = [
+    { top: -220, sweeping: true, reads: 1 },
+    { top: -270, sweeping: false, reads: 1 },
+    { top: -260, sweeping: false, reads: 0 },
+    { top: -100, sweeping: false, reads: 0 },
+  ];
+  for (const { top, sweeping, reads } of positions) {
+    rect.mockReset().mockReturnValue(new DOMRect(0, top, 390, 1300));
     window.dispatchEvent(new Event('scroll'));
+    window.dispatchEvent(new Event('scroll'));
+    expect(rect).not.toHaveBeenCalled();
+    vi.advanceTimersToNextFrame();
+    expect(rect).toHaveBeenCalledTimes(reads);
     expect(section.hasAttribute('data-cta-sweeping')).toBe(sweeping);
     expect(Number(section.style.getPropertyValue('--cta-reading')) < 1).toBe(sweeping);
     expect(section.hasAttribute('data-cta-reveal')).toBe(!sweeping);
@@ -95,6 +104,7 @@ test('só libera a leitura com o disco assentado e trava após concluir', () => 
   expect(section.hasAttribute('data-cta-reveal')).toBe(false);
   catalogLink.blur();
   window.dispatchEvent(new Event('scroll'));
+  vi.advanceTimersToNextFrame();
   expect(section.hasAttribute('data-cta-reveal')).toBe(false);
   expect(section.hasAttribute('data-cta-sweeping')).toBe(false);
 });

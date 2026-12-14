@@ -1,5 +1,6 @@
 import { useEffect, type RefObject } from 'react';
 import gsap from 'gsap';
+import { useQuality } from '../app/quality';
 
 interface TrailPuff {
   x: number;
@@ -92,7 +93,7 @@ function renderTrailPuffs(
   ctx.globalAlpha = 1;
 }
 
-function attachCursorDom(target: HTMLDivElement) {
+function attachCursorDom(target: HTMLDivElement, withTrail: boolean) {
   document.documentElement.classList.add('has-cursor');
   target.classList.add('cursor');
   const dot = document.createElement('span');
@@ -100,6 +101,9 @@ function attachCursorDom(target: HTMLDivElement) {
   dot.setAttribute('aria-hidden', 'true');
   target.appendChild(dot);
 
+  if (!withTrail) {
+    return { dot, canvas: null, ctx: null };
+  }
   const canvas = document.createElement('canvas');
   canvas.className = 'cursor-trail';
   canvas.setAttribute('aria-hidden', 'true');
@@ -124,21 +128,15 @@ function bindCursorDomEvents(
   };
   const onDown = () => target.classList.add('is-down');
   const onUp = () => target.classList.remove('is-down');
+  const isInteractive = (target: EventTarget | null) =>
+    target instanceof Element && target.closest(INTERACTIVE_SELECTOR) !== null;
   const onOver = (event: PointerEvent) => {
-    if (event.target instanceof Element && event.target.closest(INTERACTIVE_SELECTOR)) {
+    if (isInteractive(event.target)) {
       target.classList.add('is-hover');
     }
   };
   const onOut = (event: PointerEvent) => {
-    if (!(event.target instanceof Element)) {
-      return;
-    }
-    const from = event.target.closest(INTERACTIVE_SELECTOR);
-    let to: Element | null = null;
-    if (event.relatedTarget instanceof Element) {
-      to = event.relatedTarget.closest(INTERACTIVE_SELECTOR);
-    }
-    if (from && !to) {
+    if (isInteractive(event.target) && !isInteractive(event.relatedTarget)) {
       target.classList.remove('is-hover');
     }
   };
@@ -164,10 +162,10 @@ function bindCursorDomEvents(
   };
 }
 
-function startCursorSession(target: HTMLDivElement): () => void {
-  const { dot, canvas, ctx } = attachCursorDom(target);
+function startCursorSession(target: HTMLDivElement, withTrail: boolean): () => void {
+  const { dot, canvas, ctx } = attachCursorDom(target, withTrail);
   const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-  const sprite = createTrailSprite();
+  const sprite = ctx && createTrailSprite();
   const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   const goal = { x: pos.x, y: pos.y };
   let last = { x: pos.x, y: pos.y };
@@ -176,8 +174,10 @@ function startCursorSession(target: HTMLDivElement): () => void {
   let running = false;
 
   const resize = () => {
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
+    if (canvas) {
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+    }
   };
   resize();
 
@@ -194,10 +194,10 @@ function startCursorSession(target: HTMLDivElement): () => void {
     }
     target.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
 
-    if (appendMovementPuffs(puffs, last, pos)) {
+    if (ctx && appendMovementPuffs(puffs, last, pos)) {
       last = { x: pos.x, y: pos.y };
     }
-    if (ctx) {
+    if (ctx && sprite) {
       renderTrailPuffs(ctx, sprite, puffs, dpr, dt);
     }
     if (pos.x === goal.x && pos.y === goal.y && puffs.length === 0) {
@@ -229,7 +229,7 @@ function startCursorSession(target: HTMLDivElement): () => void {
   return () => {
     gsap.ticker.remove(tick);
     stopEvents();
-    canvas.remove();
+    canvas?.remove();
     dot.remove();
     target.classList.remove('cursor', 'is-hover', 'is-down');
     target.style.removeProperty('transform');
@@ -239,9 +239,10 @@ function startCursorSession(target: HTMLDivElement): () => void {
 }
 
 export function useCursor(ref: RefObject<HTMLDivElement | null>) {
+  const quality = useQuality();
   useEffect(() => {
     const target = ref.current;
-    if (!target || typeof window.matchMedia !== 'function') {
+    if (!target || quality === 'baixo' || typeof window.matchMedia !== 'function') {
       return;
     }
     const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -252,7 +253,7 @@ export function useCursor(ref: RefObject<HTMLDivElement | null>) {
       stopSession?.();
       stopSession = null;
       if (pointerQuery.matches && !reducedQuery.matches && target) {
-        stopSession = startCursorSession(target);
+        stopSession = startCursorSession(target, quality === 'alto');
       }
     }
 
@@ -266,5 +267,5 @@ export function useCursor(ref: RefObject<HTMLDivElement | null>) {
       stopSession?.();
       stopSession = null;
     };
-  }, [ref]);
+  }, [quality, ref]);
 }

@@ -223,7 +223,7 @@
     pointer-events: none;
   }
 
-  .cta[data-cta-reveal]:not(:focus-within) {
+  .cta[data-cta-reveal]:not([data-cta-quality='baixo'], :focus-within) {
     .moon-halo {
       animation: cta-halo-pulse 700ms ease-in-out;
     }

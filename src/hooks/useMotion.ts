@@ -1,4 +1,5 @@
 import { useEffect, type RefObject } from 'react';
+import { getQuality, subscribeQuality } from '../app/quality';
 
 export function useMotion(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -9,6 +10,12 @@ export function useMotion(ref: RefObject<HTMLElement | null>) {
     grain.className = 'grain';
     grain.setAttribute('aria-hidden', 'true');
     document.body.appendChild(grain);
+    const html = root.ownerDocument.documentElement;
+    const applyQuality = () => {
+      html.dataset.motionQuality = getQuality();
+    };
+    applyQuality();
+    const unsubscribe = subscribeQuality(applyQuality);
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let cancelled = false;
     let revision = 0;
@@ -31,6 +38,8 @@ export function useMotion(ref: RefObject<HTMLElement | null>) {
       revision += 1;
       preference.removeEventListener('change', sync);
       dispose?.();
+      unsubscribe();
+      delete html.dataset.motionQuality;
       grain.remove();
     };
   }, [ref]);

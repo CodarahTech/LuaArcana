@@ -74,6 +74,16 @@
   }
 }
 
+.cta[data-cta-quality='baixo'] {
+  .moon-halo {
+    display: none;
+  }
+
+  .moon-disk {
+    box-shadow: inset -32px -48px 96px rgb(40 112 151 / 42%);
+  }
+}
+
 .moon-ring {
   position: absolute;
   inset: 0;

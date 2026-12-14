@@ -184,6 +184,12 @@ h2 {
   animation: grain-shift 0.9s steps(6) infinite;
 }
 
+html:is([data-motion-quality='medio'], [data-motion-quality='baixo']) .grain {
+  inset: 0;
+  will-change: auto;
+  animation: none;
+}
+
 @keyframes grain-shift {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-6%, 4%); }
@@ -203,7 +209,7 @@ h2 {
   padding-bottom: 0.08em;
 }
 
-[data-eclipse] {
+html[data-motion-quality='alto'] [data-eclipse] {
   will-change: clip-path;
 }
 
@@ -226,6 +232,10 @@ h2 {
   &:is(:hover, :focus-visible)::before {
     clip-path: circle(150% at var(--hx, 50%) var(--hy, 50%));
   }
+}
+
+html[data-motion-quality='baixo'] [data-magnetic]::before {
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
