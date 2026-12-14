@@ -5,10 +5,12 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 interface RafController {
-  step: (dtMs: number) => void;
+  step: (dtMs: number, longTaskMs?: number) => void;
   advance: (totalMs: number, stepMs: number) => void;
   hasPending: () => boolean;
 }
+
+type LongTaskEntry = Pick<PerformanceEntry, 'startTime' | 'duration'>;
 
 function setupEnvironment(options: {
   reducedMotion?: boolean;
@@ -74,6 +76,22 @@ function setupEnvironment(options: {
   });
 
   let now = 1000;
+  let reportLongTask: ((entry: LongTaskEntry) => void) | undefined;
+  class TestPerformanceObserver {
+    static readonly supportedEntryTypes = ['longtask'];
+
+    constructor(callback: (list: { getEntries: () => LongTaskEntry[] }) => void) {
+      reportLongTask = (entry) => callback({ getEntries: () => [entry] });
+    }
+
+    observe() {}
+
+    disconnect() {
+      reportLongTask = undefined;
+    }
+  }
+  vi.stubGlobal('PerformanceObserver', TestPerformanceObserver);
+
   let nextRafId = 1;
   const rafQueue = new Map<number, FrameRequestCallback>();
   vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
@@ -87,8 +105,12 @@ function setupEnvironment(options: {
   });
 
   const raf: RafController = {
-    step(dtMs: number) {
+    step(dtMs: number, longTaskMs?: number) {
+      const startTime = now;
       now += dtMs;
+      if (longTaskMs !== undefined) {
+        reportLongTask?.({ startTime, duration: longTaskMs });
+      }
       const entries = [...rafQueue.entries()];
       rafQueue.clear();
       for (const [, cb] of entries) {
@@ -96,9 +118,9 @@ function setupEnvironment(options: {
       }
     },
     advance(totalMs: number, stepMs: number) {
-      const steps = Math.ceil(totalMs / stepMs);
-      for (let i = 0; i < steps; i += 1) {
-        this.step(stepMs);
+      const end = now + totalMs;
+      while (end - now > 0.001) {
+        this.step(Math.min(end - now, stepMs));
       }
     },
     hasPending() {
@@ -228,7 +250,7 @@ test('descida exige duas avaliações elegíveis consecutivas e respeita cooldow
   expect(raf.hasPending()).toBe(false);
 });
 
-test('intervalo >250 ms limpa janela e exige nova carência de 1000 ms', async () => {
+test('intervalo >1000 ms limpa janela e exige nova carência de 1000 ms', async () => {
   const { raf } = setupEnvironment();
   const mod = await import('./quality');
   mod.initQuality();
@@ -240,8 +262,8 @@ test('intervalo >250 ms limpa janela e exige nova carência de 1000 ms', async (
   raf.advance(3100, 30);
   expect(mod.getQuality()).toBe('alto');
 
-  // Gap > 250 ms invalidates window and streak
-  raf.step(300);
+  // Huge gap > 1000 ms (sleep/debugger) invalidates window and streak
+  raf.step(1200);
   // Resume grace (1000 ms) + single bad window is not enough for step-down
   raf.advance(1050, 30);
   raf.advance(3100, 30);
@@ -401,4 +423,188 @@ test('listeners são removidos ao atingir baixo e não são registrados se inici
   raf.advance(4200, 45);
   expect(mod.getQuality()).toBe('baixo');
   expect(docRemove).toHaveBeenCalledWith('visibilitychange', expect.any(Function));
+});
+
+test('engasgos visíveis frequentes de 300 ms descem para medio e depois para baixo', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  raf.advance(1600, 16);
+  // Visible 300 ms hitches without visibilitychange -> medio after 2 evals
+  raf.advance(4500, 300);
+  expect(mod.getQuality()).toBe('medio');
+
+  // Cooldown 4000 ms + two evals of 300 ms hitches -> baixo
+  raf.advance(4200, 300);
+  raf.advance(4500, 300);
+  expect(mod.getQuality()).toBe('baixo');
+});
+
+test('intervalo único de 2 s com visibilitychange ainda reinicia janela e sequência', async () => {
+  const { raf, setVisibility } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  raf.advance(1600, 16);
+  raf.advance(3100, 30);
+  expect(mod.getQuality()).toBe('alto');
+
+  setVisibility('hidden');
+  vi.advanceTimersByTime(2000);
+  setVisibility('visible');
+
+  // Resume grace + single bad window must not step down because streak was reset
+  raf.advance(1050, 30);
+  raf.advance(3100, 30);
+  expect(mod.getQuality()).toBe('alto');
+});
+
+test('fluxo contínuo de 16.7 ms permanece em alto', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  raf.advance(1600, 16.7);
+  raf.advance(10000, 16.7);
+  expect(mod.getQuality()).toBe('alto');
+});
+
+test('fluxo contínuo de 20 ms (50 fps) permanece em alto', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  raf.advance(1600, 20);
+  raf.advance(30000, 20);
+  expect(mod.getQuality()).toBe('alto');
+});
+
+test('dois engasgos isolados de 300 ms não rebaixam um fluxo de 60 fps', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  const frameMs = 1000 / 60;
+  raf.advance(2800, frameMs);
+  raf.step(300, 300);
+  raf.advance(400, frameMs);
+  raf.step(300, 300);
+  raf.advance(10000, frameMs);
+  expect(mod.getQuality()).toBe('alto');
+});
+
+test('quatro tarefas longas observadas rebaixam um fluxo de 60 fps', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  const frameMs = 1000 / 60;
+  raf.advance(2700, frameMs);
+  for (let task = 0; task < 4; task += 1) {
+    raf.step(120, 120);
+    raf.advance(280, frameMs);
+  }
+  raf.advance(1400, frameMs);
+  expect(mod.getQuality()).toBe('medio');
+});
+
+test('60 fps com uma tarefa de 120 ms a cada 3 s permanece em alto por 30 s', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  const frameMs = 1000 / 60;
+  raf.advance(1600, frameMs);
+  for (let batch = 0; batch < 10; batch += 1) {
+    raf.advance(2880, frameMs);
+    raf.step(120, 120);
+  }
+  expect(mod.getQuality()).toBe('alto');
+});
+
+test('blur com um engasgo isolado de 300 ms mantém um fluxo de 60 fps em alto', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  const frameMs = 1000 / 60;
+  raf.advance(4650, frameMs);
+  window.dispatchEvent(new Event('blur'));
+  raf.step(300, 300);
+  raf.advance(3000, frameMs);
+  expect(mod.getQuality()).toBe('alto');
+});
+
+test('blur seguido de 300 ms preserva a sequência de avaliações da aba visível', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  raf.advance(1600, 16);
+  raf.advance(3050, 30);
+  expect(mod.getQuality()).toBe('alto');
+
+  window.dispatchEvent(new Event('blur'));
+  raf.step(300);
+  expect(mod.getQuality()).toBe('alto');
+  raf.advance(1200, 30);
+  expect(mod.getQuality()).toBe('medio');
+});
+
+test.each([
+  ['pagehide', window],
+  ['freeze', document],
+] as const)('%s reinicia a janela mesmo com pausa de 200 ms', async (event, target) => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  raf.advance(1600, 16);
+  raf.advance(3050, 30);
+  expect(mod.getQuality()).toBe('alto');
+
+  target.dispatchEvent(new Event(event));
+  raf.step(200);
+  raf.advance(4150, 30);
+  expect(mod.getQuality()).toBe('alto');
+
+  raf.advance(1100, 30);
+  expect(mod.getQuality()).toBe('medio');
+});
+
+test('uma pausa de mais de 1 s durante a carência não conta como tempo visível', async () => {
+  const { raf } = setupEnvironment();
+  const mod = await import('./quality');
+  mod.initQuality();
+  mod.markLoaderExited();
+  mod.markHeroRendered();
+
+  raf.advance(1000, 25);
+  raf.step(1200);
+  raf.advance(4500, 25);
+  expect(mod.getQuality()).toBe('alto');
+
+  raf.advance(600, 25);
+  expect(mod.getQuality()).toBe('medio');
 });

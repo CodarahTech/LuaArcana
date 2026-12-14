@@ -9,7 +9,9 @@ const COOLDOWN_MS = 4000;
 const WINDOW_MS = 3000;
 const EVAL_INTERVAL_MS = 1000;
 const MIN_INTERVALS = 24;
-const MAX_VALID_GAP_MS = 250;
+const MIN_SPARSE_INTERVALS = 4;
+const HEAVY_FRAME_MS = 250;
+const MAX_HEAVY_FRAME_MS = 1000;
 const HERO_SAFETY_TIMEOUT_MS = 8000;
 const RANK: Readonly<Record<Quality, number>> = { baixo: 0, medio: 1, alto: 2 };
 
@@ -74,6 +76,8 @@ function detachListeners(): void {
   if (!s.bound) { return; }
   s.bound = false;
   document.removeEventListener('visibilitychange', onVisibilityChange);
+  document.removeEventListener('freeze', resetForResume);
+  window.removeEventListener('pagehide', resetForResume);
   s.motionMql?.removeEventListener('change', onSignalChange);
   s.conn?.removeEventListener?.('change', onSignalChange);
   s.motionMql = null;
@@ -111,10 +115,14 @@ function evaluateWindow(ts: number): void {
   if (s.winStart === null || ts - s.winStart < WINDOW_MS) { return; }
   if (s.lastEval !== null && ts - s.lastEval < EVAL_INTERVAL_MS) { return; }
   s.lastEval = ts;
-  if (s.samples.length < MIN_INTERVALS) { return; }
-  const sorted = s.samples.map((x) => x.dt).sort((a, b) => a - b);
-  const p90 = sorted[Math.ceil(0.9 * sorted.length) - 1] ?? 0;
   const lt = s.lts.filter((t) => t >= ts - WINDOW_MS).length;
+  // A slow frame can make the window sparse without being an additional long task.
+  const hasHitch = s.samples.some(({ dt }) => dt > HEAVY_FRAME_MS);
+  let minSamples = MIN_INTERVALS;
+  if (lt > 0 || hasHitch) { minSamples = MIN_SPARSE_INTERVALS; }
+  if (s.samples.length < minSamples) { return; }
+  const sorted = s.samples.map(({ dt }) => Math.min(dt, HEAVY_FRAME_MS)).sort((a, b) => a - b);
+  const p90 = sorted[Math.ceil(0.9 * sorted.length) - 1] ?? 0;
   let next: Quality | null = null;
   if (s.q === 'alto' && (p90 > 24 || lt >= 4)) { next = 'medio'; }
   else if (s.q === 'medio' && (p90 > 36 || lt >= 5)) { next = 'baixo'; }
@@ -127,7 +135,14 @@ function onFrame(ts: number): void {
   s.raf = 0;
   if (!canRun()) { return; }
   if (s.pauseLeft > 0) {
-    if (s.pauseLast !== null) { s.pauseLeft = Math.max(0, s.pauseLeft - (ts - s.pauseLast)); }
+    if (s.pauseLast !== null) {
+      const elapsed = ts - s.pauseLast;
+      if (elapsed > MAX_HEAVY_FRAME_MS) {
+        s.pauseLeft = Math.max(s.pauseLeft, RESUME_GRACE_MS);
+      } else {
+        s.pauseLeft = Math.max(0, s.pauseLeft - elapsed);
+      }
+    }
     s.pauseLast = ts;
     if (s.pauseLeft === 0) { s.lastTs = ts; s.winStart = ts; }
     s.raf = window.requestAnimationFrame(onFrame);
@@ -135,7 +150,9 @@ function onFrame(ts: number): void {
   }
   if (s.lastTs === null) { s.lastTs = ts; s.winStart = ts; s.raf = window.requestAnimationFrame(onFrame); return; }
   const dt = ts - s.lastTs; s.lastTs = ts;
-  if (dt > MAX_VALID_GAP_MS) { resetWin(RESUME_GRACE_MS); s.raf = window.requestAnimationFrame(onFrame); return; }
+  if (dt > MAX_HEAVY_FRAME_MS) {
+    resetWin(RESUME_GRACE_MS); s.raf = window.requestAnimationFrame(onFrame); return;
+  }
   s.samples.push({ t: ts, dt });
   const cutoff = ts - WINDOW_MS;
   while (s.samples.length > 0 && (s.samples[0]?.t ?? ts) < cutoff) { s.samples.shift(); }
@@ -152,13 +169,14 @@ function startIfReady(): void {
   if (s.raf === 0) { s.raf = window.requestAnimationFrame(onFrame); }
 }
 
+function resetForResume(): void {
+  if (isReady()) { resetWin(Math.max(s.pauseLeft, RESUME_GRACE_MS)); }
+}
+
 function onVisibilityChange(): void {
   if (!isVis()) {
     if (s.raf !== 0) { window.cancelAnimationFrame(s.raf); s.raf = 0; }
-    if (isReady()) {
-      resetWin(); s.lastTs = null; s.pauseLast = null;
-      s.pauseLeft = Math.max(s.pauseLeft, RESUME_GRACE_MS);
-    }
+    resetForResume();
     return;
   }
   if (isReady() && !s.initialPending && s.pauseLeft === 0) { resetWin(RESUME_GRACE_MS); }
@@ -190,6 +208,8 @@ export function initQuality(): void {
   if (resolved === 'baixo') { return; }
   s.bound = true;
   document.addEventListener('visibilitychange', onVisibilityChange);
+  document.addEventListener('freeze', resetForResume);
+  window.addEventListener('pagehide', resetForResume);
   s.motionMql = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
   s.motionMql?.addEventListener('change', onSignalChange);
   s.conn = getConn() ?? null;
