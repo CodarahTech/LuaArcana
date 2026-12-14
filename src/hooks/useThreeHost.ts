@@ -2,7 +2,12 @@ import { useEffect, type RefObject } from 'react';
 import { initialTier, type Tier } from '../three/tiers';
 import type { LoadScene, SceneHandle } from '../three/hostTypes';
 
-type Options = { load: LoadScene; onFallback?: () => void; allowTierOverride?: boolean };
+type Options = {
+  load: LoadScene;
+  onFallback?: () => void;
+  allowTierOverride?: boolean;
+  renderWithReducedMotion?: boolean;
+};
 
 function readOverride(allowed: boolean): Tier | undefined {
   if (!allowed) {
@@ -23,33 +28,44 @@ function scheduleIdle(action: () => void) {
   return () => window.clearTimeout(id);
 }
 
+function scheduleAfterPaint(action: () => void) {
+  let cancelIdle: (() => void) | undefined;
+  const frame = requestAnimationFrame(function afterPaint() {
+    cancelIdle = scheduleIdle(action);
+  });
+  return () => {
+    cancelAnimationFrame(frame);
+    cancelIdle?.();
+  };
+}
+
 export function useThreeHost(
   ref: RefObject<HTMLElement | null>,
-  { load, onFallback, allowTierOverride = import.meta.env.DEV }: Options,
+  { load, onFallback, allowTierOverride, renderWithReducedMotion }: Options,
 ) {
   useEffect(() => {
     const host = ref.current;
     if (host) {
-      return observeHost(host, load, allowTierOverride, onFallback);
+      return observeHost(host, { load, allowTierOverride, renderWithReducedMotion, onFallback });
     }
-  }, [ref, load, onFallback, allowTierOverride]);
+  }, [ref, load, onFallback, allowTierOverride, renderWithReducedMotion]);
 }
 
-function observeHost(
-  host: HTMLElement,
-  load: LoadScene,
-  allowTierOverride: boolean,
-  onFallback?: () => void,
-) {
+function observeHost(host: HTMLElement, options: Options) {
+  const { load, onFallback, allowTierOverride = import.meta.env.DEV, renderWithReducedMotion } = options;
   const controller = new AbortController();
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let loading = false;
   let scene: SceneHandle | undefined;
   let cancelScheduled: (() => void) | undefined;
-  const canRun = () => visible && !document.hidden && !motion.matches;
+  const motionPreventsScene = () => motion.matches && !renderWithReducedMotion;
+  const canRun = () => visible && !document.hidden && !motionPreventsScene();
 
   function fallback() {
+    if (controller.signal.aborted) {
+      return;
+    }
     controller.abort();
     scene?.dispose();
     scene = undefined;
@@ -62,7 +78,7 @@ function observeHost(
       const created = await loadScene(
         host,
         load,
-        motion.matches,
+        motionPreventsScene(),
         allowTierOverride,
         controller.signal,
         fallback,
@@ -86,20 +102,17 @@ function observeHost(
     scene?.setVisible(canRun());
     cancelScheduled?.();
     cancelScheduled = undefined;
-    if (motion.matches && !controller.signal.aborted) {
+    if (motionPreventsScene()) {
       fallback();
       return;
     }
     if (!scene && !loading && canRun() && !controller.signal.aborted) {
-      const frame = requestAnimationFrame(function afterPaint() {
-        cancelScheduled = scheduleIdle(() => {
-          cancelScheduled = undefined;
-          if (canRun() && !controller.signal.aborted) {
-            void start();
-          }
-        });
+      cancelScheduled = scheduleAfterPaint(() => {
+        cancelScheduled = undefined;
+        if (canRun() && !controller.signal.aborted) {
+          void start();
+        }
       });
-      cancelScheduled = () => cancelAnimationFrame(frame);
     }
   }
 

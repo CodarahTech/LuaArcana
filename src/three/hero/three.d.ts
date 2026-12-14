@@ -34,6 +34,8 @@ declare module 'three' {
     renderOrder: number;
     frustumCulled: boolean;
     add(...objects: Object3D[]): this;
+    removeFromParent(): this;
+    traverse(callback: (node: Object3D) => void): void;
     lookAt(x: number, y: number, z: number): void;
     getWorldPosition(target: Vector3): Vector3;
   }
@@ -90,6 +92,7 @@ declare module 'three' {
   export class BufferGeometry {
     boundingSphere: Sphere | null;
     setAttribute(name: string, attribute: BufferAttribute): this;
+    setDrawRange(start: number, count: number): void;
     dispose(): void;
   }
 
@@ -187,6 +190,7 @@ declare module 'three/examples/jsm/objects/Reflector.js' {
   import type { BufferGeometry, Object3D, ShaderMaterial } from 'three';
 
   export class Reflector extends Object3D {
+    geometry: BufferGeometry;
     material: ShaderMaterial;
     constructor(geometry: BufferGeometry, options?: Record<string, unknown>);
     getRenderTarget(): { setSize(width: number, height: number): void };

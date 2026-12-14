@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { SplitText } from 'gsap/SplitText';
+import { getQuality, subscribeQuality } from '../../app/quality';
 import {
   onHeroSceneControls,
   registerHeroBridge,
@@ -46,22 +47,9 @@ function queryHeroDom(root: HTMLElement) {
   };
 }
 
-function playTitleIntro(
-  dom: ReturnType<typeof queryHeroDom>,
-  ctrl: HeroSceneControls | null,
-  reduced: boolean,
-) {
+function playTitleIntro(dom: ReturnType<typeof queryHeroDom>, reduced: boolean) {
   if (!dom.title) {
     return;
-  }
-  if (ctrl) {
-    if (reduced) {
-      ctrl.uIntro.value = 1;
-      ctrl.state.heat = 1;
-    } else {
-      gsap.to(ctrl.uIntro, { value: 1, duration: 2.6, ease: 'power2.inOut' });
-      gsap.to(ctrl.state, { heat: 1, duration: 2.2, ease: 'power2.in', delay: 0.9 });
-    }
   }
   if (reduced) {
     gsap.set([dom.eyebrow, dom.title, dom.sub, dom.phrase, dom.discover, dom.hint], {
@@ -80,13 +68,18 @@ function playTitleIntro(
   }
   gsap.set(dom.title, { autoAlpha: 1 });
   const tl = gsap.timeline();
+  const titleEffect: gsap.TweenVars = {};
+  const blurTitle = getQuality() !== 'baixo';
+  if (blurTitle) {
+    titleEffect.filter = 'blur(12px)';
+  }
   tl.from(
     split.chars,
     {
       yPercent: 120,
       rotateX: -80,
       opacity: 0,
-      filter: 'blur(12px)',
+      ...titleEffect,
       duration: 1.8,
       ease: 'expo.out',
       stagger: { each: 0.06, from: 'center' },
@@ -113,6 +106,14 @@ function playTitleIntro(
     );
   }
   tl.to([dom.discover, dom.hint], { autoAlpha: 1, duration: 1.2, stagger: 0.2 }, 1.6);
+  if (blurTitle) {
+    return subscribeQuality((quality) => {
+      if (quality === 'baixo') {
+        tl.killTweensOf(split.chars, 'filter');
+        gsap.set(split.chars, { clearProps: 'filter' });
+      }
+    });
+  }
 }
 
 function renderExit(dom: ReturnType<typeof queryHeroDom>, pose: HeroExitPose) {
@@ -125,9 +126,32 @@ function renderExit(dom: ReturnType<typeof queryHeroDom>, pose: HeroExitPose) {
   }
 }
 
+function playSceneIntro(controls: HeroSceneControls, immediate: boolean) {
+  if (immediate) {
+    controls.uIntro.value = 1;
+    controls.state.heat = 1;
+    return;
+  }
+  gsap.to(controls.uIntro, { value: 1, duration: 2.2, ease: 'power2.inOut' });
+  gsap.to(controls.state, { heat: 1, duration: 1.8, ease: 'power2.in' });
+}
+
+function watchIntroMotion(motion: MediaQueryList, readControls: () => HeroSceneControls | null) {
+  const finish = () => {
+    const controls = readControls();
+    if (motion.matches && controls) {
+      gsap.killTweensOf(controls.uIntro);
+      gsap.killTweensOf(controls.state, 'heat');
+      playSceneIntro(controls, true);
+    }
+  };
+  motion.addEventListener('change', finish);
+  return () => motion.removeEventListener('change', finish);
+}
+
 export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
   gsap.registerPlugin(SplitText);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
   const direto = new URLSearchParams(window.location.search).has('direto');
   const dom = queryHeroDom(root);
@@ -135,6 +159,7 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
   let controls: HeroSceneControls | null = null;
   let pose = heroScrollPose(0);
   let introPlayed = false;
+  let unsubscribeTitle: (() => void) | undefined;
   const gyro = createGyroAttacher(() => controls);
 
   const runIntro = () => {
@@ -142,7 +167,7 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
       return;
     }
     introPlayed = true;
-    playTitleIntro(dom, controls, reduced);
+    unsubscribeTitle = playTitleIntro(dom, motion.matches);
   };
 
   const context = gsap.context(() => {
@@ -159,14 +184,10 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
     }
     const restoring = controls !== null || pose.progress > 0;
     controls = ctrl;
-    if (reduced || direto || restoring) {
-      ctrl.uIntro.value = 1;
-      ctrl.state.heat = 1;
-    } else {
-      gsap.to(ctrl.uIntro, { value: 1, duration: 2.2, ease: 'power2.inOut' });
-      gsap.to(ctrl.state, { heat: 1, duration: 1.8, ease: 'power2.in' });
-    }
+    playSceneIntro(ctrl, motion.matches || direto || restoring);
   });
+
+  const unsubscribeMotion = watchIntroMotion(motion, () => controls);
 
   const unregisterBridge = registerHeroBridge({
     getMoonTarget: () =>
@@ -177,7 +198,7 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
       },
     triggerIntro: runIntro,
     enableGyro: () => {
-      if (mobile && !reduced) {
+      if (mobile && !motion.matches) {
         gyro.attach();
       }
     },
@@ -199,6 +220,8 @@ export function setupHeroMotion(root: HTMLElement, host: HTMLDivElement) {
     dispose() {
       unregisterBridge();
       unsubscribeControls();
+      unsubscribeTitle?.();
+      unsubscribeMotion();
       gyro.detach();
       context.revert();
       dom.posterSky?.style.removeProperty('--hero-poster-drop');

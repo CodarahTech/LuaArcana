@@ -4,6 +4,7 @@ import hero1024 from '../../assets/hero/hero-1024.webp';
 import hero1600 from '../../assets/hero/hero-1600.webp';
 import heroPortrait390 from '../../assets/hero/hero-portrait-390.webp';
 import heroPortrait780 from '../../assets/hero/hero-portrait-780.webp';
+import { markHeroUnavailable, useQuality } from '../../app/quality';
 import { moonPhaseToday } from '../../components/MoonPhase/moonPhaseToday';
 import { OrganicMoonRing } from '../Loader/OrganicMoonRing';
 import { useHeroAdapter } from './useHeroAdapter';
@@ -50,11 +51,17 @@ function HeroPoster({ className }: { readonly className?: string }) {
 }
 
 function HeroScene({ hostRef }: { readonly hostRef: RefObject<HTMLDivElement | null> }) {
-  useThreeHost(hostRef, { load: loadHeroScene });
+  useThreeHost(hostRef, {
+    load: loadHeroScene,
+    onFallback: markHeroUnavailable,
+    allowTierOverride: false,
+    renderWithReducedMotion: true,
+  });
   return null;
 }
 
 export function Hero() {
+  const quality = useQuality();
   const rootRef = useRef<HTMLElement>(null);
   const moonLabel = useSyncExternalStore(subscribeNoop, getClientMoonLabel, getServerMoonLabel);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -66,7 +73,14 @@ export function Hero() {
   }
 
   return (
-    <section id="hero" ref={rootRef} className={styles.hero} aria-labelledby="hero-titulo" data-full-bleed>
+    <section
+      id="hero"
+      ref={rootRef}
+      className={styles.hero}
+      aria-labelledby="hero-titulo"
+      data-hero-quality={quality}
+      data-full-bleed
+    >
       <div className={styles.sticky}>
         <div className={styles.backdrop}>
           <HeroPoster className={styles['poster-sea']} />

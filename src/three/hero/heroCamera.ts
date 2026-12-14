@@ -50,7 +50,7 @@ export function updateHeroViewport(
   camera: THREE.PerspectiveCamera,
   shared: Pick<HeroSharedState, 'camBase' | 'lookAt' | 'moonPos' | 'moonDir' | 'moonBaseY' | 'incenseBase' | 'exitProgress' | 'uExposure'>,
   moonMesh: THREE.Object3D | null,
-  mirror: Reflector,
+  mirror: Reflector | null,
   mirrorScale: number,
   ringInfo: RingInfo,
   smoke: Smoke | null,
@@ -67,9 +67,13 @@ export function updateHeroViewport(
   shared.incenseBase.set(incenseX, incenseY, incenseZ);
   applyMoonExitProgress(shared, moonMesh);
 
-  const rt = mirror.getRenderTarget();
-  const reflScale = Math.min(dpr * mirrorScale, 512 / Math.max(w, h));
-  rt.setSize(Math.max(1, Math.round(w * reflScale)), Math.max(1, Math.round(h * reflScale)));
+  if (mirror) {
+    const reflScale = Math.min(dpr * mirrorScale, 512 / Math.max(w, h));
+    mirror.getRenderTarget().setSize(
+      Math.max(1, Math.round(w * reflScale)),
+      Math.max(1, Math.round(h * reflScale)),
+    );
+  }
 
   const halfH = Math.tan((fov * Math.PI) / 360) * shared.camBase.z;
   const halfW = halfH * camera.aspect;
@@ -153,19 +157,18 @@ export function createHeroStep(params: HeroStepParams) {
   const emitterPos = new THREE.Vector3();
   let lastClock = performance.now();
   let elapsed = 0;
-  let autoT = 0;
+  let lastSmoke: Smoke | null = null;
 
-  return () => {
+  return (still: boolean) => {
     params.syncDimensions();
     const now = performance.now();
-    const dt = Math.min((now - lastClock) / 1000, 0.05);
+    const dt = Number(!still) * Math.min((now - lastClock) / 1000, 0.05);
     lastClock = now;
     const ptrEvent = params.consumePointer();
-    if (ptrEvent) {
+    if (ptrEvent && !still) {
       params.applyPointer(ptrEvent.clientX, ptrEvent.clientY);
     }
     elapsed += dt;
-    autoT += dt;
     params.uTime.value = elapsed;
     if (now - params.mouse.lastMove > 120) {
       params.mouse.vx *= 0.9;
@@ -174,9 +177,11 @@ export function createHeroStep(params: HeroStepParams) {
     if (params.state.gyro) {
       params.pointerTarget.set(params.state.gyro.x, params.state.gyro.y);
     } else if (params.mobile) {
-      params.pointerTarget.set(Math.sin(autoT * 0.25) * 0.5, Math.sin(autoT * 0.17) * 0.3);
+      params.pointerTarget.set(Math.sin(elapsed * 0.25) * 0.5, Math.sin(elapsed * 0.17) * 0.3);
     }
-    params.pointer.lerp(params.pointerTarget, 0.045);
+    if (!still) {
+      params.pointer.lerp(params.pointerTarget, 0.045);
+    }
     const p = params.state.progress;
     params.camera.position.set(
       params.camBase.x + params.pointer.x * 0.42,
@@ -207,7 +212,15 @@ export function createHeroStep(params: HeroStepParams) {
     const smoke = params.getSmoke();
     if (smoke) {
       smoke.emitting = params.state.heat;
-      smoke.update(dt, elapsed, emitterPos, params.mouse, params.state.form, params.state.dissolve);
+      if (still && smoke !== lastSmoke) {
+        // Seed a stationary plume on the first frame without keeping a simulation clock.
+        for (let i = 0; i < 60; i += 1) {
+          smoke.update(1 / 30, i / 30, emitterPos, params.mouse, params.state.form, params.state.dissolve);
+        }
+      } else if (!still) {
+        smoke.update(dt, elapsed, emitterPos, params.mouse, params.state.form, params.state.dissolve);
+      }
+      lastSmoke = smoke;
     }
   };
 }

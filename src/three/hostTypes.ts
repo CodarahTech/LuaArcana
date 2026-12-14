@@ -8,6 +8,13 @@ export type SceneOptions = {
   signal: AbortSignal;
   onFallback: () => void;
 };
+export type FrameProfile = {
+  label: string;
+  dpr: number;
+  fps?: number;
+  still: boolean;
+};
+
 export type SceneHandle = { dispose: () => void; setVisible: (visible: boolean) => void };
 export type SceneFactory = (options: SceneOptions) => SceneHandle | Promise<SceneHandle>;
 export type LoadScene = () => Promise<SceneFactory>;

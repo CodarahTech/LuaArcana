@@ -52,7 +52,7 @@ function createMoonReflection({ moonPos, uTime, uExposure }: HeroSharedState) {
       }
     `,
   });
-  const reflection = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material) as THREE.Mesh & { frustumCulled: boolean };
+  const reflection = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
   reflection.frustumCulled = false;
   return reflection;
 }
@@ -80,10 +80,9 @@ export function createFakeWater(shared: HeroSharedState) {
       }
     `,
   });
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), material) as THREE.Mesh & { visible: boolean };
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), material);
   water.rotation.x = -Math.PI / 2;
   water.position.y = HERO_WATER_Y;
-  water.visible = false;
   water.add(createMoonReflection(shared));
   return water;
 }

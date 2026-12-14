@@ -33,6 +33,11 @@ class Runtime {
   visible = false;
   loading = false;
   model;
+  profile;
+  pendingProfile;
+  resizePending = true;
+  rendered = false;
+  lastRender = -Infinity;
 
   constructor(options, adapter) {
     this.options = options;
@@ -45,7 +50,9 @@ class Runtime {
       this.renderer.dispose();
       throw error;
     }
-    this.observer = new globalThis.ResizeObserver(this.resize);
+    this.profile = this.content.initialProfile;
+    this.unsubscribeProfile = this.content.subscribeProfile?.(this.queueProfile);
+    this.observer = new globalThis.ResizeObserver(this.onResize);
     this.canvas.setAttribute('aria-hidden', 'true');
     this.canvas.style.cssText = 'display:block;width:100%;height:100%';
     this.observer.observe(options.host);
@@ -54,17 +61,37 @@ class Runtime {
     void this.replaceModel(this.level);
   }
 
-  resize = () => {
+  queueProfile = (profile) => {
+    this.pendingProfile = profile;
+    if (this.profile?.still) {
+      this.syncClock();
+    }
+  };
+
+  onResize = () => {
+    if (!this.profile) {
+      this.resize();
+      return;
+    }
+    this.resizePending = true;
+    if (this.profile.still) {
+      this.syncClock();
+    }
+  };
+
+  resize() {
     const { clientWidth, clientHeight } = this.options.host;
     if (clientWidth && clientHeight) {
-      const maxDpr = profiles[this.level].dpr;
+      const maxDpr = this.profile?.dpr ?? profiles[this.level].dpr;
       this.renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, maxDpr));
       this.renderer.setSize(clientWidth, clientHeight, false);
-      this.canvas.dataset.tier = this.level;
+      if (!this.profile) {
+        this.canvas.dataset.tier = this.level;
+      }
       this.content.camera.aspect = clientWidth / clientHeight;
       this.content.camera.updateProjectionMatrix();
     }
-  };
+  }
 
   contextLost = (event) => {
     event.preventDefault();
@@ -72,6 +99,9 @@ class Runtime {
   };
 
   fallback() {
+    if (this.disposed) {
+      return;
+    }
     this.dispose();
     this.options.onFallback();
   }
@@ -90,7 +120,9 @@ class Runtime {
       this.model = replacement;
       this.level = next;
       this.content.scene.add(this.model);
-      this.resize();
+      if (!this.profile) {
+        this.resize();
+      }
       this.syncClock();
     } catch {
       if (!this.disposed) {
@@ -108,15 +140,61 @@ class Runtime {
     if (this.disposed || !this.visible || !this.model) {
       return;
     }
-    this.renderer.render(this.content.scene, this.content.camera);
-    if (!this.canvas.isConnected) {
-      this.options.host.append(this.canvas);
+    const next = this.pendingProfile ?? this.profile;
+    if (!next) {
+      this.renderFrame(undefined);
+      return;
+    }
+    const now = globalThis.performance.now();
+    if (next.fps && !next.still && now - this.lastRender < 1000 / next.fps) {
+      return;
+    }
+    try {
+      this.renderFrame(next);
+      this.lastRender = now;
+    } catch {
+      this.fallback();
     }
   };
 
+  renderFrame(next) {
+    if (this.pendingProfile) {
+      this.profile = next;
+      this.pendingProfile = undefined;
+      this.content.applyProfile(next);
+      this.resizePending = true;
+    }
+    if (next && this.resizePending) {
+      this.resize();
+      this.resizePending = false;
+    }
+    if (!this.rendered) {
+      this.content.prepareFirstRender?.();
+    }
+    this.content.beforeRender?.(next?.still ?? false);
+    this.renderer.render(this.content.scene, this.content.camera);
+    if (this.disposed) {
+      return;
+    }
+    if (next) {
+      this.canvas.dataset.tier = next.label;
+    }
+    if (!this.canvas.isConnected) {
+      this.options.host.append(this.canvas);
+    }
+    if (!this.rendered) {
+      this.rendered = true;
+      this.content.onFirstRender?.();
+    }
+    if (next?.still) {
+      this.syncClock();
+    }
+  }
+
   syncClock() {
     gsap.ticker.remove(this.tick);
-    if (this.visible && this.model && !this.disposed) {
+    const needsFrame = !this.profile?.still || this.resizePending || this.pendingProfile;
+    if (this.visible && this.model && !this.disposed && needsFrame) {
       gsap.ticker.add(this.tick);
     }
   }
@@ -128,8 +206,10 @@ class Runtime {
     this.disposed = true;
     gsap.ticker.remove(this.tick);
     this.observer.disconnect();
+    this.unsubscribeProfile?.();
     this.options.signal.removeEventListener('abort', this.dispose);
     this.canvas.removeEventListener('webglcontextlost', this.contextLost);
+    this.content.disposeBeforeScene?.();
     disposeTree(this.content.scene);
     if (!this.loading) {
       this.content.close?.();
@@ -141,6 +221,9 @@ class Runtime {
   setVisible(next) {
     if (this.visible !== next) {
       this.visible = next;
+      if (next && this.profile) {
+        this.resizePending = true;
+      }
       this.syncClock();
     }
   }

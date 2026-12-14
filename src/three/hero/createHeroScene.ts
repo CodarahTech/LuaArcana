@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { getQuality } from '../../app/quality';
 import type { SceneOptions } from '../hostTypes';
 import { runScene } from '../runScene';
 import { createHeroRenderer, createHeroSetup, type HeroSharedState } from './heroAdapter';
@@ -34,7 +35,7 @@ export function createHeroScene(options: SceneOptions) {
   };
 
   return runScene(options, {
-    createRenderer: () => createHeroRenderer(options.tier),
+    createRenderer: () => createHeroRenderer(getQuality()),
     setup: (renderer: THREE.WebGLRenderer) => createHeroSetup(options, shared, renderer),
   });
 }
