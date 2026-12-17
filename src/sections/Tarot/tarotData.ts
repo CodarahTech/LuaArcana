@@ -29,8 +29,13 @@ const tarotAssetUrls = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 );
 
+// O tarot só sugere incensos: incensários, baralhos e cristais ficam de fora.
+export const INCENSOS_TAROT: readonly ProdutoTarot[] = catalogo.filter(
+  (item) => item.categoria === 'incenso',
+);
+
 const CATALOGO_BY_SLUG: Readonly<Record<string, ProdutoTarot>> = Object.fromEntries(
-  catalogo.map((item) => [item.slug, item]),
+  INCENSOS_TAROT.map((item) => [item.slug, item]),
 );
 
 function getTarotAssetUrl(relativeFile: string): string {
@@ -90,7 +95,7 @@ export function resolveCardIncense(incensoId: string): ProdutoTarot {
   if (mapped) {
     return mapped;
   }
-  const fallback = catalogo[0];
+  const fallback = INCENSOS_TAROT[0];
   if (!fallback) {
     throw new Error('Catálogo vazio ao mapear incenso do Tarot.');
   }

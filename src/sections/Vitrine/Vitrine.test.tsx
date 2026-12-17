@@ -3,6 +3,22 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { catalogo } from '../../data/catalogo.js';
 import { Vitrine } from './Vitrine.tsx';
+import { rotuloColecao, type ProdutoVitrine } from './vitrineCatalog';
+
+function produto(preco: string, precoCentavos: number | null): ProdutoVitrine {
+  return {
+    slug: `item-${preco}`,
+    nome: 'Item',
+    linha: 'Linha',
+    categoria: 'incensario',
+    colecao: 'Coleção',
+    preco,
+    precoCentavos,
+    descricao: 'Descrição',
+    whatsappUrl: 'https://wa.me/556892627164',
+    dimensoes: { largura: 640, altura: 853 },
+  };
+}
 
 afterEach(() => {
   cleanup();
@@ -11,18 +27,81 @@ afterEach(() => {
 });
 
 describe('Vitrine', () => {
-  it('vincula as coleções a fragmentos de produtos e preserva os 18 pedidos', () => {
+  it('vincula as coleções a fragmentos de produtos e preserva os 43 pedidos', () => {
     const { container } = render(<Vitrine />);
     expect(container.querySelector('#produtos')).not.toBeNull();
     expect(container.querySelector('[data-vt-sticky]')).toBeNull();
-    expect(container.querySelectorAll('[data-vt-grid]')).toHaveLength(2);
-    expect(container.querySelectorAll('article[data-slug]')).toHaveLength(18);
+    expect(container.querySelectorAll('[data-vt-grid]')).toHaveLength(6);
+    expect(container.querySelectorAll('article[data-slug]')).toHaveLength(43);
     for (const item of catalogo) {
       const card = container.querySelector(`#vitrine-produto-${item.slug}`);
       expect(card?.querySelector('a[href]')?.getAttribute('href')).toBe(item.whatsappUrl);
     }
     const chip = screen.getByRole('link', { name: 'Incensos Naturais Artesanais · R$ 18,00' });
     expect(chip.getAttribute('href')).toBe('#vitrine-produto-laranja-pimenta');
+  });
+
+  it('mostra as coleções de incenso primeiro e depois as quatro novas', () => {
+    const { container } = render(<Vitrine />);
+    const titulos = [...container.querySelectorAll('h3')].map((h3) => h3.textContent);
+    expect(titulos).toEqual([
+      'Incensos Lua Arcana',
+      'Incensos Naturais Artesanais',
+      'Palo Santo',
+      'Incensários e Castiçais',
+      'Tarots e Baralhos',
+      'Cristais e Esculturas',
+    ]);
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+      'Incensos para cada intenção.',
+    );
+  });
+
+  it('só põe preço no chip quando todos os itens da coleção custam o mesmo', () => {
+    render(<Vitrine />);
+    const nav = screen.getByRole('navigation', { name: 'Coleção dos produtos' });
+    const chips = [...nav.querySelectorAll('a')].map((link) => link.textContent);
+    expect(chips).toEqual([
+      'Incensos Lua Arcana · R$ 15,00',
+      'Incensos Naturais Artesanais · R$ 18,00',
+      'Palo Santo',
+      'Incensários e Castiçais',
+      'Tarots e Baralhos',
+      'Cristais e Esculturas',
+    ]);
+    expect(screen.getByRole('link', { name: 'Palo Santo' }).getAttribute('href')).toBe(
+      '#vitrine-produto-palo-santo-natural',
+    );
+  });
+
+  it('monta o rótulo do chip a partir dos preços da coleção', () => {
+    const iguais = [produto('R$ 60,00', 6000), produto('R$ 60,00', 6000)];
+    expect(rotuloColecao('Coleção', iguais)).toBe('Coleção · R$ 60,00');
+    const mistos = [produto('R$ 20,00', 2000), produto('Sob consulta', null)];
+    expect(rotuloColecao('Coleção', mistos)).toBe('Coleção');
+    const sobConsulta = [produto('Sob consulta', null), produto('Sob consulta', null)];
+    expect(rotuloColecao('Coleção', sobConsulta)).toBe('Coleção');
+  });
+
+  it('mostra "Sob consulta" no cartão e pede no WhatsApp sem citar preço', () => {
+    const { container } = render(<Vitrine />);
+    const card = container.querySelector('#vitrine-produto-baralho-exu');
+    expect(card?.querySelector('strong')?.textContent).toBe('Sob consulta');
+    const link = card?.querySelector('a[href^="https://wa.me/"]');
+    const texto = new URL(link?.getAttribute('href') ?? '').searchParams.get('text');
+    expect(texto).toBe('Olá! Tenho interesse em Baralho Exu — Tarots e Baralhos.');
+  });
+
+  it('só descreve a foto como incenso na categoria incenso e mostra os novos produtos inteiros', async () => {
+    const { container } = render(<Vitrine />);
+    const incenso = await screen.findByAltText(/^Incenso Baunilha Black/);
+    expect(incenso.className).not.toContain('image-inteira');
+    const baralho = await screen.findByAltText('Baralho Exu — 36 cartas explicativas (Tarots e Baralhos)');
+    expect(baralho.className).toContain('image-inteira');
+    for (const item of catalogo) {
+      const img = container.querySelector(`#vitrine-produto-${item.slug} img`);
+      expect(img?.getAttribute('alt')?.startsWith('Incenso ')).toBe(item.categoria === 'incenso');
+    }
   });
 
   it('carrega a foto apenas quando o cartão entra em vista', async () => {
@@ -105,7 +184,7 @@ describe('Vitrine', () => {
         <Vitrine />
       </StrictMode>,
     );
-    expect(view.container.querySelectorAll('article[data-slug]')).toHaveLength(18);
+    expect(view.container.querySelectorAll('article[data-slug]')).toHaveLength(43);
     expect(() => view.unmount()).not.toThrow();
   });
 });

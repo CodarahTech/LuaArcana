@@ -605,6 +605,572 @@ export const catalogo = [
       "largura": 640,
       "altura": 853
     }
+  },
+  {
+    "slug": "palo-santo-natural",
+    "nome": "Palo Santo 100% Natural",
+    "linha": "In natura, em madeira",
+    "categoria": "purificacao",
+    "colecao": "Palo Santo",
+    "preco": "R$ 20,00",
+    "descricao": "Madeira sagrada tradicionalmente utilizada para limpeza energética, purificação de ambientes e atração de boas energias. Com aroma amadeirado, levemente adocicado e cítrico, é ideal para defumações pontuais, meditação e rituais de renovação.",
+    "detalhes": [
+      "30 g",
+      "Ideal para quem busca o tradicional e o desafio de acender"
+    ],
+    "foto": "palo-santo-natural.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": 2000,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Palo%20Santo%20100%25%20Natural%20%E2%80%94%20Palo%20Santo%20%E2%80%94%20R%24%2020%2C00.",
+    "arquivos": {
+      "avif": "palo-santo-natural.avif",
+      "webp": "palo-santo-natural.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "palo-santo-macerado",
+    "nome": "Palo Santo Macerado",
+    "linha": "Prensado, em stick",
+    "categoria": "purificacao",
+    "colecao": "Palo Santo",
+    "preco": "Sob consulta",
+    "descricao": "Toda a potência de purificação e proteção do Palo Santo em uma versão prática e de fácil manuseio. Por ser prensado, acende com muita facilidade e oferece uma queima lenta, uniforme e contínua, sem apagar sozinho. Perfeito para defumações completas de ambientes.",
+    "detalhes": [
+      "Ideal para quem procura praticidade e queima contínua"
+    ],
+    "foto": "palo-santo-macerado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Palo%20Santo%20Macerado%20%E2%80%94%20Palo%20Santo.",
+    "arquivos": {
+      "avif": "palo-santo-macerado.avif",
+      "webp": "palo-santo-macerado.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "incensario-bau",
+    "nome": "Incensário Baú",
+    "linha": "Esculpido em madeira",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "R$ 60,00",
+    "descricao": "Incensário baú elegante, esculpido na madeira. Os furos em sua superfície fazem a fumaça do incenso subir em várias linhas. Possui lugar tanto para o incenso em vareta quanto para o incenso cascata (cone) e, embaixo, uma gaveta secreta para guardar mais incensos.",
+    "detalhes": [
+      "Ideal para quem procura um incensário elegante e prático"
+    ],
+    "foto": "incensario-bau.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": 6000,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Ba%C3%BA%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais%20%E2%80%94%20R%24%2060%2C00.",
+    "arquivos": {
+      "avif": "incensario-bau.avif",
+      "webp": "incensario-bau.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "incensario-folha-marmorizado",
+    "nome": "Incensário Folha de Vidro Marmorizado",
+    "linha": "Várias cores",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "R$ 60,00",
+    "descricao": "Uma peça funcional e cheia de charme para acompanhar seus rituais de defumação e momentos de relaxamento. Com design orgânico em formato de folha e acabamento em vidro com efeito marmorizado e sutis brilhos, ele decora o ambiente enquanto segura seu incenso de vareta com firmeza e segurança.",
+    "detalhes": [
+      "Disponível em várias cores"
+    ],
+    "foto": "incensario-folha-marmorizado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": 6000,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Folha%20de%20Vidro%20Marmorizado%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais%20%E2%80%94%20R%24%2060%2C00.",
+    "arquivos": {
+      "avif": "incensario-folha-marmorizado.avif",
+      "webp": "incensario-folha-marmorizado.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "mini-incensario-caldeirao-dourado",
+    "nome": "Mini Incensário Caldeirão Dourado",
+    "linha": "Para vareta e cone",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Compacto, charmoso e repleto de simbolismo, este mini caldeirão com acabamento dourado envelhecido é perfeito para compor altares, mesas de trabalho ou cantinhos esotéricos com praticidade e estilo. Além de servir como suporte firme para seus incensos, seu interior côncavo também permite o uso com incensos em cone ou pequenos rituais de queima.",
+    "foto": "mini-incensario-caldeirao-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Mini%20Incens%C3%A1rio%20Caldeir%C3%A3o%20Dourado%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "mini-incensario-caldeirao-dourado.avif",
+      "webp": "mini-incensario-caldeirao-dourado.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-mandala-azul-dourado",
+    "nome": "Incensário Prato Mandala Azul",
+    "linha": "Azul e dourado",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com mandala dourada sobre fundo azul e borda dourada. Tem suporte central para incenso de vareta.",
+    "foto": "prato-mandala-azul-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Mandala%20Azul%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-mandala-azul-dourado.avif",
+      "webp": "prato-mandala-azul-dourado.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-lotus-vinho",
+    "nome": "Incensário Prato Lótus",
+    "linha": "Vinho e branco",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato quadrado com flor de lótus e mandala em tom vinho sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-lotus-vinho.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20L%C3%B3tus%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-lotus-vinho.avif",
+      "webp": "prato-lotus-vinho.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-kali",
+    "nome": "Incensário Prato Kali",
+    "linha": "Vermelho e branco",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com o rosto da deusa Kali ilustrado em vermelho sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-kali.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Kali%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-kali.avif",
+      "webp": "prato-kali.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-floral-preto-dourado",
+    "nome": "Incensário Prato Floral",
+    "linha": "Preto e dourado",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com desenho floral dourado sobre fundo preto e borda dourada. Tem suporte central para incenso de vareta.",
+    "foto": "prato-floral-preto-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Floral%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-floral-preto-dourado.avif",
+      "webp": "prato-floral-preto-dourado.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-mandala-branco-azul",
+    "nome": "Incensário Prato Mandala Branca",
+    "linha": "Branco e azul",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com mandala em traço azul sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-mandala-branco-azul.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Mandala%20Branca%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-mandala-branco-azul.avif",
+      "webp": "prato-mandala-branco-azul.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-gato",
+    "nome": "Incensário Prato Gato",
+    "linha": "Preto e branco",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com a ilustração de um gato sob um céu estrelado. Tem suporte central para incenso de vareta.",
+    "foto": "prato-gato.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Gato%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-gato.avif",
+      "webp": "prato-gato.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-borboleta-laranja",
+    "nome": "Incensário Prato Borboleta",
+    "linha": "Laranja",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo laranja com borboletas e flores em traço claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-borboleta-laranja.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Borboleta%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-borboleta-laranja.avif",
+      "webp": "prato-borboleta-laranja.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-mandala-preto-dourado",
+    "nome": "Incensário Prato Mandala Preta",
+    "linha": "Preto e dourado",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com mandala dourada sobre fundo preto e borda dourada. Tem suporte central para incenso de vareta.",
+    "foto": "prato-mandala-preto-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Mandala%20Preta%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-mandala-preto-dourado.avif",
+      "webp": "prato-mandala-preto-dourado.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "castical-anjo",
+    "nome": "Castiçal Anjo",
+    "linha": "Rosa e branco",
+    "categoria": "castical",
+    "colecao": "Incensários e Castiçais",
+    "preco": "R$ 130,00",
+    "descricao": "Castiçal em forma de anjo em oração, com as asas abertas envolvendo o espaço da vela.",
+    "foto": "castical-anjo.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": 13000,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Casti%C3%A7al%20Anjo%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais%20%E2%80%94%20R%24%20130%2C00.",
+    "arquivos": {
+      "avif": "castical-anjo.avif",
+      "webp": "castical-anjo.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "tarot-de-marselha",
+    "nome": "Tarot de Marselha",
+    "linha": "Arcanos Maiores, 22 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "R$ 45,00",
+    "descricao": "Uma ferramenta clássica e poderosa de autoconhecimento, intuição e orientação espiritual. Esta edição reúne os 22 Arcanos Maiores do tradicional Tarot de Marselha em um formato prático, com ilustrações vibrantes e ricas em simbolismo, incluindo elementos místicos e figuras de dragões na arte da caixa e das cartas. Ideal tanto para iniciantes nos estudos do oráculo quanto para leituras rápidas e objetivas do dia a dia.",
+    "detalhes": [
+      "Indicado para iniciantes"
+    ],
+    "foto": "tarot-de-marselha.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": 4500,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Tarot%20de%20Marselha%20%E2%80%94%20Tarots%20e%20Baralhos%20%E2%80%94%20R%24%2045%2C00.",
+    "arquivos": {
+      "avif": "tarot-de-marselha.avif",
+      "webp": "tarot-de-marselha.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "tarot-maria-padilha",
+    "nome": "Tarot da Maria Padilha",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo intenso, direto e repleto de axé, inspirado na força e na sabedoria de Maria Padilha. Com ilustrações vibrantes em tons de vermelho e dourado e frases-chave impressas diretamente nas lâminas, este baralho oferece respostas claras e objetivas para questões de amor, caminhos abertos, trabalho e espiritualidade.",
+    "foto": "tarot-maria-padilha.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Tarot%20da%20Maria%20Padilha%20%E2%80%94%20Tarots%20e%20Baralhos.",
+    "arquivos": {
+      "avif": "tarot-maria-padilha.avif",
+      "webp": "tarot-maria-padilha.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "baralho-pomba-gira",
+    "nome": "Baralho da Pomba Gira",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo magnético, direto e cheio de força espiritual, conectado à energia e aos conselhos de Pomba Gira. Com uma arte envolvente em tons de vermelho, preto e dourado, este baralho de 36 cartas é ideal para trazer clareza e direcionamento sobre assuntos amorosos, abertura de caminhos, finanças e proteção espiritual.",
+    "foto": "baralho-pomba-gira.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baralho%20da%20Pomba%20Gira%20%E2%80%94%20Tarots%20e%20Baralhos.",
+    "arquivos": {
+      "avif": "baralho-pomba-gira.avif",
+      "webp": "baralho-pomba-gira.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "baralho-dama-da-noite",
+    "nome": "Baralho Dama da Noite",
+    "linha": "36 cartas explicativas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo envolvente, intenso e cheio de mistério, conectado à energia e aos conselhos da Dama da Noite. Com ilustrações ricas e bordas florais em tons de rosa e escuro, este baralho facilita a conexão intuitiva e traz respostas claras e diretas para questões de amor, relacionamentos, escolhas e caminhos espirituais.",
+    "foto": "baralho-dama-da-noite.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baralho%20Dama%20da%20Noite%20%E2%80%94%20Tarots%20e%20Baralhos.",
+    "arquivos": {
+      "avif": "baralho-dama-da-noite.avif",
+      "webp": "baralho-dama-da-noite.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "baralho-maria-mulambo",
+    "nome": "Baralho Maria Mulambo",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo de grande força espiritual, firmeza e sabedoria, inspirado na energia transformadora de Maria Mulambo. Com ilustrações místicas em tons de roxo, dourado e luar, além de frases-chave impressas nas lâminas, este baralho oferece orientações diretas e sinceras sobre caminhos abertos, relacionamentos, proteção e superação de desafios.",
+    "foto": "baralho-maria-mulambo.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baralho%20Maria%20Mulambo%20%E2%80%94%20Tarots%20e%20Baralhos.",
+    "arquivos": {
+      "avif": "baralho-maria-mulambo.avif",
+      "webp": "baralho-maria-mulambo.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "baralho-dona-7-encruzilhadas",
+    "nome": "Baralho Dona 7 Encruzilhadas",
+    "linha": "36 cartas explicativas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Baralho Dona 7 Encruzilhadas com 36 cartas explicativas, ilustradas em tons de vermelho, preto e dourado.",
+    "foto": "baralho-dona-7-encruzilhadas.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baralho%20Dona%207%20Encruzilhadas%20%E2%80%94%20Tarots%20e%20Baralhos.",
+    "arquivos": {
+      "avif": "baralho-dona-7-encruzilhadas.avif",
+      "webp": "baralho-dona-7-encruzilhadas.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "baralho-exu",
+    "nome": "Baralho Exu",
+    "linha": "36 cartas explicativas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Baralho Exu com 36 cartas explicativas, ilustradas em tons de vermelho e preto.",
+    "foto": "baralho-exu.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baralho%20Exu%20%E2%80%94%20Tarots%20e%20Baralhos.",
+    "arquivos": {
+      "avif": "baralho-exu.avif",
+      "webp": "baralho-exu.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "baralho-ze-pilintra",
+    "nome": "Baralho Malandro Zé Pilintra",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Baralho Malandro Zé Pilintra com 36 cartas ilustradas e mensagens impressas nas lâminas.",
+    "foto": "baralho-ze-pilintra.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baralho%20Malandro%20Z%C3%A9%20Pilintra%20%E2%80%94%20Tarots%20e%20Baralhos.",
+    "arquivos": {
+      "avif": "baralho-ze-pilintra.avif",
+      "webp": "baralho-ze-pilintra.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "crisocola",
+    "nome": "Crisocola",
+    "linha": "Pedra em esfera",
+    "categoria": "cristal",
+    "colecao": "Cristais e Esculturas",
+    "preco": "Sob consulta",
+    "descricao": "Esferas de crisocola em tons de verde e azul, com variações naturais de cor em cada pedra.",
+    "foto": "crisocola.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Crisocola%20%E2%80%94%20Cristais%20e%20Esculturas.",
+    "arquivos": {
+      "avif": "crisocola.avif",
+      "webp": "crisocola.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "bastao-com-pedras",
+    "nome": "Bastão com Pedras",
+    "linha": "Enrolado com fio de cobre",
+    "categoria": "cristal",
+    "colecao": "Cristais e Esculturas",
+    "preco": "Sob consulta",
+    "descricao": "Bastão de cristal claro com pedras coloridas presas por um fio acobreado.",
+    "foto": "bastao-com-pedras.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Bast%C3%A3o%20com%20Pedras%20%E2%80%94%20Cristais%20e%20Esculturas.",
+    "arquivos": {
+      "avif": "bastao-com-pedras.avif",
+      "webp": "bastao-com-pedras.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "escultura-dragao",
+    "nome": "Escultura de Dragão",
+    "linha": "Bronze ou preto",
+    "categoria": "decoracao",
+    "colecao": "Cristais e Esculturas",
+    "preco": "Sob consulta",
+    "descricao": "Escultura de dragão com olhos vermelhos e textura detalhada, nas versões bronze e preta.",
+    "foto": "escultura-dragao.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Escultura%20de%20Drag%C3%A3o%20%E2%80%94%20Cristais%20e%20Esculturas.",
+    "arquivos": {
+      "avif": "escultura-dragao.avif",
+      "webp": "escultura-dragao.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
   }
 ];
 export const fotosCatalogo = {
@@ -626,6 +1192,31 @@ export const fotosCatalogo = {
   'salvia-e-roma': { avif: new URL('../assets/generated/catalogo/salvia-e-roma.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/salvia-e-roma.webp', import.meta.url).href },
   'rosas-e-sandalo': { avif: new URL('../assets/generated/catalogo/rosas-e-sandalo.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/rosas-e-sandalo.webp', import.meta.url).href },
   'pera-e-fresia': { avif: new URL('../assets/generated/catalogo/pera-e-fresia.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/pera-e-fresia.webp', import.meta.url).href },
+  'palo-santo-natural': { avif: new URL('../assets/generated/catalogo/palo-santo-natural.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/palo-santo-natural.webp', import.meta.url).href },
+  'palo-santo-macerado': { avif: new URL('../assets/generated/catalogo/palo-santo-macerado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/palo-santo-macerado.webp', import.meta.url).href },
+  'incensario-bau': { avif: new URL('../assets/generated/catalogo/incensario-bau.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/incensario-bau.webp', import.meta.url).href },
+  'incensario-folha-marmorizado': { avif: new URL('../assets/generated/catalogo/incensario-folha-marmorizado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/incensario-folha-marmorizado.webp', import.meta.url).href },
+  'mini-incensario-caldeirao-dourado': { avif: new URL('../assets/generated/catalogo/mini-incensario-caldeirao-dourado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/mini-incensario-caldeirao-dourado.webp', import.meta.url).href },
+  'prato-mandala-azul-dourado': { avif: new URL('../assets/generated/catalogo/prato-mandala-azul-dourado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-mandala-azul-dourado.webp', import.meta.url).href },
+  'prato-lotus-vinho': { avif: new URL('../assets/generated/catalogo/prato-lotus-vinho.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-lotus-vinho.webp', import.meta.url).href },
+  'prato-kali': { avif: new URL('../assets/generated/catalogo/prato-kali.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-kali.webp', import.meta.url).href },
+  'prato-floral-preto-dourado': { avif: new URL('../assets/generated/catalogo/prato-floral-preto-dourado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-floral-preto-dourado.webp', import.meta.url).href },
+  'prato-mandala-branco-azul': { avif: new URL('../assets/generated/catalogo/prato-mandala-branco-azul.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-mandala-branco-azul.webp', import.meta.url).href },
+  'prato-gato': { avif: new URL('../assets/generated/catalogo/prato-gato.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-gato.webp', import.meta.url).href },
+  'prato-borboleta-laranja': { avif: new URL('../assets/generated/catalogo/prato-borboleta-laranja.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-borboleta-laranja.webp', import.meta.url).href },
+  'prato-mandala-preto-dourado': { avif: new URL('../assets/generated/catalogo/prato-mandala-preto-dourado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-mandala-preto-dourado.webp', import.meta.url).href },
+  'castical-anjo': { avif: new URL('../assets/generated/catalogo/castical-anjo.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/castical-anjo.webp', import.meta.url).href },
+  'tarot-de-marselha': { avif: new URL('../assets/generated/catalogo/tarot-de-marselha.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/tarot-de-marselha.webp', import.meta.url).href },
+  'tarot-maria-padilha': { avif: new URL('../assets/generated/catalogo/tarot-maria-padilha.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/tarot-maria-padilha.webp', import.meta.url).href },
+  'baralho-pomba-gira': { avif: new URL('../assets/generated/catalogo/baralho-pomba-gira.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/baralho-pomba-gira.webp', import.meta.url).href },
+  'baralho-dama-da-noite': { avif: new URL('../assets/generated/catalogo/baralho-dama-da-noite.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/baralho-dama-da-noite.webp', import.meta.url).href },
+  'baralho-maria-mulambo': { avif: new URL('../assets/generated/catalogo/baralho-maria-mulambo.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/baralho-maria-mulambo.webp', import.meta.url).href },
+  'baralho-dona-7-encruzilhadas': { avif: new URL('../assets/generated/catalogo/baralho-dona-7-encruzilhadas.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/baralho-dona-7-encruzilhadas.webp', import.meta.url).href },
+  'baralho-exu': { avif: new URL('../assets/generated/catalogo/baralho-exu.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/baralho-exu.webp', import.meta.url).href },
+  'baralho-ze-pilintra': { avif: new URL('../assets/generated/catalogo/baralho-ze-pilintra.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/baralho-ze-pilintra.webp', import.meta.url).href },
+  'crisocola': { avif: new URL('../assets/generated/catalogo/crisocola.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/crisocola.webp', import.meta.url).href },
+  'bastao-com-pedras': { avif: new URL('../assets/generated/catalogo/bastao-com-pedras.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/bastao-com-pedras.webp', import.meta.url).href },
+  'escultura-dragao': { avif: new URL('../assets/generated/catalogo/escultura-dragao.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/escultura-dragao.webp', import.meta.url).href },
 };
 /** @typedef {{ status: 'pronto' } | { status: 'erro', mensagem: string }} EstadoCatalogo */
 /** @returns {EstadoCatalogo} */

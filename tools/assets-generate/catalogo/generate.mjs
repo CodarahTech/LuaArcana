@@ -29,39 +29,94 @@ const colors = {
 };
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
+const INCENSOS = {
+  'Incensos Lua Arcana': { total: 10, preco: 'R$ 15,00', centavos: 1500, status: 'referência CAT-T2' },
+  'Incensos Naturais Artesanais': { total: 8, preco: 'R$ 18,00', centavos: 1800, status: 'a confirmar' },
+};
+const NOVAS_COLECOES = {
+  'Palo Santo': { total: 2, categorias: ['purificacao'] },
+  'Incensários e Castiçais': { total: 12, categorias: ['incensario', 'castical'] },
+  'Tarots e Baralhos': { total: 8, categorias: ['baralho'] },
+  'Cristais e Esculturas': { total: 3, categorias: ['cristal', 'decoracao'] },
+};
+const TOTAL = 43;
+const SOB_CONSULTA = 'Sob consulta';
+// Notas internas do catálogo: ficam no JSON de entrada e não vão para o site.
+const INTERNOS = ['origemTexto', 'aConfirmar'];
+
+function centavos(preco) {
+  const match = /^R\$ (\d{1,3}(?:\.\d{3})*|\d+),(\d{2})$/.exec(preco);
+  if (!match) {
+    return undefined;
+  }
+  return Number(match[1].replaceAll('.', '')) * 100 + Number(match[2]);
+}
+
+function validarListaDeTextos(value, campo, slug) {
+  if (value === undefined) {
+    return;
+  }
+  if (!Array.isArray(value) || value.some((item) => typeof item !== 'string' || !item)) {
+    throw new Error(`Campo inválido: ${campo} (${slug})`);
+  }
+}
+
+/** Valida o produto e devolve preço em centavos e cores (só incensos). */
+function validarProduto(product) {
+  const incenso = INCENSOS[product.colecao];
+  if (incenso) {
+    const color = colors[product.slug];
+    if (!color) {
+      throw new Error('Produto, coleção ou slug inválido.');
+    }
+    if (product.preco !== incenso.preco || product.categoria !== 'incenso') {
+      throw new Error('Preço ou categoria inválido: ' + product.slug);
+    }
+    return {
+      cents: incenso.centavos,
+      cores: { vareta: color[0], ponta: color[1], embalagem: color[2], status: incenso.status },
+    };
+  }
+  const colecao = NOVAS_COLECOES[product.colecao];
+  if (!colecao) {
+    throw new Error('Produto, coleção ou slug inválido.');
+  }
+  if (!colecao.categorias.includes(product.categoria) || Object.hasOwn(colors, product.slug) || Object.hasOwn(product, 'cores')) {
+    throw new Error('Categoria ou cores inválidas: ' + product.slug);
+  }
+  if (product.preco === SOB_CONSULTA) {
+    return { cents: null };
+  }
+  const cents = centavos(product.preco);
+  if (!cents) {
+    throw new Error('Preço inválido: ' + product.slug);
+  }
+  return { cents };
+}
+
 export async function generate() {
   const json = await readFile(path.join(input, 'catalogo.json'));
   const products = JSON.parse(json.toString('utf8'));
-  if (!Array.isArray(products) || products.length !== 18 || new Set(products.map((p) => p.slug)).size !== 18) {
-    throw new Error('São necessários 18 slugs únicos.');
+  if (!Array.isArray(products) || products.length !== TOTAL || new Set(products.map((p) => p.slug)).size !== TOTAL) {
+    throw new Error(`São necessários ${TOTAL} slugs únicos.`);
   }
-  const counts = { 'Incensos Lua Arcana': 0, 'Incensos Naturais Artesanais': 0 };
+  const counts = Object.fromEntries(Object.keys({ ...INCENSOS, ...NOVAS_COLECOES }).map((nome) => [nome, 0]));
   const entries = [];
   const manifest = [];
   await mkdir(output, { recursive: true });
   for (const product of products) {
-    const color = colors[product.slug];
-    if (!color || !Object.hasOwn(counts, product.colecao) || !/^[a-z0-9-]+$/.test(product.slug)) {
+    if (!Object.hasOwn(counts, product.colecao) || !/^[a-z0-9-]+$/.test(product.slug)) {
       throw new Error('Produto, coleção ou slug inválido.');
     }
     counts[product.colecao] += 1;
-    const artesanal = product.colecao === 'Incensos Naturais Artesanais';
-    let cents = 1500;
-    let price = 'R$ 15,00';
-    let status = 'referência CAT-T2';
-    if (artesanal) {
-      cents = 1800;
-      price = 'R$ 18,00';
-      status = 'a confirmar';
-    }
-    if (product.preco !== price || product.categoria !== 'incenso') {
-      throw new Error('Preço ou categoria inválido: ' + product.slug);
-    }
+    const { cents, cores } = validarProduto(product);
     for (const key of ['nome', 'linha', 'descricao', 'fonte', 'foto']) {
       if (typeof product[key] !== 'string' || !product[key]) {
         throw new Error('Campo inválido: ' + key);
       }
     }
+    validarListaDeTextos(product.detalhes, 'detalhes', product.slug);
+    validarListaDeTextos(product.aConfirmar, 'aConfirmar', product.slug);
     if (!Array.isArray(product.fotos_extras)) {
       throw new Error('fotos_extras inválido');
     }
@@ -80,12 +135,22 @@ export async function generate() {
       const metadata = await sharp(bytes).metadata();
       files[format] = { name: filename, sha256: hash(bytes), bytes: bytes.length, width: metadata.width, height: metadata.height };
     }
-    const message = `Olá! Tenho interesse em ${product.nome} — ${product.colecao} — ${product.preco}.`;
-    entries.push({ ...product, precoCentavos: cents, cores: { vareta: color[0], ponta: color[1], embalagem: color[2], status }, whatsappUrl: `https://wa.me/556892627164?text=${encodeURIComponent(message)}`, arquivos: { avif: files.avif.name, webp: files.webp.name }, dimensoes: { largura: files.webp.width, altura: files.webp.height } });
+    let message = `Olá! Tenho interesse em ${product.nome} — ${product.colecao} — ${product.preco}.`;
+    if (cents === null) {
+      message = `Olá! Tenho interesse em ${product.nome} — ${product.colecao}.`;
+    }
+    const publico = Object.fromEntries(Object.entries(product).filter(([key]) => !INTERNOS.includes(key)));
+    const entry = { ...publico, precoCentavos: cents };
+    if (cores) {
+      entry.cores = cores;
+    }
+    entries.push({ ...entry, whatsappUrl: `https://wa.me/556892627164?text=${encodeURIComponent(message)}`, arquivos: { avif: files.avif.name, webp: files.webp.name }, dimensoes: { largura: files.webp.width, altura: files.webp.height } });
     manifest.push({ slug: product.slug, source: product.foto, sourceSha256: hash(source), files });
   }
-  if (counts['Incensos Lua Arcana'] !== 10 || counts['Incensos Naturais Artesanais'] !== 8) {
-    throw new Error('Distribuição de coleções inválida.');
+  for (const [nome, { total }] of Object.entries({ ...INCENSOS, ...NOVAS_COLECOES })) {
+    if (counts[nome] !== total) {
+      throw new Error('Distribuição de coleções inválida: ' + nome);
+    }
   }
   const header = `// @ts-check\n/* global URL */\n// Gerado por tools/assets-generate/catalogo/generate.mjs.\n`;
   const data = `export const catalogo = ${JSON.stringify(entries, null, 2)};\n`;
@@ -95,5 +160,5 @@ export async function generate() {
   await writeFile(path.join(root, 'src/data/catalogo.js'), header + data + map + state);
   await mkdir(path.join(root, 'tools/manifests'), { recursive: true });
   await writeFile(path.join(root, 'tools/manifests/catalogo.json'), JSON.stringify({ encoder: 'sharp 0.34.5', quality: 75, maxWidth: 640, sourceJsonSha256: hash(json), produtos: manifest }, null, 2) + '\n');
-  console.log(`catalogo: ${entries.length} produtos, ${manifest.length} fotos, 36 arquivos otimizados.`);
+  console.log(`catalogo: ${entries.length} produtos, ${manifest.length} fotos, ${manifest.length * 2} arquivos otimizados.`);
 }

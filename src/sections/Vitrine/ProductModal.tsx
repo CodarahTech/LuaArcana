@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { vitrineAnchorId, type FotoCatalogo, type ProdutoVitrine } from './vitrineCatalog';
+import {
+  mostraProdutoInteiro,
+  textoAlternativo,
+  vitrineAnchorId,
+  type FotoCatalogo,
+  type ProdutoVitrine,
+} from './vitrineCatalog';
 import styles from './ProductModal.module.scss';
 
 export function WhatsAppIcon() {
@@ -58,13 +64,17 @@ export function ProductMedia({
     avif = foto.avif;
     webp = foto.webp;
   }
+  let imageClass = styles.image;
+  if (mostraProdutoInteiro(item)) {
+    imageClass += ` ${styles['image-inteira']}`;
+  }
   return (
     <picture className={styles.picture}>
       <source srcSet={avif} type="image/avif" />
       <img
-        className={styles.image}
+        className={imageClass}
         src={webp}
-        alt={`Incenso ${item.nome} — ${item.linha} (${item.colecao})`}
+        alt={textoAlternativo(item)}
         width={item.dimensoes.largura}
         height={item.dimensoes.altura}
         loading="lazy"
