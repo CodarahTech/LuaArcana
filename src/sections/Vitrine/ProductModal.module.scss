@@ -17,6 +17,12 @@
   }
 }
 
+// Incensários, baralhos e cristais aparecem inteiros, sem cortar topo e base.
+.image-inteira {
+  object-fit: contain;
+  object-position: center;
+}
+
 .media-fallback {
   display: grid;
   justify-items: center;

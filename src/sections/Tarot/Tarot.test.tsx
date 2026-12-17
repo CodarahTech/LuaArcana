@@ -68,11 +68,21 @@ describe('Tarot', () => {
     for (const carta of cartas) {
       const produto = resolveCardIncense(carta.incenso);
       expect(slugs.has(produto.slug)).toBe(true);
+      expect(produto.categoria).toBe('incenso');
       const url = buildCardWhatsAppUrl(carta, produto);
       expect(url).toContain('https://wa.me/556892627164?text=');
       expect(decodeURIComponent(url)).toContain(carta.nome);
       expect(decodeURIComponent(url)).toContain(produto.nome);
     }
+  });
+
+  it('sugere só incensos, mesmo quando o slug é de outra categoria do catálogo', () => {
+    const outros = catalogo.filter((item) => item.categoria !== 'incenso');
+    expect(outros.length).toBeGreaterThan(0);
+    for (const item of outros) {
+      expect(resolveCardIncense(item.slug).categoria).toBe('incenso');
+    }
+    expect(resolveCardIncense('palo-santo').slug).toBe('palo-santo');
   });
 
   it('executa sorteio, revelação com sino e nova tiragem (draw -> reveal -> redraw)', async () => {

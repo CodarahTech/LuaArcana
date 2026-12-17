@@ -12,7 +12,8 @@ export interface ProdutoVitrine {
   readonly categoria: string;
   readonly colecao: string;
   readonly preco: string;
-  readonly precoCentavos: number;
+  /** `null` quando o preço é "Sob consulta". */
+  readonly precoCentavos: number | null;
   readonly descricao: string;
   readonly detalhes?: readonly string[];
   readonly whatsappUrl: string;
@@ -35,7 +36,45 @@ export const CATALOGO_GERAL_URL = 'https://wa.me/c/556892627164';
 export const COLECAO_LUA_ARCANA = 'Incensos Lua Arcana';
 export const COLECAO_ARTESANAIS = 'Incensos Naturais Artesanais';
 
-const ORDEM_COLECOES: readonly string[] = [COLECAO_LUA_ARCANA, COLECAO_ARTESANAIS];
+export const COLECAO_PALO_SANTO = 'Palo Santo';
+export const COLECAO_INCENSARIOS = 'Incensários e Castiçais';
+export const COLECAO_TAROTS = 'Tarots e Baralhos';
+export const COLECAO_CRISTAIS = 'Cristais e Esculturas';
+
+const COLECOES_DE_INCENSO: readonly string[] = [COLECAO_LUA_ARCANA, COLECAO_ARTESANAIS];
+const ORDEM_COLECOES: readonly string[] = [
+  ...COLECOES_DE_INCENSO,
+  COLECAO_PALO_SANTO,
+  COLECAO_INCENSARIOS,
+  COLECAO_TAROTS,
+  COLECAO_CRISTAIS,
+];
+
+/** Fotos das coleções novas aparecem inteiras no cartão, sem recorte. */
+export function mostraProdutoInteiro(item: Pick<ProdutoVitrine, 'colecao'>): boolean {
+  return !COLECOES_DE_INCENSO.includes(item.colecao);
+}
+
+export function textoAlternativo(item: Pick<ProdutoVitrine, 'nome' | 'linha' | 'colecao' | 'categoria'>): string {
+  const descricao = `${item.nome} — ${item.linha} (${item.colecao})`;
+  if (item.categoria === 'incenso') {
+    return `Incenso ${descricao}`;
+  }
+  return descricao;
+}
+
+/** O preço só entra no chip quando todos os itens da coleção custam o mesmo valor. */
+export function rotuloColecao(id: string, itens: readonly ProdutoVitrine[]): string {
+  const primeiro = itens[0];
+  if (
+    primeiro &&
+    primeiro.precoCentavos !== null &&
+    itens.every((item) => item.preco === primeiro.preco)
+  ) {
+    return `${id} · ${primeiro.preco}`;
+  }
+  return id;
+}
 
 const assetModules = import.meta.glob<string>('../../assets/generated/catalogo/*.{avif,webp}', {
   eager: true,
@@ -73,9 +112,8 @@ export function listarColecoes(itens: readonly ProdutoVitrine[]): readonly Colec
 
   const colecoes: ColecaoVitrine[] = [];
   for (const [id, grupo] of grupos) {
-    const primeiro = grupo[0];
-    if (primeiro) {
-      colecoes.push({ id, rotulo: `${id} · ${primeiro.preco}`, itens: grupo });
+    if (grupo.length > 0) {
+      colecoes.push({ id, rotulo: rotuloColecao(id, grupo), itens: grupo });
     }
   }
   return colecoes;
