@@ -2,7 +2,7 @@
   "encoder": "sharp 0.34.5",
   "quality": 75,
   "maxWidth": 640,
-  "sourceJsonSha256": "f07e1ac50ce71106ec2bf52fcd6582f980227eb20315b9b553680881e0dc4a0b",
+  "sourceJsonSha256": "87c244444b2ec51ef7577a083a10bb91c1b05d6ab48ccec7d73db26a4c1942ce",
   "produtos": [
     {
       "slug": "baunilha-black",
@@ -377,6 +377,531 @@
           "name": "pera-e-fresia.webp",
           "sha256": "1e44b81163c681f29ca5640bda30b2efe4553d39bd933ac88e98881704921972",
           "bytes": 75096,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "palo-santo-natural",
+      "source": "palo-santo-natural.jpg",
+      "sourceSha256": "17bda912ec902402125e766027aaaa46eb7381411371f3b49646405144d0a6e8",
+      "files": {
+        "avif": {
+          "name": "palo-santo-natural.avif",
+          "sha256": "4bef54afe20cd42192a363355a9a246e45d782b0b9503815b699815e88736920",
+          "bytes": 37820,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "palo-santo-natural.webp",
+          "sha256": "6640db5dd46194ea637abf905ed576886672ea9763606dde4bb07d2c3d3ffded",
+          "bytes": 24770,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "palo-santo-macerado",
+      "source": "palo-santo-macerado.jpg",
+      "sourceSha256": "ac085922332eff116d8d6a294ed874b6ae24e20207905daa46d5051628283ee6",
+      "files": {
+        "avif": {
+          "name": "palo-santo-macerado.avif",
+          "sha256": "f163104dbcf0c4add64fff791a8cdda6f974153870ce7cf0c6eb24c5fcc0d358",
+          "bytes": 44688,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "palo-santo-macerado.webp",
+          "sha256": "38491393c81668eec22a2ee536238dd2ae85ded854188e694d5f29da22e3a8f1",
+          "bytes": 31606,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "incensario-bau",
+      "source": "incensario-bau.jpg",
+      "sourceSha256": "c080da88da1ddd363965c399a8abdf47979b313cf717cfb319b41a6252ab304e",
+      "files": {
+        "avif": {
+          "name": "incensario-bau.avif",
+          "sha256": "acda696887ab47e50bbf175a8a83a5c3296c68442f7b856ef11c7ca9c8b6783d",
+          "bytes": 50426,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "incensario-bau.webp",
+          "sha256": "08a9f0fa70ab5ba10792245cab8a720cc24e9acad33ce13619bbf709a3107090",
+          "bytes": 32608,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "incensario-folha-marmorizado",
+      "source": "incensario-folha-marmorizado.jpg",
+      "sourceSha256": "4a969809f66abe717df5ad39c0bd85f0cb290b8dd122cd5d20834c56ec94c41f",
+      "files": {
+        "avif": {
+          "name": "incensario-folha-marmorizado.avif",
+          "sha256": "370cac0f963397271197ef2c695d26fa08f9df30306f2bc90ab271cf0e84e33e",
+          "bytes": 68444,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "incensario-folha-marmorizado.webp",
+          "sha256": "135b443993537e023607df4b099bb813da4db7ac28f9e8670d749f12403f9169",
+          "bytes": 43994,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "mini-incensario-caldeirao-dourado",
+      "source": "mini-incensario-caldeirao-dourado.jpg",
+      "sourceSha256": "9ad925362907265080cdcb16a17308f47b7322dcf3ea713ba3b527c18cf2408e",
+      "files": {
+        "avif": {
+          "name": "mini-incensario-caldeirao-dourado.avif",
+          "sha256": "fc674db3f41d589582274576bf2c60e5526d786f87186fdb7b587cfb424dbc6f",
+          "bytes": 28733,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "mini-incensario-caldeirao-dourado.webp",
+          "sha256": "9714e89bf4e266eb14241d81a0bc16ccabe6d1e216e8ceda4a4f9ecfb2d0e893",
+          "bytes": 21990,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-mandala-azul-dourado",
+      "source": "prato-mandala-azul-dourado.jpg",
+      "sourceSha256": "387923bfa4ae97d8332bf99ff5b4ad3c6f8a845d7d760c4e1535e7a22318c92b",
+      "files": {
+        "avif": {
+          "name": "prato-mandala-azul-dourado.avif",
+          "sha256": "c79b05923cfb9c39e6899dff5ce740c1b221a91873254338857e41adfe059b18",
+          "bytes": 102222,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-mandala-azul-dourado.webp",
+          "sha256": "8a06e6f8d00a7d09e96c1aec80c40e31b2b1759d97b49e21e344cb0161d40400",
+          "bytes": 69896,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-lotus-vinho",
+      "source": "prato-lotus-vinho.jpg",
+      "sourceSha256": "b087960a9412b14631f3f5afe9d1121b783dec4cd5996f99fe98398975889b8b",
+      "files": {
+        "avif": {
+          "name": "prato-lotus-vinho.avif",
+          "sha256": "290acf2b1d0b341f4fd9a7912a1f48c1eebb4ac65f6ba69b7f483c028a8350ff",
+          "bytes": 90746,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-lotus-vinho.webp",
+          "sha256": "aec3416144ad9f0f6b452736848213e8aa47668645c1eccb01dca1389e8fd999",
+          "bytes": 64054,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-kali",
+      "source": "prato-kali.jpg",
+      "sourceSha256": "c9e333ce0f7d5c153544e5368eb3b1ae3b53dd7fba2f5eec6ed83aa9f298e458",
+      "files": {
+        "avif": {
+          "name": "prato-kali.avif",
+          "sha256": "5818ade0c4aead2e037f2653f6976ed6891aa07a22a7a702735b5b3768fece16",
+          "bytes": 63006,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-kali.webp",
+          "sha256": "a8ba9e0f8fa5770505cd5650a33e278f6bcc3c7b86ae5e45f66d3aa340890f60",
+          "bytes": 41126,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-floral-preto-dourado",
+      "source": "prato-floral-preto-dourado.jpg",
+      "sourceSha256": "ce1a95dd664d50d48b74336cf9f4bca8f7f20c4d7f9f29a5d95bdaf63298ddb6",
+      "files": {
+        "avif": {
+          "name": "prato-floral-preto-dourado.avif",
+          "sha256": "3ce02a064d3e46b8e46a1c4cf33b1a6961fb76c3a5c8ab639c104d41c7fa5ff8",
+          "bytes": 80596,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-floral-preto-dourado.webp",
+          "sha256": "1a6143c4e2316db0e7e16a356740edd696bcc119edb0cc2c4a73828e0bc971b6",
+          "bytes": 56280,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-mandala-branco-azul",
+      "source": "prato-mandala-branco-azul.jpg",
+      "sourceSha256": "fad9564755e6d58da7c668b72880ccc530a48d0fee2ffd08f3aa7640e2f86d66",
+      "files": {
+        "avif": {
+          "name": "prato-mandala-branco-azul.avif",
+          "sha256": "6b4d2d9472016ea2752b366ff51f92d2620bb0451a3b23db19d1e840aac30fd5",
+          "bytes": 76907,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-mandala-branco-azul.webp",
+          "sha256": "4e480df7c7fc13cfb97c58b7a513f97242c6673e9970a4098fb4cdd807b39673",
+          "bytes": 54330,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-gato",
+      "source": "prato-gato.jpg",
+      "sourceSha256": "200bd1bb5ad3b59bc6e189f91840430518f2d4c96ec8976cab8c72d1970f5910",
+      "files": {
+        "avif": {
+          "name": "prato-gato.avif",
+          "sha256": "5b7ebc218052a2198150ae5112cba8d8e9586be0bf522305e640b678690514e9",
+          "bytes": 75998,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-gato.webp",
+          "sha256": "2117f9afd59d3221245073c288c59902ece9dc50df7ebc7b175ac6875da3a74c",
+          "bytes": 60926,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-borboleta-laranja",
+      "source": "prato-borboleta-laranja.jpg",
+      "sourceSha256": "49178af9de4e06737cf1642de97decf195a64d8d8bfe635e7a91bc6810e84011",
+      "files": {
+        "avif": {
+          "name": "prato-borboleta-laranja.avif",
+          "sha256": "7dfcffe32828b35eefef9a53e659791a08dad311b8caa24ce5c922c623237745",
+          "bytes": 72609,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-borboleta-laranja.webp",
+          "sha256": "9300bfb5a6644eaf0f26a155306956dfe912c8a03de06a78fc4681c1e2bbdf31",
+          "bytes": 47414,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-mandala-preto-dourado",
+      "source": "prato-mandala-preto-dourado.jpg",
+      "sourceSha256": "4f2f8231b6613ae361e6ff7e784baf49a66c328e77f8529644eea100d60bd5c7",
+      "files": {
+        "avif": {
+          "name": "prato-mandala-preto-dourado.avif",
+          "sha256": "d3d0079f27f0495bf766b55c1c717e9870fea3efe26580d12cc4b3c10e3009ad",
+          "bytes": 78102,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-mandala-preto-dourado.webp",
+          "sha256": "1da9b203b36344a50b2dbf3ae83cab733bed8e30acf2812341ee0064b64dba50",
+          "bytes": 56564,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "castical-anjo",
+      "source": "castical-anjo.jpg",
+      "sourceSha256": "c39130c0600c20dc117267ae5c3a4757db2d2102f006b5db3eb9f1f4199eadf8",
+      "files": {
+        "avif": {
+          "name": "castical-anjo.avif",
+          "sha256": "5322f6bb805de8578b47da5d0f8dda5639acf81a2220d6ed4a9f8c8694c865e9",
+          "bytes": 96653,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "castical-anjo.webp",
+          "sha256": "75d3ba96dd2ba875239dd77ed50d95208e1f161c8edbd6b0a028ee7faa9dc7d7",
+          "bytes": 61480,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "tarot-de-marselha",
+      "source": "tarot-de-marselha.jpg",
+      "sourceSha256": "e80bd1d131042e6b5bb4c49fa4901f4c61ddc2d26c69a63f5fab27a121eff038",
+      "files": {
+        "avif": {
+          "name": "tarot-de-marselha.avif",
+          "sha256": "bb168aec78838da728e98ec485d2d6d57fa55260e464ed481f5e50358d282445",
+          "bytes": 92570,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "tarot-de-marselha.webp",
+          "sha256": "92a2f1a2731430d4220cef92c33980180627790abace4a34553214348a397d6b",
+          "bytes": 60304,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "tarot-maria-padilha",
+      "source": "tarot-maria-padilha.jpg",
+      "sourceSha256": "d51e65004fa1616bffa577c513ea6c5beebc485d815dfcd65e846dfc8a34e906",
+      "files": {
+        "avif": {
+          "name": "tarot-maria-padilha.avif",
+          "sha256": "a3327cc0fbb89df223a5cd65539ee5664d8f0c0bb08df9ff687ad41ea396dd33",
+          "bytes": 62687,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "tarot-maria-padilha.webp",
+          "sha256": "a357cf52e2a66b72ac927769e6e85ccb71cba8dbeec38ce9f884fe5ef9a16184",
+          "bytes": 43322,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "baralho-pomba-gira",
+      "source": "baralho-pomba-gira.jpg",
+      "sourceSha256": "97c6605cd8b57aa027b00ef8e8de3acdbe01d3ce5db233b18d12489a98b289e0",
+      "files": {
+        "avif": {
+          "name": "baralho-pomba-gira.avif",
+          "sha256": "ada33377473f97cf80565d477d3c60a9803e4f12769ad6f85db0a596afebd6bd",
+          "bytes": 75803,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "baralho-pomba-gira.webp",
+          "sha256": "86daf3c333102962a700a384008bd774020a6d76bf5c8ae3553731aa875c0dd3",
+          "bytes": 50414,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "baralho-dama-da-noite",
+      "source": "baralho-dama-da-noite.jpg",
+      "sourceSha256": "d5b4e97608e21a1a6dbef52c8b3838d163a363a480537d4e36fc6d8fe1e1b397",
+      "files": {
+        "avif": {
+          "name": "baralho-dama-da-noite.avif",
+          "sha256": "d104e91c25442a4364c12996c94f33365397ad2c47f535da3c450a576f473502",
+          "bytes": 67234,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "baralho-dama-da-noite.webp",
+          "sha256": "7ca83751bdb157325357107c82301cac517e06466695bac5ee5518d9aebe914c",
+          "bytes": 45412,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "baralho-maria-mulambo",
+      "source": "baralho-maria-mulambo.jpg",
+      "sourceSha256": "1f9efe26788d988e7d921940b38af8ae4b9da0241b546b51e642933a26f89417",
+      "files": {
+        "avif": {
+          "name": "baralho-maria-mulambo.avif",
+          "sha256": "10bb888cfe628ad2ec9fdb1a8d0b4474686ad4916c2cc8f847c583cf7a9f0bf2",
+          "bytes": 66809,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "baralho-maria-mulambo.webp",
+          "sha256": "cd764814aa9993ffe5994e2ef0d49f666cb6a09a690f551064d78cbfc9618db2",
+          "bytes": 44940,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "baralho-dona-7-encruzilhadas",
+      "source": "baralho-dona-7-encruzilhadas.jpg",
+      "sourceSha256": "9e5ac0fd8dab45b7b2dbc69bd7199148bc1391183da2a0ba370262d6d8bea7fd",
+      "files": {
+        "avif": {
+          "name": "baralho-dona-7-encruzilhadas.avif",
+          "sha256": "95d1d31ffddda156c597ff0e0f0c4c2fa8faa22563e692804945b95f4d6ff70a",
+          "bytes": 81321,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "baralho-dona-7-encruzilhadas.webp",
+          "sha256": "5ac02f0e560501d48837d7cac8c255ed7ced5c03f4ee328818bf15d280d2d5d4",
+          "bytes": 54074,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "baralho-exu",
+      "source": "baralho-exu.jpg",
+      "sourceSha256": "bcec973c860e9a79fa2e92722f18fc33d7ab0d3d7c21be39141ef0c65d8ded45",
+      "files": {
+        "avif": {
+          "name": "baralho-exu.avif",
+          "sha256": "f70ffec42df6d0c5870e144a7205dc57c058aae80b3f6f88825b926587307df1",
+          "bytes": 69604,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "baralho-exu.webp",
+          "sha256": "49a6cb23ae417ab878196c82b6ffb6f73a9bf7d4afb9c1fdc363b02e377c2312",
+          "bytes": 47754,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "baralho-ze-pilintra",
+      "source": "baralho-ze-pilintra.jpg",
+      "sourceSha256": "ecbd611f3f5fceb14a1b61f27b249850a21a93c1e8b335323f2dc0ae3b61d042",
+      "files": {
+        "avif": {
+          "name": "baralho-ze-pilintra.avif",
+          "sha256": "53310db1ebacc1082ecbb7bff93b89765ca0ba3c95a62d59e8906dec5e2ce49b",
+          "bytes": 62141,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "baralho-ze-pilintra.webp",
+          "sha256": "1fda187efa7b62841afe38f6e176286c2af603a07e1dc46e0e8ec6b151e483f1",
+          "bytes": 43568,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "crisocola",
+      "source": "crisocola.jpg",
+      "sourceSha256": "91f3f05289a6f371e4e5b9db67319150f868feac12d9b9cc7c84f27c34446954",
+      "files": {
+        "avif": {
+          "name": "crisocola.avif",
+          "sha256": "e839f4a12d27eb72a863ee7f3b1cdcabbea5dc831ca18917b829957072ea2c02",
+          "bytes": 64758,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "crisocola.webp",
+          "sha256": "f87d0b200dd8f15c0c187008df828552cd2272e23e5f2b418a899618a8aff466",
+          "bytes": 44138,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "bastao-com-pedras",
+      "source": "bastao-com-pedras.jpg",
+      "sourceSha256": "970d6ef6a081cda7759acfad2bf3f0fb072343d12be8ba74e15fca9f9616c253",
+      "files": {
+        "avif": {
+          "name": "bastao-com-pedras.avif",
+          "sha256": "38f1c1ef7c02f13fc62b973235ba06a58298cc2efea56aca9723a3a2fc13cc28",
+          "bytes": 19216,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "bastao-com-pedras.webp",
+          "sha256": "73cd33a55baa97cdda8a0b9144e1d6917945ef18380bd37adb7d83b562cfb39f",
+          "bytes": 13864,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "escultura-dragao",
+      "source": "escultura-dragao.jpg",
+      "sourceSha256": "185de84f205f0cf5ef2ef9b30db32afa8953b1c8ff7d05273c46cc6f6d445e22",
+      "files": {
+        "avif": {
+          "name": "escultura-dragao.avif",
+          "sha256": "5a539974c04277a323007f3c11e23c5d2fe37c85ef348c5664bf5c3a43932e46",
+          "bytes": 79590,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "escultura-dragao.webp",
+          "sha256": "0a84f03e605c403ed5a6cd078ee189288418f6213a4cc8c93902afb4f48d8535",
+          "bytes": 52414,
           "width": 640,
           "height": 853
         }

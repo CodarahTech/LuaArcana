@@ -265,5 +265,441 @@
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": []
+  },
+  {
+    "slug": "palo-santo-natural",
+    "nome": "Palo Santo 100% Natural",
+    "linha": "In natura, em madeira",
+    "categoria": "purificacao",
+    "colecao": "Palo Santo",
+    "preco": "R$ 20,00",
+    "descricao": "Madeira sagrada tradicionalmente utilizada para limpeza energética, purificação de ambientes e atração de boas energias. Com aroma amadeirado, levemente adocicado e cítrico, é ideal para defumações pontuais, meditação e rituais de renovação.",
+    "detalhes": [
+      "30 g",
+      "Ideal para quem busca o tradicional e o desafio de acender"
+    ],
+    "foto": "palo-santo-natural.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo"
+  },
+  {
+    "slug": "palo-santo-macerado",
+    "nome": "Palo Santo Macerado",
+    "linha": "Prensado, em stick",
+    "categoria": "purificacao",
+    "colecao": "Palo Santo",
+    "preco": "Sob consulta",
+    "descricao": "Toda a potência de purificação e proteção do Palo Santo em uma versão prática e de fácil manuseio. Por ser prensado, acende com muita facilidade e oferece uma queima lenta, uniforme e contínua, sem apagar sozinho. Perfeito para defumações completas de ambientes.",
+    "detalhes": [
+      "Ideal para quem procura praticidade e queima contínua"
+    ],
+    "foto": "palo-santo-macerado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço"
+    ]
+  },
+  {
+    "slug": "incensario-bau",
+    "nome": "Incensário Baú",
+    "linha": "Esculpido em madeira",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "R$ 60,00",
+    "descricao": "Incensário baú elegante, esculpido na madeira. Os furos em sua superfície fazem a fumaça do incenso subir em várias linhas. Possui lugar tanto para o incenso em vareta quanto para o incenso cascata (cone) e, embaixo, uma gaveta secreta para guardar mais incensos.",
+    "detalhes": [
+      "Ideal para quem procura um incensário elegante e prático"
+    ],
+    "foto": "incensario-bau.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço: a legenda da foto dizia só \"60\""
+    ]
+  },
+  {
+    "slug": "incensario-folha-marmorizado",
+    "nome": "Incensário Folha de Vidro Marmorizado",
+    "linha": "Várias cores",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "R$ 60,00",
+    "descricao": "Uma peça funcional e cheia de charme para acompanhar seus rituais de defumação e momentos de relaxamento. Com design orgânico em formato de folha e acabamento em vidro com efeito marmorizado e sutis brilhos, ele decora o ambiente enquanto segura seu incenso de vareta com firmeza e segurança.",
+    "detalhes": [
+      "Disponível em várias cores"
+    ],
+    "foto": "incensario-folha-marmorizado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço: a legenda da foto dizia só \"60\""
+    ]
+  },
+  {
+    "slug": "mini-incensario-caldeirao-dourado",
+    "nome": "Mini Incensário Caldeirão Dourado",
+    "linha": "Para vareta e cone",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Compacto, charmoso e repleto de simbolismo, este mini caldeirão com acabamento dourado envelhecido é perfeito para compor altares, mesas de trabalho ou cantinhos esotéricos com praticidade e estilo. Além de servir como suporte firme para seus incensos, seu interior côncavo também permite o uso com incensos em cone ou pequenos rituais de queima.",
+    "foto": "mini-incensario-caldeirao-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-mandala-azul-dourado",
+    "nome": "Incensário Prato Mandala Azul",
+    "linha": "Azul e dourado",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com mandala dourada sobre fundo azul e borda dourada. Tem suporte central para incenso de vareta.",
+    "foto": "prato-mandala-azul-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-lotus-vinho",
+    "nome": "Incensário Prato Lótus",
+    "linha": "Vinho e branco",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato quadrado com flor de lótus e mandala em tom vinho sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-lotus-vinho.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-kali",
+    "nome": "Incensário Prato Kali",
+    "linha": "Vermelho e branco",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com o rosto da deusa Kali ilustrado em vermelho sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-kali.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-floral-preto-dourado",
+    "nome": "Incensário Prato Floral",
+    "linha": "Preto e dourado",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com desenho floral dourado sobre fundo preto e borda dourada. Tem suporte central para incenso de vareta.",
+    "foto": "prato-floral-preto-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-mandala-branco-azul",
+    "nome": "Incensário Prato Mandala Branca",
+    "linha": "Branco e azul",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com mandala em traço azul sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-mandala-branco-azul.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-gato",
+    "nome": "Incensário Prato Gato",
+    "linha": "Preto e branco",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com a ilustração de um gato sob um céu estrelado. Tem suporte central para incenso de vareta.",
+    "foto": "prato-gato.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-borboleta-laranja",
+    "nome": "Incensário Prato Borboleta",
+    "linha": "Laranja",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo laranja com borboletas e flores em traço claro. Tem suporte central para incenso de vareta.",
+    "foto": "prato-borboleta-laranja.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "prato-mandala-preto-dourado",
+    "nome": "Incensário Prato Mandala Preta",
+    "linha": "Preto e dourado",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prato redondo com mandala dourada sobre fundo preto e borda dourada. Tem suporte central para incenso de vareta.",
+    "foto": "prato-mandala-preto-dourado.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "castical-anjo",
+    "nome": "Castiçal Anjo",
+    "linha": "Rosa e branco",
+    "categoria": "castical",
+    "colecao": "Incensários e Castiçais",
+    "preco": "R$ 130,00",
+    "descricao": "Castiçal em forma de anjo em oração, com as asas abertas envolvendo o espaço da vela.",
+    "foto": "castical-anjo.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "descrição",
+      "preço: a legenda dizia \"Castiçal 130\""
+    ]
+  },
+  {
+    "slug": "tarot-de-marselha",
+    "nome": "Tarot de Marselha",
+    "linha": "Arcanos Maiores, 22 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "R$ 45,00",
+    "descricao": "Uma ferramenta clássica e poderosa de autoconhecimento, intuição e orientação espiritual. Esta edição reúne os 22 Arcanos Maiores do tradicional Tarot de Marselha em um formato prático, com ilustrações vibrantes e ricas em simbolismo, incluindo elementos místicos e figuras de dragões na arte da caixa e das cartas. Ideal tanto para iniciantes nos estudos do oráculo quanto para leituras rápidas e objetivas do dia a dia.",
+    "detalhes": [
+      "Indicado para iniciantes"
+    ],
+    "foto": "tarot-de-marselha.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo"
+  },
+  {
+    "slug": "tarot-maria-padilha",
+    "nome": "Tarot da Maria Padilha",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo intenso, direto e repleto de axé, inspirado na força e na sabedoria de Maria Padilha. Com ilustrações vibrantes em tons de vermelho e dourado e frases-chave impressas diretamente nas lâminas, este baralho oferece respostas claras e objetivas para questões de amor, caminhos abertos, trabalho e espiritualidade.",
+    "foto": "tarot-maria-padilha.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço"
+    ]
+  },
+  {
+    "slug": "baralho-pomba-gira",
+    "nome": "Baralho da Pomba Gira",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo magnético, direto e cheio de força espiritual, conectado à energia e aos conselhos de Pomba Gira. Com uma arte envolvente em tons de vermelho, preto e dourado, este baralho de 36 cartas é ideal para trazer clareza e direcionamento sobre assuntos amorosos, abertura de caminhos, finanças e proteção espiritual.",
+    "foto": "baralho-pomba-gira.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço"
+    ]
+  },
+  {
+    "slug": "baralho-dama-da-noite",
+    "nome": "Baralho Dama da Noite",
+    "linha": "36 cartas explicativas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo envolvente, intenso e cheio de mistério, conectado à energia e aos conselhos da Dama da Noite. Com ilustrações ricas e bordas florais em tons de rosa e escuro, este baralho facilita a conexão intuitiva e traz respostas claras e diretas para questões de amor, relacionamentos, escolhas e caminhos espirituais.",
+    "foto": "baralho-dama-da-noite.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço"
+    ]
+  },
+  {
+    "slug": "baralho-maria-mulambo",
+    "nome": "Baralho Maria Mulambo",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Um oráculo de grande força espiritual, firmeza e sabedoria, inspirado na energia transformadora de Maria Mulambo. Com ilustrações místicas em tons de roxo, dourado e luar, além de frases-chave impressas nas lâminas, este baralho oferece orientações diretas e sinceras sobre caminhos abertos, relacionamentos, proteção e superação de desafios.",
+    "foto": "baralho-maria-mulambo.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "descrição enviada por Rita no grupo",
+    "aConfirmar": [
+      "preço"
+    ]
+  },
+  {
+    "slug": "baralho-dona-7-encruzilhadas",
+    "nome": "Baralho Dona 7 Encruzilhadas",
+    "linha": "36 cartas explicativas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Baralho Dona 7 Encruzilhadas com 36 cartas explicativas, ilustradas em tons de vermelho, preto e dourado.",
+    "foto": "baralho-dona-7-encruzilhadas.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "baralho-exu",
+    "nome": "Baralho Exu",
+    "linha": "36 cartas explicativas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Baralho Exu com 36 cartas explicativas, ilustradas em tons de vermelho e preto.",
+    "foto": "baralho-exu.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "baralho-ze-pilintra",
+    "nome": "Baralho Malandro Zé Pilintra",
+    "linha": "36 cartas",
+    "categoria": "baralho",
+    "colecao": "Tarots e Baralhos",
+    "preco": "Sob consulta",
+    "descricao": "Baralho Malandro Zé Pilintra com 36 cartas ilustradas e mensagens impressas nas lâminas.",
+    "foto": "baralho-ze-pilintra.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "crisocola",
+    "nome": "Crisocola",
+    "linha": "Pedra em esfera",
+    "categoria": "cristal",
+    "colecao": "Cristais e Esculturas",
+    "preco": "Sob consulta",
+    "descricao": "Esferas de crisocola em tons de verde e azul, com variações naturais de cor em cada pedra.",
+    "foto": "crisocola.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "bastao-com-pedras",
+    "nome": "Bastão com Pedras",
+    "linha": "Enrolado com fio de cobre",
+    "categoria": "cristal",
+    "colecao": "Cristais e Esculturas",
+    "preco": "Sob consulta",
+    "descricao": "Bastão de cristal claro com pedras coloridas presas por um fio acobreado.",
+    "foto": "bastao-com-pedras.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço"
+    ]
+  },
+  {
+    "slug": "escultura-dragao",
+    "nome": "Escultura de Dragão",
+    "linha": "Bronze ou preto",
+    "categoria": "decoracao",
+    "colecao": "Cristais e Esculturas",
+    "preco": "Sob consulta",
+    "descricao": "Escultura de dragão com olhos vermelhos e textura detalhada, nas versões bronze e preta.",
+    "foto": "escultura-dragao.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "origemTexto": "sem descrição no grupo: texto só descreve a foto",
+    "aConfirmar": [
+      "nome",
+      "descrição",
+      "preço",
+      "se também é incensário"
+    ]
   }
 ]
