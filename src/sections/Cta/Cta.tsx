@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import logoHorizontalClara from '../../../assets/logo/logo-horizontal-clara.svg';
+import codaraArara from '../../assets/codara-arara.svg';
 import { OrganicMoonRing } from '../../components/MoonRing/OrganicMoonRing';
 import { useCtaMoonTier } from './ctaMoonTier';
 import styles from './Cta.module.scss';
@@ -35,6 +36,21 @@ function CtaFooter() {
           <em>Feito sob a luz da lua.</em>
         </p>
         <p>© {new Date().getFullYear()} Lua Arcana · Loja no Via Verde Shopping, Rio Branco (AC)</p>
+        <a
+          className={styles['ft-credit']}
+          href="https://codaratech.com.br"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src={codaraArara}
+            alt=""
+            className={styles['ft-credit-mark']}
+            width={18}
+            height={18}
+          />
+          <span>Desenvolvido por Codara Tech</span>
+        </a>
       </div>
     </footer>
   );
