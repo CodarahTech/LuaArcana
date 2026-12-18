@@ -1,0 +1,1407 @@
+{
+  "_runScene-B1R1uh5A.js": {
+    "file": "assets/runScene-B1R1uh5A.js",
+    "name": "runScene",
+    "imports": [
+      "index.html",
+      "_startMotion-JyCN9dxX.js"
+    ]
+  },
+  "_startMotion-JyCN9dxX.js": {
+    "file": "assets/startMotion-JyCN9dxX.js",
+    "name": "startMotion",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "assets/logo/logo-horizontal-clara.svg": {
+    "file": "assets/logo-horizontal-clara-DR269-0H.svg",
+    "src": "assets/logo/logo-horizontal-clara.svg"
+  },
+  "index.html": {
+    "file": "assets/index-jkQ3hFec.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "_startMotion-JyCN9dxX.js",
+      "src/three/hero/createHeroScene.ts",
+      "src/sections/Cristais/createCrystalScene.ts"
+    ],
+    "css": [
+      "assets/index-Dp0CmYyh.css"
+    ],
+    "assets": [
+      "assets/audioBuffers.worker-CBUAf5TS.js",
+      "assets/hero-1024-D9XE67RA.webp",
+      "assets/hero-1600-5gVv315V.webp",
+      "assets/hero-portrait-390-DzfselLH.webp",
+      "assets/hero-portrait-780-BYwcWTTe.webp",
+      "assets/baunilha-black-BHR_IVTG.avif",
+      "assets/baunilha-black-Cntr4Wz3.webp",
+      "assets/patchouli-e-ylang-ylang-C5CoCkNE.avif",
+      "assets/patchouli-e-ylang-ylang-Kch6usxE.webp",
+      "assets/laranja-e-cravo-Cjqp_rTv.avif",
+      "assets/laranja-e-cravo-DxfgNfOR.webp",
+      "assets/laranja-pimenta-C8AnI25Y.avif",
+      "assets/laranja-pimenta-0660RftU.webp",
+      "assets/gardenia-DhU726kh.avif",
+      "assets/gardenia-CiHOn_Et.webp",
+      "assets/sandalo-DePiJ4Xd.avif",
+      "assets/sandalo-BpO7vOIf.webp",
+      "assets/noite-mistica-BBVzi9EB.avif",
+      "assets/noite-mistica-EJx-wYUG.webp",
+      "assets/palo-santo-DFz-2lqo.avif",
+      "assets/palo-santo-BBO44nEC.webp",
+      "assets/rosas-DgeFFleX.avif",
+      "assets/rosas-B3SZlyRG.webp",
+      "assets/turmalina-negra-go2v1pbS.avif",
+      "assets/turmalina-negra-DP7jC9eP.webp",
+      "assets/mil-flores-Bzmz7t2Y.avif",
+      "assets/mil-flores-VWL7Mi58.webp",
+      "assets/figo-e-magnolia-C8-q_jTl.avif",
+      "assets/figo-e-magnolia-BKQKIauB.webp",
+      "assets/cha-verde-e-jasmim-CDNQXQiF.avif",
+      "assets/cha-verde-e-jasmim-XaIMUxnO.webp",
+      "assets/sete-ervas-C-ZY9FyG.avif",
+      "assets/sete-ervas-Du6XgOtq.webp",
+      "assets/sandalo-para-acalmar-Dyaii7Hb.avif",
+      "assets/sandalo-para-acalmar-DdFymcxH.webp",
+      "assets/salvia-e-roma-D7cj9dk3.avif",
+      "assets/salvia-e-roma-CsNpAbY6.webp",
+      "assets/rosas-e-sandalo-D3WcAYhY.avif",
+      "assets/rosas-e-sandalo-CmQmpFSJ.webp",
+      "assets/pera-e-fresia-CcvXTJFH.avif",
+      "assets/pera-e-fresia-Bw9vQXI-.webp",
+      "assets/palo-santo-natural-B_hwE7Rt.avif",
+      "assets/palo-santo-natural-B_BAOTVp.webp",
+      "assets/palo-santo-macerado-BzaZTVTP.avif",
+      "assets/palo-santo-macerado-D2Fh74LW.webp",
+      "assets/incensario-bau-BqkAV10-.avif",
+      "assets/incensario-bau-T1o7Ae6J.webp",
+      "assets/incensario-folha-marmorizado-Dz1SyF1Q.avif",
+      "assets/incensario-folha-marmorizado-BUmSYgTQ.webp",
+      "assets/mini-incensario-caldeirao-dourado-B1_0cLtL.avif",
+      "assets/mini-incensario-caldeirao-dourado-YHeGHmy1.webp",
+      "assets/prato-mandala-azul-dourado-C2wdialZ.avif",
+      "assets/prato-mandala-azul-dourado-D1LSc3hs.webp",
+      "assets/prato-lotus-vinho-CgpUvmjO.avif",
+      "assets/prato-lotus-vinho-BnuyqY00.webp",
+      "assets/prato-kali-DZSx1tDw.avif",
+      "assets/prato-kali-w0yNDwVw.webp",
+      "assets/prato-floral-preto-dourado-LPKhX1Q9.avif",
+      "assets/prato-floral-preto-dourado-BZyKJfxX.webp",
+      "assets/prato-mandala-branco-azul-LcMkzF-T.avif",
+      "assets/prato-mandala-branco-azul-C6tO8sTC.webp",
+      "assets/prato-gato-C6FX2ACn.avif",
+      "assets/prato-gato-Db9jY_VR.webp",
+      "assets/prato-borboleta-laranja-BoE-R5Ts.avif",
+      "assets/prato-borboleta-laranja-BQGnTp3t.webp",
+      "assets/prato-mandala-preto-dourado-BhtKqGNC.avif",
+      "assets/prato-mandala-preto-dourado-ClyfTpdm.webp",
+      "assets/prato-yin-yang-Cs8wh1qH.avif",
+      "assets/prato-yin-yang-CDIYktLm.webp",
+      "assets/prato-buda-D_07fxT-.avif",
+      "assets/prato-buda-BGzYH5nL.webp",
+      "assets/prato-mandala-dourada-C80zGNsY.avif",
+      "assets/prato-mandala-dourada-Bb3NgsY2.webp",
+      "assets/escultura-dragao-kX-U26T-.avif",
+      "assets/escultura-dragao-DKbueiSN.webp",
+      "assets/castical-anjo-BY44wVV2.avif",
+      "assets/castical-anjo-DGPaeNWE.webp",
+      "assets/tarot-de-marselha-BBgPe25m.avif",
+      "assets/tarot-de-marselha-Dds7LoPA.webp",
+      "assets/tarot-maria-padilha-BVFMqcSj.avif",
+      "assets/tarot-maria-padilha-Ojw4ZmBO.webp",
+      "assets/baralho-pomba-gira-CF6iUotF.avif",
+      "assets/baralho-pomba-gira-C72cFF14.webp",
+      "assets/baralho-dama-da-noite-DQRM5q0s.avif",
+      "assets/baralho-dama-da-noite-CO0ypVDI.webp",
+      "assets/baralho-maria-mulambo-CFqLnmPX.avif",
+      "assets/baralho-maria-mulambo--GWuPbtA.webp",
+      "assets/baralho-dona-7-encruzilhadas-COVcpcvP.avif",
+      "assets/baralho-dona-7-encruzilhadas-DijbgsQv.webp",
+      "assets/baralho-exu-BzG116kq.avif",
+      "assets/baralho-exu-BxwsBw1z.webp",
+      "assets/baralho-ze-pilintra-Cwy0h6uJ.avif",
+      "assets/baralho-ze-pilintra-CvjT8zJh.webp",
+      "assets/crisocola-DP5wiA3b.avif",
+      "assets/crisocola-BbcjO2eV.webp",
+      "assets/bastao-com-pedras-Y9lPEkpe.avif",
+      "assets/bastao-com-pedras-DXEDHINS.webp",
+      "assets/00-o-louco-DcAlUCJE.webp",
+      "assets/01-o-mago-6KWiKbqY.webp",
+      "assets/02-a-sacerdotisa-Dp-m3u29.webp",
+      "assets/03-a-imperatriz-BIVVBfYD.webp",
+      "assets/04-o-imperador-8pHIVhM_.webp",
+      "assets/05-o-hierofante-BpQseWZ-.webp",
+      "assets/06-os-enamorados-CgPNVMX6.webp",
+      "assets/07-o-carro-DB1PwxyS.webp",
+      "assets/08-a-forca-Yh2zMssh.webp",
+      "assets/09-o-eremita-DZrp04-_.webp",
+      "assets/10-a-roda-da-fortuna-oSfdAr0x.webp",
+      "assets/11-a-justica-MsiIoH2T.webp",
+      "assets/12-o-enforcado-Dt73mKbI.webp",
+      "assets/13-a-morte-Cfuhh1I2.webp",
+      "assets/14-a-temperanca-BkhG5oKb.webp",
+      "assets/15-o-diabo-DmqIUP0A.webp",
+      "assets/16-a-torre-CjKKfQwP.webp",
+      "assets/17-a-estrela-qoo4l1lr.webp",
+      "assets/18-a-lua-LUW7oE7L.webp",
+      "assets/19-o-sol-DZLYMsSR.webp",
+      "assets/20-o-julgamento-BTTuSzps.webp",
+      "assets/21-o-mundo-DFQKSbic.webp",
+      "assets/copas-01-as-DCvM0Atf.webp",
+      "assets/copas-02-dois-BYbm0bHe.webp",
+      "assets/copas-03-tres-DOp1-Jaz.webp",
+      "assets/copas-04-quatro-DAuyEjD0.webp",
+      "assets/copas-05-cinco-BPPy6Fqa.webp",
+      "assets/copas-06-seis-5SvGb87r.webp",
+      "assets/copas-07-sete-CHntLLwq.webp",
+      "assets/copas-08-oito-mDbtcvTt.webp",
+      "assets/copas-09-nove-BoWPm3FB.webp",
+      "assets/copas-10-dez-CNbLOc06.webp",
+      "assets/copas-11-valete-BrmJ5b9w.webp",
+      "assets/copas-12-cavaleiro-Z-oqg2mk.webp",
+      "assets/copas-13-rainha-288n8Nxi.webp",
+      "assets/copas-14-rei-Cr_pGo9z.webp",
+      "assets/espadas-01-as-dMPvMLEv.webp",
+      "assets/espadas-02-dois-DL9eeRuy.webp",
+      "assets/espadas-03-tres-D9U69TaT.webp",
+      "assets/espadas-04-quatro-KlDO-ODK.webp",
+      "assets/espadas-05-cinco-BZBM_VaI.webp",
+      "assets/espadas-06-seis-IzNuqARs.webp",
+      "assets/espadas-07-sete-E8utQYVw.webp",
+      "assets/espadas-08-oito-BKm_vIh8.webp",
+      "assets/espadas-09-nove-z35Wy2qw.webp",
+      "assets/espadas-10-dez-CeTwcdo_.webp",
+      "assets/espadas-11-valete-Cf3Ik0C3.webp",
+      "assets/espadas-12-cavaleiro-cdYGmLvx.webp",
+      "assets/espadas-13-rainha-BrRb_7lh.webp",
+      "assets/espadas-14-rei-Cl6mc6Ug.webp",
+      "assets/ouros-01-as-CdTHz54K.webp",
+      "assets/ouros-02-dois-D2_W1BqE.webp",
+      "assets/ouros-03-tres-Cp6bhB5T.webp",
+      "assets/ouros-04-quatro-CjhbQ-7_.webp",
+      "assets/ouros-05-cinco-DbMp0TGr.webp",
+      "assets/ouros-06-seis-B2aK4SPL.webp",
+      "assets/ouros-07-sete-XBAGTYb5.webp",
+      "assets/ouros-08-oito-BQsw7YJw.webp",
+      "assets/ouros-09-nove-DTqem2T-.webp",
+      "assets/ouros-10-dez-2GDOCRIc.webp",
+      "assets/ouros-11-valete-CwRbOolD.webp",
+      "assets/ouros-12-cavaleiro-COtnTxWR.webp",
+      "assets/ouros-13-rainha-Inw-uOH1.webp",
+      "assets/ouros-14-rei-CslY_l0p.webp",
+      "assets/paus-01-as-Dd4TbzXT.webp",
+      "assets/paus-02-dois-C2qRwtRx.webp",
+      "assets/paus-03-tres-BbXruQGh.webp",
+      "assets/paus-04-quatro-Bg4sTRcM.webp",
+      "assets/paus-05-cinco-xY1g9sHm.webp",
+      "assets/paus-06-seis-DyPLXw-l.webp",
+      "assets/paus-07-sete-CqTBNfp-.webp",
+      "assets/paus-08-oito-DY1kXeRp.webp",
+      "assets/paus-09-nove-Dx8mMVR6.webp",
+      "assets/paus-10-dez-CzaoYQam.webp",
+      "assets/paus-11-valete-F0xuYEuj.webp",
+      "assets/paus-12-cavaleiro-Dwz6d1Hq.webp",
+      "assets/paus-13-rainha-DH8evhd1.webp",
+      "assets/paus-14-rei-6NB5Xe7S.webp",
+      "assets/verso-alto-xtXw0F6o.webp",
+      "assets/verso-dom-GEhn5aUC.webp",
+      "assets/verso-moderado-D1EWext8.webp",
+      "assets/verso-B6AgociH.svg",
+      "assets/logo-horizontal-clara-DR269-0H.svg",
+      "assets/cormorant-garamond-cyrillic-ext-300-normal-D8IReVS-.woff2",
+      "assets/cormorant-garamond-cyrillic-ext-300-normal-B5wCrnbP.woff",
+      "assets/cormorant-garamond-cyrillic-300-normal-DZNkLIMe.woff2",
+      "assets/cormorant-garamond-cyrillic-300-normal-KEduutn5.woff",
+      "assets/cormorant-garamond-vietnamese-300-normal-BTzPAsHw.woff2",
+      "assets/cormorant-garamond-vietnamese-300-normal-ByHlPz7v.woff",
+      "assets/cormorant-garamond-latin-ext-300-normal-BsCYHBWC.woff2",
+      "assets/cormorant-garamond-latin-ext-300-normal-DueGyF8j.woff",
+      "assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+      "assets/cormorant-garamond-latin-300-normal-BuXLI6C0.woff",
+      "assets/cormorant-garamond-cyrillic-ext-400-normal-W3Dto7M0.woff2",
+      "assets/cormorant-garamond-cyrillic-ext-400-normal-DLdKLAvx.woff",
+      "assets/cormorant-garamond-cyrillic-400-normal-DD2KOZkl.woff2",
+      "assets/cormorant-garamond-cyrillic-400-normal-CVFrM67f.woff",
+      "assets/cormorant-garamond-vietnamese-400-normal-6K-YXo6g.woff2",
+      "assets/cormorant-garamond-vietnamese-400-normal-4uxlocMh.woff",
+      "assets/cormorant-garamond-latin-ext-400-normal-Drx2k2n9.woff2",
+      "assets/cormorant-garamond-latin-ext-400-normal-uvC0WHQr.woff",
+      "assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2",
+      "assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff",
+      "assets/cormorant-garamond-cyrillic-ext-500-normal-Yta7XZ9C.woff2",
+      "assets/cormorant-garamond-cyrillic-ext-500-normal-lsPpqi9g.woff",
+      "assets/cormorant-garamond-cyrillic-500-normal-CyAY5ZLS.woff2",
+      "assets/cormorant-garamond-cyrillic-500-normal-DkJXBcIH.woff",
+      "assets/cormorant-garamond-vietnamese-500-normal-BZGLGj12.woff2",
+      "assets/cormorant-garamond-vietnamese-500-normal-DqXqCC0q.woff",
+      "assets/cormorant-garamond-latin-ext-500-normal-CH1kM7og.woff2",
+      "assets/cormorant-garamond-latin-ext-500-normal-DYeaGGzO.woff",
+      "assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+      "assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff",
+      "assets/cormorant-garamond-cyrillic-ext-300-italic-B31MkR9z.woff2",
+      "assets/cormorant-garamond-cyrillic-ext-300-italic-Dj41S4NK.woff",
+      "assets/cormorant-garamond-cyrillic-300-italic-Bi4RSOgf.woff2",
+      "assets/cormorant-garamond-cyrillic-300-italic-Bo30KLu4.woff",
+      "assets/cormorant-garamond-vietnamese-300-italic-CCKicgM4.woff2",
+      "assets/cormorant-garamond-vietnamese-300-italic-DjSFy2Pr.woff",
+      "assets/cormorant-garamond-latin-ext-300-italic-Bt0Wsy7Q.woff2",
+      "assets/cormorant-garamond-latin-ext-300-italic-DambfolG.woff",
+      "assets/cormorant-garamond-latin-300-italic-qkwBXYHn.woff2",
+      "assets/cormorant-garamond-latin-300-italic-DRnsRYID.woff",
+      "assets/cormorant-garamond-cyrillic-ext-400-italic-BEGvmv_3.woff2",
+      "assets/cormorant-garamond-cyrillic-ext-400-italic-C_Uk1MUY.woff",
+      "assets/cormorant-garamond-cyrillic-400-italic-D3GtrbRZ.woff2",
+      "assets/cormorant-garamond-cyrillic-400-italic-AH1vqu4S.woff",
+      "assets/cormorant-garamond-vietnamese-400-italic-BoXDRTEW.woff2",
+      "assets/cormorant-garamond-vietnamese-400-italic-CJpMwFnN.woff",
+      "assets/cormorant-garamond-latin-ext-400-italic-BdEzgT7i.woff2",
+      "assets/cormorant-garamond-latin-ext-400-italic-CQvLaSWn.woff",
+      "assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+      "assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff",
+      "assets/cormorant-garamond-cyrillic-ext-500-italic-ClXnudBg.woff2",
+      "assets/cormorant-garamond-cyrillic-ext-500-italic-DakTmaFY.woff",
+      "assets/cormorant-garamond-cyrillic-500-italic-DVnfXoMy.woff2",
+      "assets/cormorant-garamond-cyrillic-500-italic-C9gO-8KC.woff",
+      "assets/cormorant-garamond-vietnamese-500-italic-D3igDnAQ.woff2",
+      "assets/cormorant-garamond-vietnamese-500-italic-C-296ow0.woff",
+      "assets/cormorant-garamond-latin-ext-500-italic-CE7zdTnu.woff2",
+      "assets/cormorant-garamond-latin-ext-500-italic-CalKM9tT.woff",
+      "assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+      "assets/cormorant-garamond-latin-500-italic-DhNIfkTX.woff",
+      "assets/montserrat-cyrillic-ext-300-normal-AjyHH-nA.woff2",
+      "assets/montserrat-cyrillic-ext-300-normal-Ctr4ZZfs.woff",
+      "assets/montserrat-cyrillic-300-normal-DyQnI4ta.woff2",
+      "assets/montserrat-cyrillic-300-normal-BVP0yxL_.woff",
+      "assets/montserrat-vietnamese-300-normal-BIrGnxdC.woff2",
+      "assets/montserrat-vietnamese-300-normal-F69v1y7v.woff",
+      "assets/montserrat-latin-ext-300-normal-DiDe5dVi.woff2",
+      "assets/montserrat-latin-ext-300-normal-BCbSOsYO.woff",
+      "assets/montserrat-latin-300-normal-BgP24wlQ.woff2",
+      "assets/montserrat-latin-300-normal-sTRdVzlf.woff",
+      "assets/montserrat-cyrillic-ext-400-normal-Xqov12YL.woff2",
+      "assets/montserrat-cyrillic-ext-400-normal-DRPPeomZ.woff",
+      "assets/montserrat-cyrillic-400-normal-BPq32Q8K.woff2",
+      "assets/montserrat-cyrillic-400-normal-jEs4Tk-Z.woff",
+      "assets/montserrat-vietnamese-400-normal-D4oHqQTd.woff2",
+      "assets/montserrat-vietnamese-400-normal-BeEscFYY.woff",
+      "assets/montserrat-latin-ext-400-normal-B8bwfy6Y.woff2",
+      "assets/montserrat-latin-ext-400-normal-BffdBkAA.woff",
+      "assets/montserrat-latin-400-normal-BLhwKU8k.woff2",
+      "assets/montserrat-latin-400-normal-xItZbAXg.woff",
+      "assets/montserrat-cyrillic-ext-500-normal-11xBT7e1.woff2",
+      "assets/montserrat-cyrillic-ext-500-normal-DOzfAZ45.woff",
+      "assets/montserrat-cyrillic-500-normal-T0SG181k.woff2",
+      "assets/montserrat-cyrillic-500-normal-CyGtXmN9.woff",
+      "assets/montserrat-vietnamese-500-normal-NT-t8RG1.woff2",
+      "assets/montserrat-vietnamese-500-normal-DpeZlV_K.woff",
+      "assets/montserrat-latin-ext-500-normal-BKtbrd6n.woff2",
+      "assets/montserrat-latin-ext-500-normal-DWPqqZgs.woff",
+      "assets/montserrat-latin-500-normal-DRFEGfly.woff2",
+      "assets/montserrat-latin-500-normal-Dok2oTci.woff"
+    ]
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-italic.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-300-italic-Bo30KLu4.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-300-italic-Bi4RSOgf.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-normal.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-300-normal-KEduutn5.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-300-normal-DZNkLIMe.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-300-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-italic.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-400-italic-AH1vqu4S.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-400-italic-D3GtrbRZ.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-normal.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-400-normal-CVFrM67f.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-400-normal-DD2KOZkl.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-400-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-italic.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-500-italic-C9gO-8KC.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-500-italic-DVnfXoMy.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-normal.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-500-normal-DkJXBcIH.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-500-normal-CyAY5ZLS.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-italic.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-300-italic-Dj41S4NK.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-300-italic-B31MkR9z.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-normal.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-300-normal-B5wCrnbP.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-300-normal-D8IReVS-.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-300-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-italic.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-400-italic-C_Uk1MUY.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-400-italic-BEGvmv_3.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-normal.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-400-normal-DLdKLAvx.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-400-normal-W3Dto7M0.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-italic.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-500-italic-DakTmaFY.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-500-italic-ClXnudBg.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-normal.woff": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-500-normal-lsPpqi9g.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-500-normal-Yta7XZ9C.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-italic.woff": {
+    "file": "assets/cormorant-garamond-latin-300-italic-DRnsRYID.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-300-italic-qkwBXYHn.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff": {
+    "file": "assets/cormorant-garamond-latin-300-normal-BuXLI6C0.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-300-normal-Cw-E_7L1.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff": {
+    "file": "assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff": {
+    "file": "assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff": {
+    "file": "assets/cormorant-garamond-latin-500-italic-DhNIfkTX.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff": {
+    "file": "assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-italic.woff": {
+    "file": "assets/cormorant-garamond-latin-ext-300-italic-DambfolG.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-300-italic-Bt0Wsy7Q.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-normal.woff": {
+    "file": "assets/cormorant-garamond-latin-ext-300-normal-DueGyF8j.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-300-normal-BsCYHBWC.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-300-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-italic.woff": {
+    "file": "assets/cormorant-garamond-latin-ext-400-italic-CQvLaSWn.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-400-italic-BdEzgT7i.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-normal.woff": {
+    "file": "assets/cormorant-garamond-latin-ext-400-normal-uvC0WHQr.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-400-normal-Drx2k2n9.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-italic.woff": {
+    "file": "assets/cormorant-garamond-latin-ext-500-italic-CalKM9tT.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-500-italic-CE7zdTnu.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-normal.woff": {
+    "file": "assets/cormorant-garamond-latin-ext-500-normal-DYeaGGzO.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-500-normal-CH1kM7og.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-italic.woff": {
+    "file": "assets/cormorant-garamond-vietnamese-300-italic-DjSFy2Pr.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-italic.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-300-italic-CCKicgM4.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-normal.woff": {
+    "file": "assets/cormorant-garamond-vietnamese-300-normal-ByHlPz7v.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-normal.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-300-normal-BTzPAsHw.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-300-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-italic.woff": {
+    "file": "assets/cormorant-garamond-vietnamese-400-italic-CJpMwFnN.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-italic.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-400-italic-BoXDRTEW.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-normal.woff": {
+    "file": "assets/cormorant-garamond-vietnamese-400-normal-4uxlocMh.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-normal.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-400-normal-6K-YXo6g.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-400-normal.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-italic.woff": {
+    "file": "assets/cormorant-garamond-vietnamese-500-italic-C-296ow0.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-italic.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-italic.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-500-italic-D3igDnAQ.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-italic.woff2"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-normal.woff": {
+    "file": "assets/cormorant-garamond-vietnamese-500-normal-DqXqCC0q.woff",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-normal.woff"
+  },
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-normal.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-500-normal-BZGLGj12.woff2",
+    "src": "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-vietnamese-500-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-300-normal.woff": {
+    "file": "assets/montserrat-cyrillic-300-normal-BVP0yxL_.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-300-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-300-normal.woff2": {
+    "file": "assets/montserrat-cyrillic-300-normal-DyQnI4ta.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-300-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-400-normal.woff": {
+    "file": "assets/montserrat-cyrillic-400-normal-jEs4Tk-Z.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-400-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-400-normal.woff2": {
+    "file": "assets/montserrat-cyrillic-400-normal-BPq32Q8K.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-400-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-500-normal.woff": {
+    "file": "assets/montserrat-cyrillic-500-normal-CyGtXmN9.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-500-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-500-normal.woff2": {
+    "file": "assets/montserrat-cyrillic-500-normal-T0SG181k.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-300-normal.woff": {
+    "file": "assets/montserrat-cyrillic-ext-300-normal-Ctr4ZZfs.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-300-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-300-normal.woff2": {
+    "file": "assets/montserrat-cyrillic-ext-300-normal-AjyHH-nA.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-300-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-400-normal.woff": {
+    "file": "assets/montserrat-cyrillic-ext-400-normal-DRPPeomZ.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-400-normal.woff2": {
+    "file": "assets/montserrat-cyrillic-ext-400-normal-Xqov12YL.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-500-normal.woff": {
+    "file": "assets/montserrat-cyrillic-ext-500-normal-DOzfAZ45.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-500-normal.woff2": {
+    "file": "assets/montserrat-cyrillic-ext-500-normal-11xBT7e1.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-cyrillic-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff": {
+    "file": "assets/montserrat-latin-300-normal-sTRdVzlf.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff2": {
+    "file": "assets/montserrat-latin-300-normal-BgP24wlQ.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff": {
+    "file": "assets/montserrat-latin-400-normal-xItZbAXg.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2": {
+    "file": "assets/montserrat-latin-400-normal-BLhwKU8k.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff": {
+    "file": "assets/montserrat-latin-500-normal-Dok2oTci.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2": {
+    "file": "assets/montserrat-latin-500-normal-DRFEGfly.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-300-normal.woff": {
+    "file": "assets/montserrat-latin-ext-300-normal-BCbSOsYO.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-300-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-300-normal.woff2": {
+    "file": "assets/montserrat-latin-ext-300-normal-DiDe5dVi.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-300-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-400-normal.woff": {
+    "file": "assets/montserrat-latin-ext-400-normal-BffdBkAA.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-400-normal.woff2": {
+    "file": "assets/montserrat-latin-ext-400-normal-B8bwfy6Y.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-500-normal.woff": {
+    "file": "assets/montserrat-latin-ext-500-normal-DWPqqZgs.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-500-normal.woff2": {
+    "file": "assets/montserrat-latin-ext-500-normal-BKtbrd6n.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-300-normal.woff": {
+    "file": "assets/montserrat-vietnamese-300-normal-F69v1y7v.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-300-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-300-normal.woff2": {
+    "file": "assets/montserrat-vietnamese-300-normal-BIrGnxdC.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-300-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-400-normal.woff": {
+    "file": "assets/montserrat-vietnamese-400-normal-BeEscFYY.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-400-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-400-normal.woff2": {
+    "file": "assets/montserrat-vietnamese-400-normal-D4oHqQTd.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-400-normal.woff2"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-500-normal.woff": {
+    "file": "assets/montserrat-vietnamese-500-normal-DpeZlV_K.woff",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-500-normal.woff"
+  },
+  "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-500-normal.woff2": {
+    "file": "assets/montserrat-vietnamese-500-normal-NT-t8RG1.woff2",
+    "src": "node_modules/@fontsource/montserrat/files/montserrat-vietnamese-500-normal.woff2"
+  },
+  "src/assets/generated/catalogo/baralho-dama-da-noite.avif": {
+    "file": "assets/baralho-dama-da-noite-DQRM5q0s.avif",
+    "src": "src/assets/generated/catalogo/baralho-dama-da-noite.avif"
+  },
+  "src/assets/generated/catalogo/baralho-dama-da-noite.webp": {
+    "file": "assets/baralho-dama-da-noite-CO0ypVDI.webp",
+    "src": "src/assets/generated/catalogo/baralho-dama-da-noite.webp"
+  },
+  "src/assets/generated/catalogo/baralho-dona-7-encruzilhadas.avif": {
+    "file": "assets/baralho-dona-7-encruzilhadas-COVcpcvP.avif",
+    "src": "src/assets/generated/catalogo/baralho-dona-7-encruzilhadas.avif"
+  },
+  "src/assets/generated/catalogo/baralho-dona-7-encruzilhadas.webp": {
+    "file": "assets/baralho-dona-7-encruzilhadas-DijbgsQv.webp",
+    "src": "src/assets/generated/catalogo/baralho-dona-7-encruzilhadas.webp"
+  },
+  "src/assets/generated/catalogo/baralho-exu.avif": {
+    "file": "assets/baralho-exu-BzG116kq.avif",
+    "src": "src/assets/generated/catalogo/baralho-exu.avif"
+  },
+  "src/assets/generated/catalogo/baralho-exu.webp": {
+    "file": "assets/baralho-exu-BxwsBw1z.webp",
+    "src": "src/assets/generated/catalogo/baralho-exu.webp"
+  },
+  "src/assets/generated/catalogo/baralho-maria-mulambo.avif": {
+    "file": "assets/baralho-maria-mulambo-CFqLnmPX.avif",
+    "src": "src/assets/generated/catalogo/baralho-maria-mulambo.avif"
+  },
+  "src/assets/generated/catalogo/baralho-maria-mulambo.webp": {
+    "file": "assets/baralho-maria-mulambo--GWuPbtA.webp",
+    "src": "src/assets/generated/catalogo/baralho-maria-mulambo.webp"
+  },
+  "src/assets/generated/catalogo/baralho-pomba-gira.avif": {
+    "file": "assets/baralho-pomba-gira-CF6iUotF.avif",
+    "src": "src/assets/generated/catalogo/baralho-pomba-gira.avif"
+  },
+  "src/assets/generated/catalogo/baralho-pomba-gira.webp": {
+    "file": "assets/baralho-pomba-gira-C72cFF14.webp",
+    "src": "src/assets/generated/catalogo/baralho-pomba-gira.webp"
+  },
+  "src/assets/generated/catalogo/baralho-ze-pilintra.avif": {
+    "file": "assets/baralho-ze-pilintra-Cwy0h6uJ.avif",
+    "src": "src/assets/generated/catalogo/baralho-ze-pilintra.avif"
+  },
+  "src/assets/generated/catalogo/baralho-ze-pilintra.webp": {
+    "file": "assets/baralho-ze-pilintra-CvjT8zJh.webp",
+    "src": "src/assets/generated/catalogo/baralho-ze-pilintra.webp"
+  },
+  "src/assets/generated/catalogo/bastao-com-pedras.avif": {
+    "file": "assets/bastao-com-pedras-Y9lPEkpe.avif",
+    "src": "src/assets/generated/catalogo/bastao-com-pedras.avif"
+  },
+  "src/assets/generated/catalogo/bastao-com-pedras.webp": {
+    "file": "assets/bastao-com-pedras-DXEDHINS.webp",
+    "src": "src/assets/generated/catalogo/bastao-com-pedras.webp"
+  },
+  "src/assets/generated/catalogo/baunilha-black.avif": {
+    "file": "assets/baunilha-black-BHR_IVTG.avif",
+    "src": "src/assets/generated/catalogo/baunilha-black.avif"
+  },
+  "src/assets/generated/catalogo/baunilha-black.webp": {
+    "file": "assets/baunilha-black-Cntr4Wz3.webp",
+    "src": "src/assets/generated/catalogo/baunilha-black.webp"
+  },
+  "src/assets/generated/catalogo/castical-anjo.avif": {
+    "file": "assets/castical-anjo-BY44wVV2.avif",
+    "src": "src/assets/generated/catalogo/castical-anjo.avif"
+  },
+  "src/assets/generated/catalogo/castical-anjo.webp": {
+    "file": "assets/castical-anjo-DGPaeNWE.webp",
+    "src": "src/assets/generated/catalogo/castical-anjo.webp"
+  },
+  "src/assets/generated/catalogo/cha-verde-e-jasmim.avif": {
+    "file": "assets/cha-verde-e-jasmim-CDNQXQiF.avif",
+    "src": "src/assets/generated/catalogo/cha-verde-e-jasmim.avif"
+  },
+  "src/assets/generated/catalogo/cha-verde-e-jasmim.webp": {
+    "file": "assets/cha-verde-e-jasmim-XaIMUxnO.webp",
+    "src": "src/assets/generated/catalogo/cha-verde-e-jasmim.webp"
+  },
+  "src/assets/generated/catalogo/crisocola.avif": {
+    "file": "assets/crisocola-DP5wiA3b.avif",
+    "src": "src/assets/generated/catalogo/crisocola.avif"
+  },
+  "src/assets/generated/catalogo/crisocola.webp": {
+    "file": "assets/crisocola-BbcjO2eV.webp",
+    "src": "src/assets/generated/catalogo/crisocola.webp"
+  },
+  "src/assets/generated/catalogo/escultura-dragao.avif": {
+    "file": "assets/escultura-dragao-kX-U26T-.avif",
+    "src": "src/assets/generated/catalogo/escultura-dragao.avif"
+  },
+  "src/assets/generated/catalogo/escultura-dragao.webp": {
+    "file": "assets/escultura-dragao-DKbueiSN.webp",
+    "src": "src/assets/generated/catalogo/escultura-dragao.webp"
+  },
+  "src/assets/generated/catalogo/figo-e-magnolia.avif": {
+    "file": "assets/figo-e-magnolia-C8-q_jTl.avif",
+    "src": "src/assets/generated/catalogo/figo-e-magnolia.avif"
+  },
+  "src/assets/generated/catalogo/figo-e-magnolia.webp": {
+    "file": "assets/figo-e-magnolia-BKQKIauB.webp",
+    "src": "src/assets/generated/catalogo/figo-e-magnolia.webp"
+  },
+  "src/assets/generated/catalogo/gardenia.avif": {
+    "file": "assets/gardenia-DhU726kh.avif",
+    "src": "src/assets/generated/catalogo/gardenia.avif"
+  },
+  "src/assets/generated/catalogo/gardenia.webp": {
+    "file": "assets/gardenia-CiHOn_Et.webp",
+    "src": "src/assets/generated/catalogo/gardenia.webp"
+  },
+  "src/assets/generated/catalogo/incensario-bau.avif": {
+    "file": "assets/incensario-bau-BqkAV10-.avif",
+    "src": "src/assets/generated/catalogo/incensario-bau.avif"
+  },
+  "src/assets/generated/catalogo/incensario-bau.webp": {
+    "file": "assets/incensario-bau-T1o7Ae6J.webp",
+    "src": "src/assets/generated/catalogo/incensario-bau.webp"
+  },
+  "src/assets/generated/catalogo/incensario-folha-marmorizado.avif": {
+    "file": "assets/incensario-folha-marmorizado-Dz1SyF1Q.avif",
+    "src": "src/assets/generated/catalogo/incensario-folha-marmorizado.avif"
+  },
+  "src/assets/generated/catalogo/incensario-folha-marmorizado.webp": {
+    "file": "assets/incensario-folha-marmorizado-BUmSYgTQ.webp",
+    "src": "src/assets/generated/catalogo/incensario-folha-marmorizado.webp"
+  },
+  "src/assets/generated/catalogo/laranja-e-cravo.avif": {
+    "file": "assets/laranja-e-cravo-Cjqp_rTv.avif",
+    "src": "src/assets/generated/catalogo/laranja-e-cravo.avif"
+  },
+  "src/assets/generated/catalogo/laranja-e-cravo.webp": {
+    "file": "assets/laranja-e-cravo-DxfgNfOR.webp",
+    "src": "src/assets/generated/catalogo/laranja-e-cravo.webp"
+  },
+  "src/assets/generated/catalogo/laranja-pimenta.avif": {
+    "file": "assets/laranja-pimenta-C8AnI25Y.avif",
+    "src": "src/assets/generated/catalogo/laranja-pimenta.avif"
+  },
+  "src/assets/generated/catalogo/laranja-pimenta.webp": {
+    "file": "assets/laranja-pimenta-0660RftU.webp",
+    "src": "src/assets/generated/catalogo/laranja-pimenta.webp"
+  },
+  "src/assets/generated/catalogo/mil-flores.avif": {
+    "file": "assets/mil-flores-Bzmz7t2Y.avif",
+    "src": "src/assets/generated/catalogo/mil-flores.avif"
+  },
+  "src/assets/generated/catalogo/mil-flores.webp": {
+    "file": "assets/mil-flores-VWL7Mi58.webp",
+    "src": "src/assets/generated/catalogo/mil-flores.webp"
+  },
+  "src/assets/generated/catalogo/mini-incensario-caldeirao-dourado.avif": {
+    "file": "assets/mini-incensario-caldeirao-dourado-B1_0cLtL.avif",
+    "src": "src/assets/generated/catalogo/mini-incensario-caldeirao-dourado.avif"
+  },
+  "src/assets/generated/catalogo/mini-incensario-caldeirao-dourado.webp": {
+    "file": "assets/mini-incensario-caldeirao-dourado-YHeGHmy1.webp",
+    "src": "src/assets/generated/catalogo/mini-incensario-caldeirao-dourado.webp"
+  },
+  "src/assets/generated/catalogo/noite-mistica.avif": {
+    "file": "assets/noite-mistica-BBVzi9EB.avif",
+    "src": "src/assets/generated/catalogo/noite-mistica.avif"
+  },
+  "src/assets/generated/catalogo/noite-mistica.webp": {
+    "file": "assets/noite-mistica-EJx-wYUG.webp",
+    "src": "src/assets/generated/catalogo/noite-mistica.webp"
+  },
+  "src/assets/generated/catalogo/palo-santo-macerado.avif": {
+    "file": "assets/palo-santo-macerado-BzaZTVTP.avif",
+    "src": "src/assets/generated/catalogo/palo-santo-macerado.avif"
+  },
+  "src/assets/generated/catalogo/palo-santo-macerado.webp": {
+    "file": "assets/palo-santo-macerado-D2Fh74LW.webp",
+    "src": "src/assets/generated/catalogo/palo-santo-macerado.webp"
+  },
+  "src/assets/generated/catalogo/palo-santo-natural.avif": {
+    "file": "assets/palo-santo-natural-B_hwE7Rt.avif",
+    "src": "src/assets/generated/catalogo/palo-santo-natural.avif"
+  },
+  "src/assets/generated/catalogo/palo-santo-natural.webp": {
+    "file": "assets/palo-santo-natural-B_BAOTVp.webp",
+    "src": "src/assets/generated/catalogo/palo-santo-natural.webp"
+  },
+  "src/assets/generated/catalogo/palo-santo.avif": {
+    "file": "assets/palo-santo-DFz-2lqo.avif",
+    "src": "src/assets/generated/catalogo/palo-santo.avif"
+  },
+  "src/assets/generated/catalogo/palo-santo.webp": {
+    "file": "assets/palo-santo-BBO44nEC.webp",
+    "src": "src/assets/generated/catalogo/palo-santo.webp"
+  },
+  "src/assets/generated/catalogo/patchouli-e-ylang-ylang.avif": {
+    "file": "assets/patchouli-e-ylang-ylang-C5CoCkNE.avif",
+    "src": "src/assets/generated/catalogo/patchouli-e-ylang-ylang.avif"
+  },
+  "src/assets/generated/catalogo/patchouli-e-ylang-ylang.webp": {
+    "file": "assets/patchouli-e-ylang-ylang-Kch6usxE.webp",
+    "src": "src/assets/generated/catalogo/patchouli-e-ylang-ylang.webp"
+  },
+  "src/assets/generated/catalogo/pera-e-fresia.avif": {
+    "file": "assets/pera-e-fresia-CcvXTJFH.avif",
+    "src": "src/assets/generated/catalogo/pera-e-fresia.avif"
+  },
+  "src/assets/generated/catalogo/pera-e-fresia.webp": {
+    "file": "assets/pera-e-fresia-Bw9vQXI-.webp",
+    "src": "src/assets/generated/catalogo/pera-e-fresia.webp"
+  },
+  "src/assets/generated/catalogo/prato-borboleta-laranja.avif": {
+    "file": "assets/prato-borboleta-laranja-BoE-R5Ts.avif",
+    "src": "src/assets/generated/catalogo/prato-borboleta-laranja.avif"
+  },
+  "src/assets/generated/catalogo/prato-borboleta-laranja.webp": {
+    "file": "assets/prato-borboleta-laranja-BQGnTp3t.webp",
+    "src": "src/assets/generated/catalogo/prato-borboleta-laranja.webp"
+  },
+  "src/assets/generated/catalogo/prato-buda.avif": {
+    "file": "assets/prato-buda-D_07fxT-.avif",
+    "src": "src/assets/generated/catalogo/prato-buda.avif"
+  },
+  "src/assets/generated/catalogo/prato-buda.webp": {
+    "file": "assets/prato-buda-BGzYH5nL.webp",
+    "src": "src/assets/generated/catalogo/prato-buda.webp"
+  },
+  "src/assets/generated/catalogo/prato-floral-preto-dourado.avif": {
+    "file": "assets/prato-floral-preto-dourado-LPKhX1Q9.avif",
+    "src": "src/assets/generated/catalogo/prato-floral-preto-dourado.avif"
+  },
+  "src/assets/generated/catalogo/prato-floral-preto-dourado.webp": {
+    "file": "assets/prato-floral-preto-dourado-BZyKJfxX.webp",
+    "src": "src/assets/generated/catalogo/prato-floral-preto-dourado.webp"
+  },
+  "src/assets/generated/catalogo/prato-gato.avif": {
+    "file": "assets/prato-gato-C6FX2ACn.avif",
+    "src": "src/assets/generated/catalogo/prato-gato.avif"
+  },
+  "src/assets/generated/catalogo/prato-gato.webp": {
+    "file": "assets/prato-gato-Db9jY_VR.webp",
+    "src": "src/assets/generated/catalogo/prato-gato.webp"
+  },
+  "src/assets/generated/catalogo/prato-kali.avif": {
+    "file": "assets/prato-kali-DZSx1tDw.avif",
+    "src": "src/assets/generated/catalogo/prato-kali.avif"
+  },
+  "src/assets/generated/catalogo/prato-kali.webp": {
+    "file": "assets/prato-kali-w0yNDwVw.webp",
+    "src": "src/assets/generated/catalogo/prato-kali.webp"
+  },
+  "src/assets/generated/catalogo/prato-lotus-vinho.avif": {
+    "file": "assets/prato-lotus-vinho-CgpUvmjO.avif",
+    "src": "src/assets/generated/catalogo/prato-lotus-vinho.avif"
+  },
+  "src/assets/generated/catalogo/prato-lotus-vinho.webp": {
+    "file": "assets/prato-lotus-vinho-BnuyqY00.webp",
+    "src": "src/assets/generated/catalogo/prato-lotus-vinho.webp"
+  },
+  "src/assets/generated/catalogo/prato-mandala-azul-dourado.avif": {
+    "file": "assets/prato-mandala-azul-dourado-C2wdialZ.avif",
+    "src": "src/assets/generated/catalogo/prato-mandala-azul-dourado.avif"
+  },
+  "src/assets/generated/catalogo/prato-mandala-azul-dourado.webp": {
+    "file": "assets/prato-mandala-azul-dourado-D1LSc3hs.webp",
+    "src": "src/assets/generated/catalogo/prato-mandala-azul-dourado.webp"
+  },
+  "src/assets/generated/catalogo/prato-mandala-branco-azul.avif": {
+    "file": "assets/prato-mandala-branco-azul-LcMkzF-T.avif",
+    "src": "src/assets/generated/catalogo/prato-mandala-branco-azul.avif"
+  },
+  "src/assets/generated/catalogo/prato-mandala-branco-azul.webp": {
+    "file": "assets/prato-mandala-branco-azul-C6tO8sTC.webp",
+    "src": "src/assets/generated/catalogo/prato-mandala-branco-azul.webp"
+  },
+  "src/assets/generated/catalogo/prato-mandala-dourada.avif": {
+    "file": "assets/prato-mandala-dourada-C80zGNsY.avif",
+    "src": "src/assets/generated/catalogo/prato-mandala-dourada.avif"
+  },
+  "src/assets/generated/catalogo/prato-mandala-dourada.webp": {
+    "file": "assets/prato-mandala-dourada-Bb3NgsY2.webp",
+    "src": "src/assets/generated/catalogo/prato-mandala-dourada.webp"
+  },
+  "src/assets/generated/catalogo/prato-mandala-preto-dourado.avif": {
+    "file": "assets/prato-mandala-preto-dourado-BhtKqGNC.avif",
+    "src": "src/assets/generated/catalogo/prato-mandala-preto-dourado.avif"
+  },
+  "src/assets/generated/catalogo/prato-mandala-preto-dourado.webp": {
+    "file": "assets/prato-mandala-preto-dourado-ClyfTpdm.webp",
+    "src": "src/assets/generated/catalogo/prato-mandala-preto-dourado.webp"
+  },
+  "src/assets/generated/catalogo/prato-yin-yang.avif": {
+    "file": "assets/prato-yin-yang-Cs8wh1qH.avif",
+    "src": "src/assets/generated/catalogo/prato-yin-yang.avif"
+  },
+  "src/assets/generated/catalogo/prato-yin-yang.webp": {
+    "file": "assets/prato-yin-yang-CDIYktLm.webp",
+    "src": "src/assets/generated/catalogo/prato-yin-yang.webp"
+  },
+  "src/assets/generated/catalogo/rosas-e-sandalo.avif": {
+    "file": "assets/rosas-e-sandalo-D3WcAYhY.avif",
+    "src": "src/assets/generated/catalogo/rosas-e-sandalo.avif"
+  },
+  "src/assets/generated/catalogo/rosas-e-sandalo.webp": {
+    "file": "assets/rosas-e-sandalo-CmQmpFSJ.webp",
+    "src": "src/assets/generated/catalogo/rosas-e-sandalo.webp"
+  },
+  "src/assets/generated/catalogo/rosas.avif": {
+    "file": "assets/rosas-DgeFFleX.avif",
+    "src": "src/assets/generated/catalogo/rosas.avif"
+  },
+  "src/assets/generated/catalogo/rosas.webp": {
+    "file": "assets/rosas-B3SZlyRG.webp",
+    "src": "src/assets/generated/catalogo/rosas.webp"
+  },
+  "src/assets/generated/catalogo/salvia-e-roma.avif": {
+    "file": "assets/salvia-e-roma-D7cj9dk3.avif",
+    "src": "src/assets/generated/catalogo/salvia-e-roma.avif"
+  },
+  "src/assets/generated/catalogo/salvia-e-roma.webp": {
+    "file": "assets/salvia-e-roma-CsNpAbY6.webp",
+    "src": "src/assets/generated/catalogo/salvia-e-roma.webp"
+  },
+  "src/assets/generated/catalogo/sandalo-para-acalmar.avif": {
+    "file": "assets/sandalo-para-acalmar-Dyaii7Hb.avif",
+    "src": "src/assets/generated/catalogo/sandalo-para-acalmar.avif"
+  },
+  "src/assets/generated/catalogo/sandalo-para-acalmar.webp": {
+    "file": "assets/sandalo-para-acalmar-DdFymcxH.webp",
+    "src": "src/assets/generated/catalogo/sandalo-para-acalmar.webp"
+  },
+  "src/assets/generated/catalogo/sandalo.avif": {
+    "file": "assets/sandalo-DePiJ4Xd.avif",
+    "src": "src/assets/generated/catalogo/sandalo.avif"
+  },
+  "src/assets/generated/catalogo/sandalo.webp": {
+    "file": "assets/sandalo-BpO7vOIf.webp",
+    "src": "src/assets/generated/catalogo/sandalo.webp"
+  },
+  "src/assets/generated/catalogo/sete-ervas.avif": {
+    "file": "assets/sete-ervas-C-ZY9FyG.avif",
+    "src": "src/assets/generated/catalogo/sete-ervas.avif"
+  },
+  "src/assets/generated/catalogo/sete-ervas.webp": {
+    "file": "assets/sete-ervas-Du6XgOtq.webp",
+    "src": "src/assets/generated/catalogo/sete-ervas.webp"
+  },
+  "src/assets/generated/catalogo/tarot-de-marselha.avif": {
+    "file": "assets/tarot-de-marselha-BBgPe25m.avif",
+    "src": "src/assets/generated/catalogo/tarot-de-marselha.avif"
+  },
+  "src/assets/generated/catalogo/tarot-de-marselha.webp": {
+    "file": "assets/tarot-de-marselha-Dds7LoPA.webp",
+    "src": "src/assets/generated/catalogo/tarot-de-marselha.webp"
+  },
+  "src/assets/generated/catalogo/tarot-maria-padilha.avif": {
+    "file": "assets/tarot-maria-padilha-BVFMqcSj.avif",
+    "src": "src/assets/generated/catalogo/tarot-maria-padilha.avif"
+  },
+  "src/assets/generated/catalogo/tarot-maria-padilha.webp": {
+    "file": "assets/tarot-maria-padilha-Ojw4ZmBO.webp",
+    "src": "src/assets/generated/catalogo/tarot-maria-padilha.webp"
+  },
+  "src/assets/generated/catalogo/turmalina-negra.avif": {
+    "file": "assets/turmalina-negra-go2v1pbS.avif",
+    "src": "src/assets/generated/catalogo/turmalina-negra.avif"
+  },
+  "src/assets/generated/catalogo/turmalina-negra.webp": {
+    "file": "assets/turmalina-negra-DP7jC9eP.webp",
+    "src": "src/assets/generated/catalogo/turmalina-negra.webp"
+  },
+  "src/assets/generated/tarot/dom/00-o-louco.webp": {
+    "file": "assets/00-o-louco-DcAlUCJE.webp",
+    "src": "src/assets/generated/tarot/dom/00-o-louco.webp"
+  },
+  "src/assets/generated/tarot/dom/01-o-mago.webp": {
+    "file": "assets/01-o-mago-6KWiKbqY.webp",
+    "src": "src/assets/generated/tarot/dom/01-o-mago.webp"
+  },
+  "src/assets/generated/tarot/dom/02-a-sacerdotisa.webp": {
+    "file": "assets/02-a-sacerdotisa-Dp-m3u29.webp",
+    "src": "src/assets/generated/tarot/dom/02-a-sacerdotisa.webp"
+  },
+  "src/assets/generated/tarot/dom/03-a-imperatriz.webp": {
+    "file": "assets/03-a-imperatriz-BIVVBfYD.webp",
+    "src": "src/assets/generated/tarot/dom/03-a-imperatriz.webp"
+  },
+  "src/assets/generated/tarot/dom/04-o-imperador.webp": {
+    "file": "assets/04-o-imperador-8pHIVhM_.webp",
+    "src": "src/assets/generated/tarot/dom/04-o-imperador.webp"
+  },
+  "src/assets/generated/tarot/dom/05-o-hierofante.webp": {
+    "file": "assets/05-o-hierofante-BpQseWZ-.webp",
+    "src": "src/assets/generated/tarot/dom/05-o-hierofante.webp"
+  },
+  "src/assets/generated/tarot/dom/06-os-enamorados.webp": {
+    "file": "assets/06-os-enamorados-CgPNVMX6.webp",
+    "src": "src/assets/generated/tarot/dom/06-os-enamorados.webp"
+  },
+  "src/assets/generated/tarot/dom/07-o-carro.webp": {
+    "file": "assets/07-o-carro-DB1PwxyS.webp",
+    "src": "src/assets/generated/tarot/dom/07-o-carro.webp"
+  },
+  "src/assets/generated/tarot/dom/08-a-forca.webp": {
+    "file": "assets/08-a-forca-Yh2zMssh.webp",
+    "src": "src/assets/generated/tarot/dom/08-a-forca.webp"
+  },
+  "src/assets/generated/tarot/dom/09-o-eremita.webp": {
+    "file": "assets/09-o-eremita-DZrp04-_.webp",
+    "src": "src/assets/generated/tarot/dom/09-o-eremita.webp"
+  },
+  "src/assets/generated/tarot/dom/10-a-roda-da-fortuna.webp": {
+    "file": "assets/10-a-roda-da-fortuna-oSfdAr0x.webp",
+    "src": "src/assets/generated/tarot/dom/10-a-roda-da-fortuna.webp"
+  },
+  "src/assets/generated/tarot/dom/11-a-justica.webp": {
+    "file": "assets/11-a-justica-MsiIoH2T.webp",
+    "src": "src/assets/generated/tarot/dom/11-a-justica.webp"
+  },
+  "src/assets/generated/tarot/dom/12-o-enforcado.webp": {
+    "file": "assets/12-o-enforcado-Dt73mKbI.webp",
+    "src": "src/assets/generated/tarot/dom/12-o-enforcado.webp"
+  },
+  "src/assets/generated/tarot/dom/13-a-morte.webp": {
+    "file": "assets/13-a-morte-Cfuhh1I2.webp",
+    "src": "src/assets/generated/tarot/dom/13-a-morte.webp"
+  },
+  "src/assets/generated/tarot/dom/14-a-temperanca.webp": {
+    "file": "assets/14-a-temperanca-BkhG5oKb.webp",
+    "src": "src/assets/generated/tarot/dom/14-a-temperanca.webp"
+  },
+  "src/assets/generated/tarot/dom/15-o-diabo.webp": {
+    "file": "assets/15-o-diabo-DmqIUP0A.webp",
+    "src": "src/assets/generated/tarot/dom/15-o-diabo.webp"
+  },
+  "src/assets/generated/tarot/dom/16-a-torre.webp": {
+    "file": "assets/16-a-torre-CjKKfQwP.webp",
+    "src": "src/assets/generated/tarot/dom/16-a-torre.webp"
+  },
+  "src/assets/generated/tarot/dom/17-a-estrela.webp": {
+    "file": "assets/17-a-estrela-qoo4l1lr.webp",
+    "src": "src/assets/generated/tarot/dom/17-a-estrela.webp"
+  },
+  "src/assets/generated/tarot/dom/18-a-lua.webp": {
+    "file": "assets/18-a-lua-LUW7oE7L.webp",
+    "src": "src/assets/generated/tarot/dom/18-a-lua.webp"
+  },
+  "src/assets/generated/tarot/dom/19-o-sol.webp": {
+    "file": "assets/19-o-sol-DZLYMsSR.webp",
+    "src": "src/assets/generated/tarot/dom/19-o-sol.webp"
+  },
+  "src/assets/generated/tarot/dom/20-o-julgamento.webp": {
+    "file": "assets/20-o-julgamento-BTTuSzps.webp",
+    "src": "src/assets/generated/tarot/dom/20-o-julgamento.webp"
+  },
+  "src/assets/generated/tarot/dom/21-o-mundo.webp": {
+    "file": "assets/21-o-mundo-DFQKSbic.webp",
+    "src": "src/assets/generated/tarot/dom/21-o-mundo.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-01-as.webp": {
+    "file": "assets/copas-01-as-DCvM0Atf.webp",
+    "src": "src/assets/generated/tarot/dom/copas-01-as.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-02-dois.webp": {
+    "file": "assets/copas-02-dois-BYbm0bHe.webp",
+    "src": "src/assets/generated/tarot/dom/copas-02-dois.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-03-tres.webp": {
+    "file": "assets/copas-03-tres-DOp1-Jaz.webp",
+    "src": "src/assets/generated/tarot/dom/copas-03-tres.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-04-quatro.webp": {
+    "file": "assets/copas-04-quatro-DAuyEjD0.webp",
+    "src": "src/assets/generated/tarot/dom/copas-04-quatro.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-05-cinco.webp": {
+    "file": "assets/copas-05-cinco-BPPy6Fqa.webp",
+    "src": "src/assets/generated/tarot/dom/copas-05-cinco.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-06-seis.webp": {
+    "file": "assets/copas-06-seis-5SvGb87r.webp",
+    "src": "src/assets/generated/tarot/dom/copas-06-seis.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-07-sete.webp": {
+    "file": "assets/copas-07-sete-CHntLLwq.webp",
+    "src": "src/assets/generated/tarot/dom/copas-07-sete.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-08-oito.webp": {
+    "file": "assets/copas-08-oito-mDbtcvTt.webp",
+    "src": "src/assets/generated/tarot/dom/copas-08-oito.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-09-nove.webp": {
+    "file": "assets/copas-09-nove-BoWPm3FB.webp",
+    "src": "src/assets/generated/tarot/dom/copas-09-nove.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-10-dez.webp": {
+    "file": "assets/copas-10-dez-CNbLOc06.webp",
+    "src": "src/assets/generated/tarot/dom/copas-10-dez.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-11-valete.webp": {
+    "file": "assets/copas-11-valete-BrmJ5b9w.webp",
+    "src": "src/assets/generated/tarot/dom/copas-11-valete.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-12-cavaleiro.webp": {
+    "file": "assets/copas-12-cavaleiro-Z-oqg2mk.webp",
+    "src": "src/assets/generated/tarot/dom/copas-12-cavaleiro.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-13-rainha.webp": {
+    "file": "assets/copas-13-rainha-288n8Nxi.webp",
+    "src": "src/assets/generated/tarot/dom/copas-13-rainha.webp"
+  },
+  "src/assets/generated/tarot/dom/copas-14-rei.webp": {
+    "file": "assets/copas-14-rei-Cr_pGo9z.webp",
+    "src": "src/assets/generated/tarot/dom/copas-14-rei.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-01-as.webp": {
+    "file": "assets/espadas-01-as-dMPvMLEv.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-01-as.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-02-dois.webp": {
+    "file": "assets/espadas-02-dois-DL9eeRuy.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-02-dois.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-03-tres.webp": {
+    "file": "assets/espadas-03-tres-D9U69TaT.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-03-tres.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-04-quatro.webp": {
+    "file": "assets/espadas-04-quatro-KlDO-ODK.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-04-quatro.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-05-cinco.webp": {
+    "file": "assets/espadas-05-cinco-BZBM_VaI.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-05-cinco.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-06-seis.webp": {
+    "file": "assets/espadas-06-seis-IzNuqARs.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-06-seis.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-07-sete.webp": {
+    "file": "assets/espadas-07-sete-E8utQYVw.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-07-sete.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-08-oito.webp": {
+    "file": "assets/espadas-08-oito-BKm_vIh8.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-08-oito.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-09-nove.webp": {
+    "file": "assets/espadas-09-nove-z35Wy2qw.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-09-nove.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-10-dez.webp": {
+    "file": "assets/espadas-10-dez-CeTwcdo_.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-10-dez.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-11-valete.webp": {
+    "file": "assets/espadas-11-valete-Cf3Ik0C3.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-11-valete.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-12-cavaleiro.webp": {
+    "file": "assets/espadas-12-cavaleiro-cdYGmLvx.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-12-cavaleiro.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-13-rainha.webp": {
+    "file": "assets/espadas-13-rainha-BrRb_7lh.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-13-rainha.webp"
+  },
+  "src/assets/generated/tarot/dom/espadas-14-rei.webp": {
+    "file": "assets/espadas-14-rei-Cl6mc6Ug.webp",
+    "src": "src/assets/generated/tarot/dom/espadas-14-rei.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-01-as.webp": {
+    "file": "assets/ouros-01-as-CdTHz54K.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-01-as.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-02-dois.webp": {
+    "file": "assets/ouros-02-dois-D2_W1BqE.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-02-dois.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-03-tres.webp": {
+    "file": "assets/ouros-03-tres-Cp6bhB5T.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-03-tres.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-04-quatro.webp": {
+    "file": "assets/ouros-04-quatro-CjhbQ-7_.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-04-quatro.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-05-cinco.webp": {
+    "file": "assets/ouros-05-cinco-DbMp0TGr.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-05-cinco.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-06-seis.webp": {
+    "file": "assets/ouros-06-seis-B2aK4SPL.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-06-seis.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-07-sete.webp": {
+    "file": "assets/ouros-07-sete-XBAGTYb5.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-07-sete.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-08-oito.webp": {
+    "file": "assets/ouros-08-oito-BQsw7YJw.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-08-oito.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-09-nove.webp": {
+    "file": "assets/ouros-09-nove-DTqem2T-.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-09-nove.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-10-dez.webp": {
+    "file": "assets/ouros-10-dez-2GDOCRIc.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-10-dez.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-11-valete.webp": {
+    "file": "assets/ouros-11-valete-CwRbOolD.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-11-valete.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-12-cavaleiro.webp": {
+    "file": "assets/ouros-12-cavaleiro-COtnTxWR.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-12-cavaleiro.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-13-rainha.webp": {
+    "file": "assets/ouros-13-rainha-Inw-uOH1.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-13-rainha.webp"
+  },
+  "src/assets/generated/tarot/dom/ouros-14-rei.webp": {
+    "file": "assets/ouros-14-rei-CslY_l0p.webp",
+    "src": "src/assets/generated/tarot/dom/ouros-14-rei.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-01-as.webp": {
+    "file": "assets/paus-01-as-Dd4TbzXT.webp",
+    "src": "src/assets/generated/tarot/dom/paus-01-as.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-02-dois.webp": {
+    "file": "assets/paus-02-dois-C2qRwtRx.webp",
+    "src": "src/assets/generated/tarot/dom/paus-02-dois.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-03-tres.webp": {
+    "file": "assets/paus-03-tres-BbXruQGh.webp",
+    "src": "src/assets/generated/tarot/dom/paus-03-tres.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-04-quatro.webp": {
+    "file": "assets/paus-04-quatro-Bg4sTRcM.webp",
+    "src": "src/assets/generated/tarot/dom/paus-04-quatro.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-05-cinco.webp": {
+    "file": "assets/paus-05-cinco-xY1g9sHm.webp",
+    "src": "src/assets/generated/tarot/dom/paus-05-cinco.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-06-seis.webp": {
+    "file": "assets/paus-06-seis-DyPLXw-l.webp",
+    "src": "src/assets/generated/tarot/dom/paus-06-seis.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-07-sete.webp": {
+    "file": "assets/paus-07-sete-CqTBNfp-.webp",
+    "src": "src/assets/generated/tarot/dom/paus-07-sete.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-08-oito.webp": {
+    "file": "assets/paus-08-oito-DY1kXeRp.webp",
+    "src": "src/assets/generated/tarot/dom/paus-08-oito.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-09-nove.webp": {
+    "file": "assets/paus-09-nove-Dx8mMVR6.webp",
+    "src": "src/assets/generated/tarot/dom/paus-09-nove.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-10-dez.webp": {
+    "file": "assets/paus-10-dez-CzaoYQam.webp",
+    "src": "src/assets/generated/tarot/dom/paus-10-dez.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-11-valete.webp": {
+    "file": "assets/paus-11-valete-F0xuYEuj.webp",
+    "src": "src/assets/generated/tarot/dom/paus-11-valete.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-12-cavaleiro.webp": {
+    "file": "assets/paus-12-cavaleiro-Dwz6d1Hq.webp",
+    "src": "src/assets/generated/tarot/dom/paus-12-cavaleiro.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-13-rainha.webp": {
+    "file": "assets/paus-13-rainha-DH8evhd1.webp",
+    "src": "src/assets/generated/tarot/dom/paus-13-rainha.webp"
+  },
+  "src/assets/generated/tarot/dom/paus-14-rei.webp": {
+    "file": "assets/paus-14-rei-6NB5Xe7S.webp",
+    "src": "src/assets/generated/tarot/dom/paus-14-rei.webp"
+  },
+  "src/assets/generated/tarot/verso-alto.webp": {
+    "file": "assets/verso-alto-xtXw0F6o.webp",
+    "src": "src/assets/generated/tarot/verso-alto.webp"
+  },
+  "src/assets/generated/tarot/verso-dom.webp": {
+    "file": "assets/verso-dom-GEhn5aUC.webp",
+    "src": "src/assets/generated/tarot/verso-dom.webp"
+  },
+  "src/assets/generated/tarot/verso-moderado.webp": {
+    "file": "assets/verso-moderado-D1EWext8.webp",
+    "src": "src/assets/generated/tarot/verso-moderado.webp"
+  },
+  "src/assets/generated/tarot/verso.svg": {
+    "file": "assets/verso-B6AgociH.svg",
+    "src": "src/assets/generated/tarot/verso.svg"
+  },
+  "src/assets/hero/hero-1024.webp": {
+    "file": "assets/hero-1024-D9XE67RA.webp",
+    "src": "src/assets/hero/hero-1024.webp"
+  },
+  "src/assets/hero/hero-1600.webp": {
+    "file": "assets/hero-1600-5gVv315V.webp",
+    "src": "src/assets/hero/hero-1600.webp"
+  },
+  "src/assets/hero/hero-portrait-390.webp": {
+    "file": "assets/hero-portrait-390-DzfselLH.webp",
+    "src": "src/assets/hero/hero-portrait-390.webp"
+  },
+  "src/assets/hero/hero-portrait-780.webp": {
+    "file": "assets/hero-portrait-780-BYwcWTTe.webp",
+    "src": "src/assets/hero/hero-portrait-780.webp"
+  },
+  "src/sections/Cristais/createCrystalScene.ts": {
+    "file": "assets/createCrystalScene-EJihZTd0.js",
+    "name": "createCrystalScene",
+    "src": "src/sections/Cristais/createCrystalScene.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_runScene-B1R1uh5A.js",
+      "index.html"
+    ]
+  },
+  "src/three/hero/createHeroScene.ts": {
+    "file": "assets/createHeroScene-B0zIVCHe.js",
+    "name": "createHeroScene",
+    "src": "src/three/hero/createHeroScene.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_runScene-B1R1uh5A.js"
+    ]
+  },
+  "_worker_assets/audioBuffers.worker-CBUAf5TS.js": {
+    "src": "src/app/audioBuffers.worker.ts",
+    "file": "assets/audioBuffers.worker-CBUAf5TS.js",
+    "isWorkerEntry": true,
+    "name": "audioBuffers.worker",
+    "isDynamicEntry": false,
+    "isWorker": true
+  }
+}
