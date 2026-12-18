@@ -39,7 +39,7 @@ export const COLECAO_ARTESANAIS = 'Incensos Naturais Artesanais';
 export const COLECAO_PALO_SANTO = 'Palo Santo';
 export const COLECAO_INCENSARIOS = 'Incensários e Castiçais';
 export const COLECAO_TAROTS = 'Tarots e Baralhos';
-export const COLECAO_CRISTAIS = 'Cristais e Esculturas';
+export const COLECAO_CRISTAIS = 'Cristais';
 
 const COLECOES_DE_INCENSO: readonly string[] = [COLECAO_LUA_ARCANA, COLECAO_ARTESANAIS];
 const ORDEM_COLECOES: readonly string[] = [

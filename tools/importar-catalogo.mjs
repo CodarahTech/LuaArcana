@@ -6,8 +6,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.resolve(root, '../.maestri/entregas/catalogo');
 const target = path.join(root, 'tools/inputs/catalogo');
 const products = JSON.parse(await readFile(path.join(source, 'catalogo.json'), 'utf8'));
-if (!Array.isArray(products) || products.length !== 43) {
-  throw new Error('O catálogo precisa conter 43 produtos.');
+if (!Array.isArray(products) || products.length !== 46) {
+  throw new Error('O catálogo precisa conter 46 produtos.');
 }
 const names = new Set(['catalogo.json']);
 for (const product of products) {

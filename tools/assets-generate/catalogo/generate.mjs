@@ -30,16 +30,16 @@ const colors = {
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 const INCENSOS = {
-  'Incensos Lua Arcana': { total: 10, preco: 'R$ 15,00', centavos: 1500, status: 'referência CAT-T2' },
+  'Incensos Lua Arcana': { total: 10, preco: 'R$ 18,00', centavos: 1800, status: 'referência CAT-T2' },
   'Incensos Naturais Artesanais': { total: 8, preco: 'R$ 18,00', centavos: 1800, status: 'a confirmar' },
 };
 const NOVAS_COLECOES = {
   'Palo Santo': { total: 2, categorias: ['purificacao'] },
-  'Incensários e Castiçais': { total: 12, categorias: ['incensario', 'castical'] },
+  'Incensários e Castiçais': { total: 16, categorias: ['incensario', 'castical'] },
   'Tarots e Baralhos': { total: 8, categorias: ['baralho'] },
-  'Cristais e Esculturas': { total: 3, categorias: ['cristal', 'decoracao'] },
+  Cristais: { total: 2, categorias: ['cristal'] },
 };
-const TOTAL = 43;
+const TOTAL = 46;
 const SOB_CONSULTA = 'Sob consulta';
 // Notas internas do catálogo: ficam no JSON de entrada e não vão para o site.
 const INTERNOS = ['origemTexto', 'aConfirmar'];

@@ -7,7 +7,7 @@ export const catalogo = [
     "nome": "Baunilha Black",
     "linha": "Para Acolher",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "Doce, marcante e envolvente, traz uma versão mais intensa e sofisticada da baunilha. Seu perfume convida ao aconchego, ao bem-estar e aos pequenos prazeres da vida. Ideal para noites tranquilas, momentos de autocuidado e ambientes acolhedores.",
     "cores": {
       "vareta": [
@@ -23,8 +23,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baunilha%20Black%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baunilha%20Black%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "baunilha-black.avif",
       "webp": "baunilha-black.webp"
@@ -39,7 +39,7 @@ export const catalogo = [
     "nome": "Patchouli & Ylang Ylang",
     "linha": "Para Despertar",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "Uma combinação intensa, exótica e envolvente. O fundo terroso do patchouli encontra as notas florais do ylang ylang, formando um perfume associado à sensualidade, ao magnetismo e à conexão consigo mesmo. Ideal para rituais de amor-próprio e momentos especiais.",
     "cores": {
       "vareta": [
@@ -55,8 +55,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Patchouli%20%26%20Ylang%20Ylang%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Patchouli%20%26%20Ylang%20Ylang%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "patchouli-e-ylang-ylang.avif",
       "webp": "patchouli-e-ylang-ylang.webp"
@@ -71,7 +71,7 @@ export const catalogo = [
     "nome": "Laranja & Cravo",
     "linha": "Para Prosperar",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "A alegria cítrica da laranja encontra o toque quente e especiado do cravo, criando um aroma vibrante e estimulante. Tradicionalmente associado à prosperidade, abundância e vitalidade, é uma ótima escolha para acompanhar intenções de crescimento, confiança e realização.",
     "cores": {
       "vareta": [
@@ -88,8 +88,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Laranja%20%26%20Cravo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Laranja%20%26%20Cravo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "laranja-e-cravo.avif",
       "webp": "laranja-e-cravo.webp"
@@ -381,7 +381,7 @@ export const catalogo = [
     "nome": "Figo & Magnólia",
     "linha": "Para o Conforto",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "Sofisticado, levemente adocicado e envolvente, une a sensação aveludada do figo à delicadeza floral da magnólia. Ideal para criar um ambiente acolhedor, harmonioso e elegante, perfeito para desacelerar e aproveitar o conforto do seu lar.",
     "cores": {
       "vareta": [
@@ -398,8 +398,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Figo%20%26%20Magn%C3%B3lia%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Figo%20%26%20Magn%C3%B3lia%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "figo-e-magnolia.avif",
       "webp": "figo-e-magnolia.webp"
@@ -414,7 +414,7 @@ export const catalogo = [
     "nome": "Chá Verde & Jasmim",
     "linha": "Para Respirar",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "Fresco, floral e delicado, combina a leveza do chá verde com a suavidade do jasmim. Ideal para momentos de tranquilidade, clareza mental e renovação das energias, criando uma atmosfera de paz e equilíbrio.",
     "cores": {
       "vareta": [
@@ -431,8 +431,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Ch%C3%A1%20Verde%20%26%20Jasmim%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Ch%C3%A1%20Verde%20%26%20Jasmim%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "cha-verde-e-jasmim.avif",
       "webp": "cha-verde-e-jasmim.webp"
@@ -447,7 +447,7 @@ export const catalogo = [
     "nome": "Sete Ervas",
     "linha": "Para Limpar",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "Com aroma herbal intenso e tradicional, é inspirado nas práticas de limpeza e proteção energética. Ideal para rituais de defumação, renovação do ambiente e momentos em que você deseja deixar para trás as energias pesadas e abrir espaço para o novo.",
     "cores": {
       "vareta": [
@@ -465,8 +465,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Sete%20Ervas%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Sete%20Ervas%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "sete-ervas.avif",
       "webp": "sete-ervas.webp"
@@ -481,7 +481,7 @@ export const catalogo = [
     "nome": "Sândalo",
     "linha": "Para Acalmar",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "Amadeirado, suave e delicadamente envolvente, o sândalo é tradicionalmente associado à serenidade e à espiritualidade. Seu aroma é perfeito para meditação, oração, concentração e momentos em que você deseja desacelerar e se reconectar com sua paz interior.",
     "cores": {
       "vareta": [
@@ -498,8 +498,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A2ndalo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A2ndalo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "sandalo-para-acalmar.avif",
       "webp": "sandalo-para-acalmar.webp"
@@ -514,7 +514,7 @@ export const catalogo = [
     "nome": "Sálvia & Romã",
     "linha": "Para Renovar",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "O frescor herbal da sálvia se encontra com o toque frutado da romã em uma combinação cheia de personalidade. Inspirado nos simbolismos de proteção, purificação e novos começos, é ideal para renovar as intenções, harmonizar o ambiente e iniciar novos ciclos.",
     "cores": {
       "vareta": [
@@ -530,8 +530,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A1lvia%20%26%20Rom%C3%A3%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A1lvia%20%26%20Rom%C3%A3%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "salvia-e-roma.avif",
       "webp": "salvia-e-roma.webp"
@@ -546,7 +546,7 @@ export const catalogo = [
     "nome": "Rosas & Sândalo",
     "linha": "Para Amar",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "A delicadeza das rosas encontra o toque acolhedor e amadeirado do sândalo. Um perfume floral suave e romântico, associado ao amor-próprio, à ternura e à harmonia afetiva. Ideal para rituais de amor, autocuidado e conexão com o coração.",
     "cores": {
       "vareta": [
@@ -562,8 +562,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Rosas%20%26%20S%C3%A2ndalo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Rosas%20%26%20S%C3%A2ndalo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "rosas-e-sandalo.avif",
       "webp": "rosas-e-sandalo.webp"
@@ -578,7 +578,7 @@ export const catalogo = [
     "nome": "Pera & Frésia",
     "linha": "Para Florescer",
     "categoria": "incenso",
-    "preco": "R$ 15,00",
+    "preco": "R$ 18,00",
     "descricao": "Um encontro delicado entre a doçura frutada da pera e o perfume floral da frésia. Traz uma sensação de alegria, leveza e renovação, perfeito para acompanhar novos ciclos, despertar a criatividade e celebrar seu próprio florescimento.",
     "cores": {
       "vareta": [
@@ -595,8 +595,8 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
-    "precoCentavos": 1500,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Pera%20%26%20Fr%C3%A9sia%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2015%2C00.",
+    "precoCentavos": 1800,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Pera%20%26%20Fr%C3%A9sia%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
       "avif": "pera-e-fresia.avif",
       "webp": "pera-e-fresia.webp"
@@ -731,17 +731,21 @@ export const catalogo = [
   },
   {
     "slug": "prato-mandala-azul-dourado",
-    "nome": "Incensário Prato Mandala Azul",
+    "nome": "Incensário Pires de Vidro Mandala Azul",
     "linha": "Azul e dourado",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato redondo com mandala dourada sobre fundo azul e borda dourada. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-mandala-azul-dourado.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Mandala%20Azul%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Mandala%20Azul%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-mandala-azul-dourado.avif",
       "webp": "prato-mandala-azul-dourado.webp"
@@ -753,17 +757,21 @@ export const catalogo = [
   },
   {
     "slug": "prato-lotus-vinho",
-    "nome": "Incensário Prato Lótus",
+    "nome": "Incensário Pires de Vidro Lótus",
     "linha": "Vinho e branco",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato quadrado com flor de lótus e mandala em tom vinho sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-lotus-vinho.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20L%C3%B3tus%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20L%C3%B3tus%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-lotus-vinho.avif",
       "webp": "prato-lotus-vinho.webp"
@@ -775,17 +783,21 @@ export const catalogo = [
   },
   {
     "slug": "prato-kali",
-    "nome": "Incensário Prato Kali",
+    "nome": "Incensário Pires de Vidro Kali",
     "linha": "Vermelho e branco",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato redondo com o rosto da deusa Kali ilustrado em vermelho sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-kali.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Kali%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Kali%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-kali.avif",
       "webp": "prato-kali.webp"
@@ -797,17 +809,21 @@ export const catalogo = [
   },
   {
     "slug": "prato-floral-preto-dourado",
-    "nome": "Incensário Prato Floral",
+    "nome": "Incensário Pires de Vidro Floral",
     "linha": "Preto e dourado",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato redondo com desenho floral dourado sobre fundo preto e borda dourada. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-floral-preto-dourado.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Floral%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Floral%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-floral-preto-dourado.avif",
       "webp": "prato-floral-preto-dourado.webp"
@@ -819,17 +835,21 @@ export const catalogo = [
   },
   {
     "slug": "prato-mandala-branco-azul",
-    "nome": "Incensário Prato Mandala Branca",
+    "nome": "Incensário Pires de Vidro Mandala Branca",
     "linha": "Branco e azul",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato redondo com mandala em traço azul sobre fundo claro. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-mandala-branco-azul.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Mandala%20Branca%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Mandala%20Branca%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-mandala-branco-azul.avif",
       "webp": "prato-mandala-branco-azul.webp"
@@ -841,17 +861,21 @@ export const catalogo = [
   },
   {
     "slug": "prato-gato",
-    "nome": "Incensário Prato Gato",
+    "nome": "Incensário Pires de Vidro Gato",
     "linha": "Preto e branco",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato redondo com a ilustração de um gato sob um céu estrelado. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-gato.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Gato%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Gato%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-gato.avif",
       "webp": "prato-gato.webp"
@@ -863,17 +887,21 @@ export const catalogo = [
   },
   {
     "slug": "prato-borboleta-laranja",
-    "nome": "Incensário Prato Borboleta",
+    "nome": "Incensário Pires de Vidro Borboleta",
     "linha": "Laranja",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato redondo laranja com borboletas e flores em traço claro. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-borboleta-laranja.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Borboleta%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Borboleta%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-borboleta-laranja.avif",
       "webp": "prato-borboleta-laranja.webp"
@@ -885,20 +913,128 @@ export const catalogo = [
   },
   {
     "slug": "prato-mandala-preto-dourado",
-    "nome": "Incensário Prato Mandala Preta",
+    "nome": "Incensário Pires de Vidro Mandala Preta",
     "linha": "Preto e dourado",
     "categoria": "incensario",
     "colecao": "Incensários e Castiçais",
     "preco": "Sob consulta",
-    "descricao": "Prato redondo com mandala dourada sobre fundo preto e borda dourada. Tem suporte central para incenso de vareta.",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
     "foto": "prato-mandala-preto-dourado.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Prato%20Mandala%20Preta%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Mandala%20Preta%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
     "arquivos": {
       "avif": "prato-mandala-preto-dourado.avif",
       "webp": "prato-mandala-preto-dourado.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-yin-yang",
+    "nome": "Incensário Pires de Vidro Yin Yang",
+    "linha": "Dourado e vermelho",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
+    "foto": "prato-yin-yang.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Yin%20Yang%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-yin-yang.avif",
+      "webp": "prato-yin-yang.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-buda",
+    "nome": "Incensário Pires de Vidro Buda",
+    "linha": "Dourado e azul",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
+    "foto": "prato-buda.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Buda%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-buda.avif",
+      "webp": "prato-buda.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "prato-mandala-dourada",
+    "nome": "Incensário Pires de Vidro Mandala Dourada",
+    "linha": "Dourado e preto",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Prático, funcional e decorativo, este incensário em formato de pires de vidro conta com suporte metálico central para manter seu incenso de vareta seguro e firme, retendo todas as cinzas sem sujar o ambiente. Uma peça charmosa e fácil de limpar para acompanhar seus rituais de defumação e momentos de relaxamento.",
+    "detalhes": [
+      "Disponível em várias estampas",
+      "Também serve como castiçal para uma vela de 7 dias"
+    ],
+    "foto": "prato-mandala-dourada.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Pires%20de%20Vidro%20Mandala%20Dourada%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "prato-mandala-dourada.avif",
+      "webp": "prato-mandala-dourada.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 853
+    }
+  },
+  {
+    "slug": "escultura-dragao",
+    "nome": "Incensário Cabeça de Dragão",
+    "linha": "Disponível em várias cores",
+    "categoria": "incensario",
+    "colecao": "Incensários e Castiçais",
+    "preco": "Sob consulta",
+    "descricao": "Imponente, místico e cheio de personalidade, este incensário esculpido em formato de cabeça de dragão transforma sua defumação em um verdadeiro espetáculo visual. O incenso fica acomodado na parte interna, fazendo com que a fumaça saia suavemente pelas narinas do dragão, enquanto seu design fechado protege a brasa do vento e faz o incenso durar quase o dobro do tempo normal.",
+    "foto": "escultura-dragao.jpg",
+    "fotos_extras": [],
+    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "A fumaça sai pelas narinas, criando um efeito visual único",
+      "A estrutura fechada retém todas as cinzas, sem fazer sujeira"
+    ],
+    "precoCentavos": null,
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Incens%C3%A1rio%20Cabe%C3%A7a%20de%20Drag%C3%A3o%20%E2%80%94%20Incens%C3%A1rios%20e%20Casti%C3%A7ais.",
+    "arquivos": {
+      "avif": "escultura-dragao.avif",
+      "webp": "escultura-dragao.webp"
     },
     "dimensoes": {
       "largura": 640,
@@ -1069,7 +1205,7 @@ export const catalogo = [
     "categoria": "baralho",
     "colecao": "Tarots e Baralhos",
     "preco": "Sob consulta",
-    "descricao": "Baralho Exu com 36 cartas explicativas, ilustradas em tons de vermelho e preto.",
+    "descricao": "Um oráculo de grande força, firmeza e direcionamento, conectado à energia de abertura de caminhos, proteção e sabedoria de Exu. Com ilustrações vibrantes em tons de vermelho, fogo e ouro, além de naipes tradicionais e textos explicativos detalhados em cada lâmina, este baralho oferece respostas objetivas e esclarecedoras sobre trabalho, negócios, relacionamentos e decisões práticas do dia a dia.",
     "foto": "baralho-exu.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
@@ -1091,7 +1227,7 @@ export const catalogo = [
     "categoria": "baralho",
     "colecao": "Tarots e Baralhos",
     "preco": "Sob consulta",
-    "descricao": "Baralho Malandro Zé Pilintra com 36 cartas ilustradas e mensagens impressas nas lâminas.",
+    "descricao": "Um oráculo autêntico, direto e cheio de malandragem do bem, inspirado na sabedoria, proteção e jogo de cintura de Seu Zé Pilintra. Com ilustrações clássicas, bordas estilizadas em vermelho e branco e frases-chave impressas nas lâminas, este baralho traz respostas claras e práticas sobre trabalho, dinheiro, relacionamentos, proteção e abertura de caminhos.",
     "foto": "baralho-ze-pilintra.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
@@ -1108,17 +1244,21 @@ export const catalogo = [
   },
   {
     "slug": "crisocola",
-    "nome": "Crisocola",
-    "linha": "Pedra em esfera",
+    "nome": "Crisocola Rolada",
+    "linha": "Energia feminina e serenidade",
     "categoria": "cristal",
-    "colecao": "Cristais e Esculturas",
+    "colecao": "Cristais",
     "preco": "Sob consulta",
-    "descricao": "Esferas de crisocola em tons de verde e azul, com variações naturais de cor em cada pedra.",
+    "descricao": "Uma pedra de energia suave, acolhedora e profundamente ligada ao Sagrado Feminino, à intuição e à expressão verdadeira. Com tons vibrantes que mesclam verde-água, azul-turquesa e nuances terrosas, a Crisocola atua harmonizando os chakras Cardíaco e Laríngeo, ajudando a acalmar as emoções e a dar voz ao que você sente com clareza, empatia e delicadeza.",
     "foto": "crisocola.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Chakras: Cardíaco (coração), Laríngeo (garganta) e Frontal (intuição)",
+      "Pedra natural rolada, polida e agradável ao toque, ideal para carregar no bolso, na bolsa ou usar em meditações"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Crisocola%20%E2%80%94%20Cristais%20e%20Esculturas.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Crisocola%20Rolada%20%E2%80%94%20Cristais.",
     "arquivos": {
       "avif": "crisocola.avif",
       "webp": "crisocola.webp"
@@ -1130,42 +1270,26 @@ export const catalogo = [
   },
   {
     "slug": "bastao-com-pedras",
-    "nome": "Bastão com Pedras",
-    "linha": "Enrolado com fio de cobre",
+    "nome": "Bastão de Selenita com Pedras dos 7 Chakras",
+    "linha": "Selenita bruta",
     "categoria": "cristal",
-    "colecao": "Cristais e Esculturas",
+    "colecao": "Cristais",
     "preco": "Sob consulta",
-    "descricao": "Bastão de cristal claro com pedras coloridas presas por um fio acobreado.",
+    "descricao": "Uma peça poderosa que une a alta vibração de limpeza energética da Selenita com a força equilibradora das pedras naturais dos 7 Chakras, cuidadosamente trançadas em fio metálico acobreado. Ideal para purificar ambientes, alinhar os centros de energia do corpo e energizar outros cristais sem a necessidade de limpeza prévia.",
     "foto": "bastao-com-pedras.jpg",
     "fotos_extras": [],
     "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
+    "detalhes": [
+      "Composição: bastão de Selenita branca natural e cascalhos de cristais dos 7 Chakras, presos com acabamento artesanal em arame cor de cobre",
+      "Indicação: terapias energéticas, alinhamento de chakras, meditação ou proteção e limpeza do altar e do ambiente",
+      "Curiosidade: a Selenita é considerada a mãe dos cristais, por ser autolimpante e energizante, e ajuda na manutenção dos outros",
+      "Cuidado: Selenitas são extremamente frágeis e quebram fácil"
+    ],
     "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Bast%C3%A3o%20com%20Pedras%20%E2%80%94%20Cristais%20e%20Esculturas.",
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Bast%C3%A3o%20de%20Selenita%20com%20Pedras%20dos%207%20Chakras%20%E2%80%94%20Cristais.",
     "arquivos": {
       "avif": "bastao-com-pedras.avif",
       "webp": "bastao-com-pedras.webp"
-    },
-    "dimensoes": {
-      "largura": 640,
-      "altura": 853
-    }
-  },
-  {
-    "slug": "escultura-dragao",
-    "nome": "Escultura de Dragão",
-    "linha": "Bronze ou preto",
-    "categoria": "decoracao",
-    "colecao": "Cristais e Esculturas",
-    "preco": "Sob consulta",
-    "descricao": "Escultura de dragão com olhos vermelhos e textura detalhada, nas versões bronze e preta.",
-    "foto": "escultura-dragao.jpg",
-    "fotos_extras": [],
-    "fonte": "WhatsApp, grupo Site lua arcana (16 e 17/12/2026)",
-    "precoCentavos": null,
-    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Escultura%20de%20Drag%C3%A3o%20%E2%80%94%20Cristais%20e%20Esculturas.",
-    "arquivos": {
-      "avif": "escultura-dragao.avif",
-      "webp": "escultura-dragao.webp"
     },
     "dimensoes": {
       "largura": 640,
@@ -1205,6 +1329,10 @@ export const fotosCatalogo = {
   'prato-gato': { avif: new URL('../assets/generated/catalogo/prato-gato.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-gato.webp', import.meta.url).href },
   'prato-borboleta-laranja': { avif: new URL('../assets/generated/catalogo/prato-borboleta-laranja.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-borboleta-laranja.webp', import.meta.url).href },
   'prato-mandala-preto-dourado': { avif: new URL('../assets/generated/catalogo/prato-mandala-preto-dourado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-mandala-preto-dourado.webp', import.meta.url).href },
+  'prato-yin-yang': { avif: new URL('../assets/generated/catalogo/prato-yin-yang.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-yin-yang.webp', import.meta.url).href },
+  'prato-buda': { avif: new URL('../assets/generated/catalogo/prato-buda.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-buda.webp', import.meta.url).href },
+  'prato-mandala-dourada': { avif: new URL('../assets/generated/catalogo/prato-mandala-dourada.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/prato-mandala-dourada.webp', import.meta.url).href },
+  'escultura-dragao': { avif: new URL('../assets/generated/catalogo/escultura-dragao.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/escultura-dragao.webp', import.meta.url).href },
   'castical-anjo': { avif: new URL('../assets/generated/catalogo/castical-anjo.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/castical-anjo.webp', import.meta.url).href },
   'tarot-de-marselha': { avif: new URL('../assets/generated/catalogo/tarot-de-marselha.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/tarot-de-marselha.webp', import.meta.url).href },
   'tarot-maria-padilha': { avif: new URL('../assets/generated/catalogo/tarot-maria-padilha.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/tarot-maria-padilha.webp', import.meta.url).href },
@@ -1216,7 +1344,6 @@ export const fotosCatalogo = {
   'baralho-ze-pilintra': { avif: new URL('../assets/generated/catalogo/baralho-ze-pilintra.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/baralho-ze-pilintra.webp', import.meta.url).href },
   'crisocola': { avif: new URL('../assets/generated/catalogo/crisocola.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/crisocola.webp', import.meta.url).href },
   'bastao-com-pedras': { avif: new URL('../assets/generated/catalogo/bastao-com-pedras.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/bastao-com-pedras.webp', import.meta.url).href },
-  'escultura-dragao': { avif: new URL('../assets/generated/catalogo/escultura-dragao.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/escultura-dragao.webp', import.meta.url).href },
 };
 /** @typedef {{ status: 'pronto' } | { status: 'erro', mensagem: string }} EstadoCatalogo */
 /** @returns {EstadoCatalogo} */

@@ -31,27 +31,49 @@ function contar(chave: (item: (typeof catalogo)[number]) => string) {
 }
 
 describe('catálogo', () => {
-  it('preserva 43 produtos únicos e a distribuição das coleções', () => {
-    expect(catalogo).toHaveLength(43);
-    expect(new Set(catalogo.map((item) => item.slug)).size).toBe(43);
-    expect(Object.keys(fotosCatalogo)).toHaveLength(43);
+  it('preserva 46 produtos únicos e a distribuição das coleções', () => {
+    expect(catalogo).toHaveLength(46);
+    expect(new Set(catalogo.map((item) => item.slug)).size).toBe(46);
+    expect(Object.keys(fotosCatalogo)).toHaveLength(46);
     expect(contar((item) => item.colecao)).toEqual({
       'Incensos Lua Arcana': 10,
       'Incensos Naturais Artesanais': 8,
       'Palo Santo': 2,
-      'Incensários e Castiçais': 12,
+      'Incensários e Castiçais': 16,
       'Tarots e Baralhos': 8,
-      'Cristais e Esculturas': 3,
+      Cristais: 2,
     });
   });
 
-  it('mantém os 18 incensos na frente, na mesma ordem e com os mesmos preços', () => {
+  it('põe os pires novos depois do Mandala Preta e o dragão entre os incensários', () => {
+    const slugs = catalogo.map((item) => item.slug);
+    const inicio = slugs.indexOf('prato-mandala-preto-dourado');
+    expect(slugs.slice(inicio, inicio + 5)).toEqual([
+      'prato-mandala-preto-dourado',
+      'prato-yin-yang',
+      'prato-buda',
+      'prato-mandala-dourada',
+      'escultura-dragao',
+    ]);
+    const dragao = catalogo.find((item) => item.slug === 'escultura-dragao');
+    expect(dragao?.colecao).toBe('Incensários e Castiçais');
+    expect(dragao?.categoria).toBe('incensario');
+    expect(catalogo.filter((item) => item.colecao === 'Cristais').map((item) => item.slug)).toEqual([
+      'crisocola',
+      'bastao-com-pedras',
+    ]);
+  });
+
+  it('mantém os 18 incensos na frente, na mesma ordem e todos a R$ 18,00', () => {
     const incensos = catalogo.slice(0, 18);
     expect(incensos.map((item) => item.slug)).toEqual(INCENSOS_ORIGINAIS);
     expect(incensos.every((item) => item.categoria === 'incenso')).toBe(true);
     expect(catalogo.filter((item) => item.categoria === 'incenso')).toHaveLength(18);
-    expect(incensos.filter((item) => item.precoCentavos === 1500)).toHaveLength(10);
-    expect(incensos.filter((item) => item.precoCentavos === 1800)).toHaveLength(8);
+    expect(incensos.every((item) => item.preco === 'R$ 18,00' && item.precoCentavos === 1800)).toBe(true);
+    for (const item of incensos.filter(({ colecao }) => colecao === 'Incensos Lua Arcana')) {
+      const texto = new URL(item.whatsappUrl).searchParams.get('text');
+      expect(texto).toBe(`Olá! Tenho interesse em ${item.nome} — Incensos Lua Arcana — R$ 18,00.`);
+    }
     expect(incensos.filter((item) => item.cores?.status === 'a confirmar')).toHaveLength(8);
   });
 

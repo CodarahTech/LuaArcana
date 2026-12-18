@@ -27,12 +27,12 @@ afterEach(() => {
 });
 
 describe('Vitrine', () => {
-  it('vincula as coleções a fragmentos de produtos e preserva os 43 pedidos', () => {
+  it('vincula as coleções a fragmentos de produtos e preserva os 46 pedidos', () => {
     const { container } = render(<Vitrine />);
     expect(container.querySelector('#produtos')).not.toBeNull();
     expect(container.querySelector('[data-vt-sticky]')).toBeNull();
     expect(container.querySelectorAll('[data-vt-grid]')).toHaveLength(6);
-    expect(container.querySelectorAll('article[data-slug]')).toHaveLength(43);
+    expect(container.querySelectorAll('article[data-slug]')).toHaveLength(46);
     for (const item of catalogo) {
       const card = container.querySelector(`#vitrine-produto-${item.slug}`);
       expect(card?.querySelector('a[href]')?.getAttribute('href')).toBe(item.whatsappUrl);
@@ -50,7 +50,7 @@ describe('Vitrine', () => {
       'Palo Santo',
       'Incensários e Castiçais',
       'Tarots e Baralhos',
-      'Cristais e Esculturas',
+      'Cristais',
     ]);
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
       'Incensos para cada intenção.',
@@ -62,12 +62,12 @@ describe('Vitrine', () => {
     const nav = screen.getByRole('navigation', { name: 'Coleção dos produtos' });
     const chips = [...nav.querySelectorAll('a')].map((link) => link.textContent);
     expect(chips).toEqual([
-      'Incensos Lua Arcana · R$ 15,00',
+      'Incensos Lua Arcana · R$ 18,00',
       'Incensos Naturais Artesanais · R$ 18,00',
       'Palo Santo',
       'Incensários e Castiçais',
       'Tarots e Baralhos',
-      'Cristais e Esculturas',
+      'Cristais',
     ]);
     expect(screen.getByRole('link', { name: 'Palo Santo' }).getAttribute('href')).toBe(
       '#vitrine-produto-palo-santo-natural',
@@ -184,7 +184,7 @@ describe('Vitrine', () => {
         <Vitrine />
       </StrictMode>,
     );
-    expect(view.container.querySelectorAll('article[data-slug]')).toHaveLength(43);
+    expect(view.container.querySelectorAll('article[data-slug]')).toHaveLength(46);
     expect(() => view.unmount()).not.toThrow();
   });
 });

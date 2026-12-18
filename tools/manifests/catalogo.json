@@ -2,7 +2,7 @@
   "encoder": "sharp 0.34.5",
   "quality": 75,
   "maxWidth": 640,
-  "sourceJsonSha256": "87c244444b2ec51ef7577a083a10bb91c1b05d6ab48ccec7d73db26a4c1942ce",
+  "sourceJsonSha256": "66ab52af97b982a364ac857a68798c0b9b1946e7ee1e494f9f29e8c78ba0869d",
   "produtos": [
     {
       "slug": "baunilha-black",
@@ -656,6 +656,90 @@
       }
     },
     {
+      "slug": "prato-yin-yang",
+      "source": "prato-yin-yang.jpg",
+      "sourceSha256": "7a759e5694f831c0c72156fd9484b12db5875db26b0e2f919373f95c86b80e6e",
+      "files": {
+        "avif": {
+          "name": "prato-yin-yang.avif",
+          "sha256": "bd9e5c1208a09fc4d4a32248f41dde3adc6cbdf4fd4ceae9fa384b69fb7b5fbb",
+          "bytes": 80406,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-yin-yang.webp",
+          "sha256": "1b7df6ae968a8ac8b7129da23931fc812f3e824b0ff7bd5dce361d43bdc162a2",
+          "bytes": 51324,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-buda",
+      "source": "prato-buda.jpg",
+      "sourceSha256": "44289eaebfabe0b8818d63307dca59186597eaefb6ca2636e78eed4c6b93a6d9",
+      "files": {
+        "avif": {
+          "name": "prato-buda.avif",
+          "sha256": "4c4a39930df0619c98d788517ece04de72ffe33d36ecb2a269ab120aacd458bd",
+          "bytes": 83397,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-buda.webp",
+          "sha256": "2dfaccec3f403fc5257906425e83a959866258bfdb34a518df4c8ef15fde1cf8",
+          "bytes": 52934,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "prato-mandala-dourada",
+      "source": "prato-mandala-dourada.jpg",
+      "sourceSha256": "58b5286158dac72e2a95940f4f4881cff95dbb63457cdf091df6f7dd5a9aa24f",
+      "files": {
+        "avif": {
+          "name": "prato-mandala-dourada.avif",
+          "sha256": "2724142429aa95b48209dfe488bb54a57e4950d5b4f7d5acaae4ce2dd131c364",
+          "bytes": 91331,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "prato-mandala-dourada.webp",
+          "sha256": "97d3f4138f0fb7f135dfc71f4de5f1184d9af1e7dd0f10afc5320b5009a1b2b5",
+          "bytes": 58144,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
+      "slug": "escultura-dragao",
+      "source": "escultura-dragao.jpg",
+      "sourceSha256": "185de84f205f0cf5ef2ef9b30db32afa8953b1c8ff7d05273c46cc6f6d445e22",
+      "files": {
+        "avif": {
+          "name": "escultura-dragao.avif",
+          "sha256": "5a539974c04277a323007f3c11e23c5d2fe37c85ef348c5664bf5c3a43932e46",
+          "bytes": 79590,
+          "width": 640,
+          "height": 853
+        },
+        "webp": {
+          "name": "escultura-dragao.webp",
+          "sha256": "0a84f03e605c403ed5a6cd078ee189288418f6213a4cc8c93902afb4f48d8535",
+          "bytes": 52414,
+          "width": 640,
+          "height": 853
+        }
+      }
+    },
+    {
       "slug": "castical-anjo",
       "source": "castical-anjo.jpg",
       "sourceSha256": "c39130c0600c20dc117267ae5c3a4757db2d2102f006b5db3eb9f1f4199eadf8",
@@ -881,27 +965,6 @@
           "name": "bastao-com-pedras.webp",
           "sha256": "73cd33a55baa97cdda8a0b9144e1d6917945ef18380bd37adb7d83b562cfb39f",
           "bytes": 13864,
-          "width": 640,
-          "height": 853
-        }
-      }
-    },
-    {
-      "slug": "escultura-dragao",
-      "source": "escultura-dragao.jpg",
-      "sourceSha256": "185de84f205f0cf5ef2ef9b30db32afa8953b1c8ff7d05273c46cc6f6d445e22",
-      "files": {
-        "avif": {
-          "name": "escultura-dragao.avif",
-          "sha256": "5a539974c04277a323007f3c11e23c5d2fe37c85ef348c5664bf5c3a43932e46",
-          "bytes": 79590,
-          "width": 640,
-          "height": 853
-        },
-        "webp": {
-          "name": "escultura-dragao.webp",
-          "sha256": "0a84f03e605c403ed5a6cd078ee189288418f6213a4cc8c93902afb4f48d8535",
-          "bytes": 52414,
           "width": 640,
           "height": 853
         }
