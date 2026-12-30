@@ -24,7 +24,20 @@ function RevealDetails({
   readonly onRedraw: () => void;
 }) {
   const produto = resolveCardIncense(carta.incenso);
-  const whatsappUrl = buildCardWhatsAppUrl(carta, produto);
+  let order = <small>Fora de estoque</small>;
+  if (produto.emEstoque !== false) {
+    order = (
+      <a
+        className={`${styles.btn} ${styles['btn-solid']}`}
+        data-magnetic
+        href={buildCardWhatsAppUrl(carta, produto)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Quero esse ritual
+      </a>
+    );
+  }
 
   return (
     <>
@@ -41,15 +54,7 @@ function RevealDetails({
         </small>
       </div>
       <div className={styles.actions}>
-        <a
-          className={`${styles.btn} ${styles['btn-solid']}`}
-          data-magnetic
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Quero esse ritual
-        </a>
+        {order}
         <button type="button" className={styles.btn} data-magnetic disabled={busy} onClick={onRedraw}>
           Tirar outra
         </button>

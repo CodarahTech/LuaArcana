@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
 import {
   mostraProdutoInteiro,
   textoAlternativo,
@@ -68,6 +68,9 @@ export function ProductMedia({
   if (mostraProdutoInteiro(item)) {
     imageClass += ` ${styles['image-inteira']}`;
   }
+  if (item.emEstoque === false) {
+    imageClass += ` ${styles['image-esgotada']}`;
+  }
   return (
     <picture className={styles.picture}>
       <source srcSet={avif} type="image/avif" />
@@ -130,16 +133,24 @@ function useProductDialog(trigger: HTMLButtonElement, dismiss: () => void) {
     if (event.key !== 'Tab') {
       return;
     }
-    if (event.shiftKey && event.target === closeRef.current) {
+    if (!orderRef.current) {
       event.preventDefault();
-      orderRef.current?.focus();
+      closeRef.current?.focus();
+    } else if (event.shiftKey && event.target === closeRef.current) {
+      event.preventDefault();
+      orderRef.current.focus();
     } else if (!event.shiftKey && event.target === orderRef.current) {
       event.preventDefault();
       closeRef.current?.focus();
     }
   }
 
-  return { dialogRef, closeRef, orderRef, onKeyDown };
+  function onCancel(event: SyntheticEvent<HTMLDialogElement>) {
+    event.preventDefault();
+    dismiss();
+  }
+
+  return { dialogRef, closeRef, orderRef, onKeyDown, onCancel };
 }
 
 export function ProductModal({
@@ -153,7 +164,7 @@ export function ProductModal({
   readonly trigger: HTMLButtonElement;
   readonly dismiss: () => void;
 }) {
-  const { dialogRef, closeRef, orderRef, onKeyDown } = useProductDialog(trigger, dismiss);
+  const { dialogRef, closeRef, orderRef, onKeyDown, onCancel } = useProductDialog(trigger, dismiss);
   const titleId = `${vitrineAnchorId(item.slug)}-dialog-titulo`;
   const descriptionId = `${titleId}-descricao`;
   const details = item.detalhes?.join(' · ');
@@ -162,7 +173,25 @@ export function ProductModal({
   if (details) {
     const detailsId = `${titleId}-detalhes`;
     descriptionIds += ` ${detailsId}`;
-    detailRow = <p id={detailsId} className={styles['dialog-details']}>{details}</p>;
+    detailRow = (
+      <p id={detailsId} className={styles['dialog-details']}>
+        {details}
+      </p>
+    );
+  }
+  let order = <p className={styles['dialog-stock']}>Fora de estoque</p>;
+  if (item.emEstoque !== false) {
+    order = (
+      <a
+        ref={orderRef}
+        className={styles['dialog-cta']}
+        href={item.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <WhatsAppIcon /> Pedir no WhatsApp
+      </a>
+    );
   }
   return (
     <dialog
@@ -172,10 +201,7 @@ export function ProductModal({
       aria-describedby={descriptionIds}
       data-section-scroll-native
       data-lenis-prevent
-      onCancel={(event) => {
-        event.preventDefault();
-        dismiss();
-      }}
+      onCancel={onCancel}
       onKeyDown={onKeyDown}
     >
       <div className={styles['dialog-panel']}>
@@ -192,13 +218,15 @@ export function ProductModal({
           <ProductMedia key={foto?.webp} item={item} foto={foto} loadPhoto />
         </div>
         <div className={styles['dialog-content']}>
-          <h2 id={titleId} className={styles['dialog-title']}>{item.nome}</h2>
-          <p id={descriptionId} className={styles['dialog-description']}>{item.descricao}</p>
+          <h2 id={titleId} className={styles['dialog-title']}>
+            {item.nome}
+          </h2>
+          <p id={descriptionId} className={styles['dialog-description']}>
+            {item.descricao}
+          </p>
           {detailRow}
           <p className={styles['dialog-price']}>{item.preco}</p>
-          <a ref={orderRef} className={styles['dialog-cta']} href={item.whatsappUrl} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon /> Pedir no WhatsApp
-          </a>
+          {order}
         </div>
       </div>
     </dialog>

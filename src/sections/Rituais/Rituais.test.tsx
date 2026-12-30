@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import * as qualityModule from '../../app/quality';
 import { fases } from '../../data/fases';
@@ -29,6 +29,17 @@ test('troca a imagem do incenso de canto conforme a fase ativa', () => {
       `rituais/incenso-canto-${fase.incenso.slug}.webp`,
     );
   }
+});
+
+test('exibe o incenso fora de estoque sem link de pedido e mantém o link do disponível', () => {
+  const { rerender } = render(<SuggestedIncenseList fases={fases} activeIndex={0} />);
+
+  expect(screen.getByText('Fora de estoque')).toBeTruthy();
+  expect(screen.queryByRole('link')).toBeNull();
+
+  rerender(<SuggestedIncenseList fases={fases} activeIndex={2} />);
+  expect(screen.queryByText('Fora de estoque')).toBeNull();
+  expect(screen.getByRole('link').getAttribute('href')).toBe(fases[2]?.incenso.whatsappUrl);
 });
 
 test('não executa crossfade no card de incenso quando a qualidade é baixo', () => {

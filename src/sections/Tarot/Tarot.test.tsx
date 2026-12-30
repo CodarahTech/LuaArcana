@@ -129,8 +129,13 @@ describe('Tarot', () => {
 
     const firstProduct = resolveCardIncense(firstCard?.incenso ?? '');
     expect(screen.getByText(firstProduct.nome)).toBeTruthy();
-    const ctaLink = screen.getByRole('link', { name: /Quero esse ritual/i });
-    expect(ctaLink.getAttribute('href')).toContain(encodeURIComponent(firstProduct.nome));
+    const ctaLink = screen.queryByRole('link', { name: /Quero esse ritual/i });
+    if (firstProduct.emEstoque === false) {
+      expect(ctaLink).toBeNull();
+      expect(screen.getByText('Fora de estoque')).toBeTruthy();
+    } else {
+      expect(ctaLink?.getAttribute('href')).toContain(encodeURIComponent(firstProduct.nome));
+    }
 
     const againButton = await waitFor(
       () => {

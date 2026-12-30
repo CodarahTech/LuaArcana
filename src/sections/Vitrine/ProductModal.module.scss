@@ -10,7 +10,7 @@
 
 .image {
   object-fit: cover;
-  object-position: center 47%;
+  object-position: center;
 
   &:not([src]) {
     visibility: hidden;
@@ -20,7 +20,10 @@
 // Incensários, baralhos e cristais aparecem inteiros, sem cortar topo e base.
 .image-inteira {
   object-fit: contain;
-  object-position: center;
+}
+
+.image-esgotada {
+  filter: grayscale(1);
 }
 
 .media-fallback {
@@ -123,13 +126,23 @@ html[class~='has-cursor'] .product-dialog :is(a, button) {
 
 .dialog-media {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   height: clamp(10rem, 40dvh, 19rem);
   overflow: hidden;
-  border-radius: 0.35rem;
-  background: $night;
+
+  .picture {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+  }
 
   .image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0.35rem;
     object-fit: contain;
   }
 }
@@ -177,11 +190,18 @@ html[class~='has-cursor'] .product-dialog :is(a, button) {
 }
 
 .dialog-price {
+  justify-self: start;
   color: #e8a25c;
   font:
     italic 500 1.4rem / 1.2 'Cormorant Garamond',
     Georgia,
     serif;
+}
+
+.dialog-stock {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .dialog-cta {

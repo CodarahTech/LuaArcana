@@ -10,7 +10,8 @@
     "foto": "baunilha-black.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "patchouli-e-ylang-ylang",
@@ -23,7 +24,8 @@
     "foto": "patchouli-e-ylang-ylang.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "laranja-e-cravo",
@@ -36,7 +38,8 @@
     "foto": "laranja-e-cravo.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "laranja-pimenta",
@@ -53,7 +56,8 @@
     "foto": "laranja-pimenta.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "gardenia",
@@ -70,7 +74,8 @@
     "foto": "gardenia.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "sandalo",
@@ -87,7 +92,8 @@
     "foto": "sandalo.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "noite-mistica",
@@ -105,7 +111,8 @@
     "foto": "noite-mistica.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "palo-santo",
@@ -122,7 +129,8 @@
     "foto": "palo-santo.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "rosas",
@@ -139,7 +147,8 @@
     "foto": "rosas.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "turmalina-negra",
@@ -156,7 +165,8 @@
     "foto": "turmalina-negra.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": true
   },
   {
     "slug": "mil-flores",
@@ -173,7 +183,8 @@
     "foto": "mil-flores.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "figo-e-magnolia",
@@ -186,7 +197,8 @@
     "foto": "figo-e-magnolia.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "cha-verde-e-jasmim",
@@ -199,7 +211,8 @@
     "foto": "cha-verde-e-jasmim.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "sete-ervas",
@@ -212,7 +225,8 @@
     "foto": "sete-ervas.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "sandalo-para-acalmar",
@@ -225,7 +239,8 @@
     "foto": "sandalo-para-acalmar.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": true
   },
   {
     "slug": "salvia-e-roma",
@@ -238,7 +253,8 @@
     "foto": "salvia-e-roma.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": false
   },
   {
     "slug": "rosas-e-sandalo",
@@ -251,7 +267,8 @@
     "foto": "rosas-e-sandalo.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": true
   },
   {
     "slug": "pera-e-fresia",
@@ -264,7 +281,92 @@
     "foto": "pera-e-fresia.jpg",
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
-    "fotos_extras": []
+    "fotos_extras": [],
+    "emEstoque": true
+  },
+  {
+    "slug": "sagrada-madre-eucalipto-louro-e-cedro",
+    "nome": "Eucalipto, Louro e Cedro",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com ervas naturais e biomassa de frutas. O frescor do eucalipto se une ao louro e ao toque amadeirado do cedro. Ideal para purificar o ambiente, renovar as energias e favorecer a clareza e o foco.",
+    "foto": "sagrada-madre-eucalipto-louro-e-cedro.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true
+  },
+  {
+    "slug": "sagrada-madre-anis-canela-e-olibano",
+    "nome": "Anis, Canela e Olíbano",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com especiarias, resinas e biomassa de frutas. O aroma envolvente do anis encontra o calor da canela e o toque resinoso do olíbano. Ideal para rituais de prosperidade, renovação e proteção e para criar uma atmosfera acolhedora.",
+    "foto": "sagrada-madre-anis-canela-e-olibano.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true
+  },
+  {
+    "slug": "sagrada-madre-flores-de-lavanda-e-olibano",
+    "nome": "Flores de Lavanda e Olíbano",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com flores secas, resinas e biomassa de frutas. A suavidade da lavanda se une ao aroma resinoso do olíbano. Ideal para desacelerar, harmonizar o ambiente e acompanhar momentos de meditação e descanso.",
+    "foto": "sagrada-madre-flores-de-lavanda-e-olibano.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true
+  },
+  {
+    "slug": "sagrada-madre-rosas-e-olibano",
+    "nome": "Rosas e Olíbano",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com pétalas de flores, resinas e biomassa de frutas. A doçura das rosas se une ao toque resinoso do olíbano. Ideal para rituais de amor-próprio, momentos de conexão e para criar um ambiente acolhedor.",
+    "foto": "sagrada-madre-rosas-e-olibano.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true
+  },
+  {
+    "slug": "sagrada-madre-salvia-branca",
+    "nome": "Sálvia Branca",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com folhas de ervas e biomassa de frutas. O aroma herbal da sálvia branca é tradicionalmente associado à purificação e à proteção. Ideal para renovar o ambiente e preparar o espaço para meditações e rituais.",
+    "foto": "sagrada-madre-salvia-branca.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true
+  },
+  {
+    "slug": "sagrada-madre-mix-ervas-e-flores",
+    "nome": "Mix Ervas e Flores",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Seleção artesanal à base de biomassa de frutas que reúne aromas de ervas e flores em uma única caixa. Ideal para alternar entre rituais de limpeza, proteção, relaxamento, amor e equilíbrio emocional conforme a intenção do momento.",
+    "foto": "sagrada-madre-mix-ervas-e-flores.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 10,
+    "emEstoque": true
   },
   {
     "slug": "palo-santo-natural",

@@ -25,7 +25,7 @@
   text-decoration: none;
   transition: border-color 0.25s ease;
 
-  &:hover {
+  &:any-link:hover {
     border-color: $sky;
   }
 

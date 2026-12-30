@@ -27,17 +27,24 @@ afterEach(() => {
 });
 
 describe('Vitrine', () => {
-  it('vincula as coleções a fragmentos de produtos e preserva os 46 pedidos', () => {
+  it('vincula as coleções a fragmentos de produtos e só permite pedir itens disponíveis', () => {
     const { container } = render(<Vitrine />);
     expect(container.querySelector('#produtos')).not.toBeNull();
     expect(container.querySelector('[data-vt-sticky]')).toBeNull();
     expect(container.querySelectorAll('[data-vt-grid]')).toHaveLength(6);
-    expect(container.querySelectorAll('article[data-slug]')).toHaveLength(46);
-    for (const item of catalogo) {
+    expect(container.querySelectorAll('article[data-slug]')).toHaveLength(catalogo.length);
+    const itens: readonly ProdutoVitrine[] = catalogo;
+    for (const item of itens) {
       const card = container.querySelector(`#vitrine-produto-${item.slug}`);
-      expect(card?.querySelector('a[href]')?.getAttribute('href')).toBe(item.whatsappUrl);
+      const order = card?.querySelector('a[href]');
+      if (item.emEstoque === false) {
+        expect(order).toBeNull();
+        expect(card?.textContent).toContain('Fora de estoque');
+      } else {
+        expect(order?.getAttribute('href')).toBe(item.whatsappUrl);
+      }
     }
-    const chip = screen.getByRole('link', { name: 'Incensos Naturais Artesanais · R$ 18,00' });
+    const chip = screen.getByRole('link', { name: 'Incensos Naturais Artesanais' });
     expect(chip.getAttribute('href')).toBe('#vitrine-produto-laranja-pimenta');
   });
 
@@ -63,7 +70,7 @@ describe('Vitrine', () => {
     const chips = [...nav.querySelectorAll('a')].map((link) => link.textContent);
     expect(chips).toEqual([
       'Incensos Lua Arcana · R$ 18,00',
-      'Incensos Naturais Artesanais · R$ 18,00',
+      'Incensos Naturais Artesanais',
       'Palo Santo',
       'Incensários e Castiçais',
       'Tarots e Baralhos',
@@ -92,11 +99,34 @@ describe('Vitrine', () => {
     expect(texto).toBe('Olá! Tenho interesse em Baralho Exu — Tarots e Baralhos.');
   });
 
+  it('exibe a quantidade antes do preço e tira o pedido do cartão e dos detalhes sem estoque', () => {
+    const base = produto('R$ 38,00', 3800);
+    const item = { ...base, slug: 'incenso-indisponivel', emEstoque: false, unidades: 9 };
+    const proto = HTMLDialogElement.prototype;
+    Object.assign(proto, { showModal: vi.fn(), close: vi.fn() });
+    try {
+      const { container } = render(<Vitrine itens={[item]} />);
+      const price = container.querySelector('article strong');
+      expect(price?.textContent).toBe('R$ 38,00');
+      expect(price?.previousElementSibling?.textContent).toBe('Linha · 9 varetas');
+      fireEvent.click(screen.getByRole('button', { name: /Ver detalhes/ }));
+      const dialog = container.querySelector('dialog');
+      expect(dialog?.textContent).toContain('Fora de estoque');
+      expect(dialog?.querySelector('a[href]')).toBeNull();
+    } finally {
+      cleanup();
+      Reflect.deleteProperty(proto, 'showModal');
+      Reflect.deleteProperty(proto, 'close');
+    }
+  });
+
   it('só descreve a foto como incenso na categoria incenso e mostra os novos produtos inteiros', async () => {
     const { container } = render(<Vitrine />);
     const incenso = await screen.findByAltText(/^Incenso Baunilha Black/);
     expect(incenso.className).not.toContain('image-inteira');
-    const baralho = await screen.findByAltText('Baralho Exu — 36 cartas explicativas (Tarots e Baralhos)');
+    const baralho = await screen.findByAltText(
+      'Baralho Exu — 36 cartas explicativas (Tarots e Baralhos)',
+    );
     expect(baralho.className).toContain('image-inteira');
     for (const item of catalogo) {
       const img = container.querySelector(`#vitrine-produto-${item.slug} img`);
@@ -158,7 +188,11 @@ describe('Vitrine', () => {
     const img = await screen.findByAltText(/Incenso Baunilha Black/);
     fireEvent.error(img);
     expect(screen.getByLabelText('Foto indisponível de Baunilha Black')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Ver detalhes de Baunilha Black/ }).getAttribute('aria-haspopup')).toBe('dialog');
+    expect(
+      screen
+        .getByRole('button', { name: /Ver detalhes de Baunilha Black/ })
+        .getAttribute('aria-haspopup'),
+    ).toBe('dialog');
     expect(container.querySelector('details')).toBeNull();
     expect(container.querySelector('[data-vt-puff]')).toBeNull();
   });
@@ -184,7 +218,7 @@ describe('Vitrine', () => {
         <Vitrine />
       </StrictMode>,
     );
-    expect(view.container.querySelectorAll('article[data-slug]')).toHaveLength(46);
+    expect(view.container.querySelectorAll('article[data-slug]')).toHaveLength(catalogo.length);
     expect(() => view.unmount()).not.toThrow();
   });
 });

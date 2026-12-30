@@ -31,13 +31,13 @@ function contar(chave: (item: (typeof catalogo)[number]) => string) {
 }
 
 describe('catálogo', () => {
-  it('preserva 46 produtos únicos e a distribuição das coleções', () => {
-    expect(catalogo).toHaveLength(46);
-    expect(new Set(catalogo.map((item) => item.slug)).size).toBe(46);
-    expect(Object.keys(fotosCatalogo)).toHaveLength(46);
+  it('preserva 52 produtos únicos e a distribuição das coleções', () => {
+    expect(catalogo).toHaveLength(52);
+    expect(new Set(catalogo.map((item) => item.slug)).size).toBe(52);
+    expect(Object.keys(fotosCatalogo)).toHaveLength(52);
     expect(contar((item) => item.colecao)).toEqual({
       'Incensos Lua Arcana': 10,
-      'Incensos Naturais Artesanais': 8,
+      'Incensos Naturais Artesanais': 14,
       'Palo Santo': 2,
       'Incensários e Castiçais': 16,
       'Tarots e Baralhos': 8,
@@ -58,23 +58,44 @@ describe('catálogo', () => {
     const dragao = catalogo.find((item) => item.slug === 'escultura-dragao');
     expect(dragao?.colecao).toBe('Incensários e Castiçais');
     expect(dragao?.categoria).toBe('incensario');
-    expect(catalogo.filter((item) => item.colecao === 'Cristais').map((item) => item.slug)).toEqual([
-      'crisocola',
-      'bastao-com-pedras',
-    ]);
+    expect(catalogo.filter((item) => item.colecao === 'Cristais').map((item) => item.slug)).toEqual(
+      ['crisocola', 'bastao-com-pedras'],
+    );
   });
 
   it('mantém os 18 incensos na frente, na mesma ordem e todos a R$ 18,00', () => {
     const incensos = catalogo.slice(0, 18);
     expect(incensos.map((item) => item.slug)).toEqual(INCENSOS_ORIGINAIS);
     expect(incensos.every((item) => item.categoria === 'incenso')).toBe(true);
-    expect(catalogo.filter((item) => item.categoria === 'incenso')).toHaveLength(18);
-    expect(incensos.every((item) => item.preco === 'R$ 18,00' && item.precoCentavos === 1800)).toBe(true);
+    expect(catalogo.filter((item) => item.categoria === 'incenso')).toHaveLength(24);
+    expect(incensos.every((item) => item.preco === 'R$ 18,00' && item.precoCentavos === 1800)).toBe(
+      true,
+    );
     for (const item of incensos.filter(({ colecao }) => colecao === 'Incensos Lua Arcana')) {
       const texto = new URL(item.whatsappUrl).searchParams.get('text');
       expect(texto).toBe(`Olá! Tenho interesse em ${item.nome} — Incensos Lua Arcana — R$ 18,00.`);
     }
     expect(incensos.filter((item) => item.cores?.status === 'a confirmar')).toHaveLength(8);
+  });
+
+  it('cadastra os seis Sagrada Madre com foto, preço, quantidade e disponibilidade', () => {
+    const novos = catalogo.filter((item) => item.slug.startsWith('sagrada-madre-'));
+    expect(novos.map((item) => item.unidades)).toEqual([9, 9, 9, 9, 9, 10]);
+    for (const item of novos) {
+      expect(item).toMatchObject({
+        colecao: 'Incensos Naturais Artesanais',
+        precoCentavos: 3800,
+        emEstoque: true,
+        foto: item.slug + '.jpg',
+      });
+      expect(fotosCatalogo).toHaveProperty(item.slug);
+    }
+    expect(
+      catalogo
+        .slice(0, 18)
+        .filter((item) => item.emEstoque)
+        .map((item) => item.slug),
+    ).toEqual(['turmalina-negra', 'sandalo-para-acalmar', 'rosas-e-sandalo', 'pera-e-fresia']);
   });
 
   it('só leva cores para incensos e não publica notas internas', () => {
@@ -113,6 +134,9 @@ describe('catálogo', () => {
   });
 
   it('fornece estado de erro para a interface', () => {
-    expect(erroCatalogo()).toEqual({ status: 'erro', mensagem: 'Não foi possível carregar o catálogo.' });
+    expect(erroCatalogo()).toEqual({
+      status: 'erro',
+      mensagem: 'Não foi possível carregar o catálogo.',
+    });
   });
 });
