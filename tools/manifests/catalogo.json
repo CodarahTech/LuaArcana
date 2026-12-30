@@ -2,7 +2,7 @@
   "encoder": "sharp 0.34.5",
   "quality": 75,
   "maxWidth": 640,
-  "sourceJsonSha256": "66ab52af97b982a364ac857a68798c0b9b1946e7ee1e494f9f29e8c78ba0869d",
+  "sourceJsonSha256": "7dfd4289f90daee9d7c237cafda8f866af8f5ca81325d1e54ea9b4b94da1ec98",
   "produtos": [
     {
       "slug": "baunilha-black",
@@ -379,6 +379,132 @@
           "bytes": 75096,
           "width": 640,
           "height": 853
+        }
+      }
+    },
+    {
+      "slug": "sagrada-madre-eucalipto-louro-e-cedro",
+      "source": "sagrada-madre-eucalipto-louro-e-cedro.jpg",
+      "sourceSha256": "23c8c935f8f23362070b9bdd317b704f453831ab162848de754ceca977eb0388",
+      "files": {
+        "avif": {
+          "name": "sagrada-madre-eucalipto-louro-e-cedro.avif",
+          "sha256": "c39eba7bf2aa145683141b2f7fb06066283b8f0f021c048d5105e42687a2dd34",
+          "bytes": 152558,
+          "width": 640,
+          "height": 1138
+        },
+        "webp": {
+          "name": "sagrada-madre-eucalipto-louro-e-cedro.webp",
+          "sha256": "347eea157b83957c8869ff7647d6ab8b227afa32f9b1f81639f1793ccf0eb393",
+          "bytes": 104410,
+          "width": 640,
+          "height": 1138
+        }
+      }
+    },
+    {
+      "slug": "sagrada-madre-anis-canela-e-olibano",
+      "source": "sagrada-madre-anis-canela-e-olibano.jpg",
+      "sourceSha256": "5358985870c6243a1d85ab3ccece68601c2d05e00eeadc7899b6af7ce208142d",
+      "files": {
+        "avif": {
+          "name": "sagrada-madre-anis-canela-e-olibano.avif",
+          "sha256": "297e0abcfc3c1fc5da67586339f49b33b547adef47a8950c1d003318d8830c96",
+          "bytes": 149423,
+          "width": 640,
+          "height": 1138
+        },
+        "webp": {
+          "name": "sagrada-madre-anis-canela-e-olibano.webp",
+          "sha256": "3533f66b4fdbb074970c7f9fbc76ee6f6eb21fd9e35a0036217cc23543a18758",
+          "bytes": 102892,
+          "width": 640,
+          "height": 1138
+        }
+      }
+    },
+    {
+      "slug": "sagrada-madre-flores-de-lavanda-e-olibano",
+      "source": "sagrada-madre-flores-de-lavanda-e-olibano.jpg",
+      "sourceSha256": "c02605b99f8b11bd646e6eea2ab76488eab8c685fce0eb758aeea80911043704",
+      "files": {
+        "avif": {
+          "name": "sagrada-madre-flores-de-lavanda-e-olibano.avif",
+          "sha256": "256dbf7ec52830959551fad0ef9166b3679e10f0115504886e0570b47c5312ef",
+          "bytes": 137628,
+          "width": 640,
+          "height": 1138
+        },
+        "webp": {
+          "name": "sagrada-madre-flores-de-lavanda-e-olibano.webp",
+          "sha256": "ad0971ead5758241c56946cb9e85720dfdce063c6884253130d4e5d2cd81aa8c",
+          "bytes": 93778,
+          "width": 640,
+          "height": 1138
+        }
+      }
+    },
+    {
+      "slug": "sagrada-madre-rosas-e-olibano",
+      "source": "sagrada-madre-rosas-e-olibano.jpg",
+      "sourceSha256": "c951439c80b14bd0ef2be410a08dfa680e8ab9585324b299dc399408e0558768",
+      "files": {
+        "avif": {
+          "name": "sagrada-madre-rosas-e-olibano.avif",
+          "sha256": "940f1d2e9e958653bf8799deab695342691c51c170c71136b89e71bbe8b23c76",
+          "bytes": 140073,
+          "width": 640,
+          "height": 1138
+        },
+        "webp": {
+          "name": "sagrada-madre-rosas-e-olibano.webp",
+          "sha256": "e19a401b2c7d7e49f20e61f8dbebb55a79cb23dbcafafc413a5c94a0d82166d4",
+          "bytes": 98368,
+          "width": 640,
+          "height": 1138
+        }
+      }
+    },
+    {
+      "slug": "sagrada-madre-salvia-branca",
+      "source": "sagrada-madre-salvia-branca.jpg",
+      "sourceSha256": "a6d6f9f13a708712ecee0ae4a05a1a9da087adca685bff644711685927ce3f51",
+      "files": {
+        "avif": {
+          "name": "sagrada-madre-salvia-branca.avif",
+          "sha256": "a19d79cd7f04184a8f22279f6e899cb42f930313ba535e02d437b8afd8a09a91",
+          "bytes": 129251,
+          "width": 640,
+          "height": 1138
+        },
+        "webp": {
+          "name": "sagrada-madre-salvia-branca.webp",
+          "sha256": "9634aadd53f69f3e3d359c6336f89271e1e432736e41ff266ab9b7f4b8681c91",
+          "bytes": 90268,
+          "width": 640,
+          "height": 1138
+        }
+      }
+    },
+    {
+      "slug": "sagrada-madre-mix-ervas-e-flores",
+      "source": "sagrada-madre-mix-ervas-e-flores.jpg",
+      "sourceSha256": "7408ce23f3999b84badc714f92bcf9a4ef5cdd097a35ae6bb4bedab68ccb53e8",
+      "files": {
+        "avif": {
+          "name": "sagrada-madre-mix-ervas-e-flores.avif",
+          "sha256": "274fb6a5d7b5b4af08a0d3a7d5c09066d8bd5caf91ce372c7b2ab04097f67133",
+          "bytes": 128386,
+          "width": 640,
+          "height": 1138
+        },
+        "webp": {
+          "name": "sagrada-madre-mix-ervas-e-flores.webp",
+          "sha256": "3d406e117b387e08a341c5b99b8cc03b1cd289ae36b034b42beaaaed0b007c40",
+          "bytes": 87812,
+          "width": 640,
+          "height": 1138
         }
       }
     },

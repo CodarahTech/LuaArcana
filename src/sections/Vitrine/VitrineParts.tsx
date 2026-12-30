@@ -28,24 +28,18 @@ export function ProductCard({
   if (trigger) {
     modal = <ProductModal item={item} foto={foto} trigger={trigger} dismiss={dismiss} />;
   }
-  return (
-    <article id={id} data-slug={item.slug} data-vt-selected={selected} className={styles.card} aria-labelledby={`${id}-nome`}>
-      <button
-        type="button"
-        className={styles.media}
-        aria-haspopup="dialog"
-        aria-label={`Ver detalhes de ${item.nome} (${item.linha})`}
-        onClick={(event) => setTrigger(event.currentTarget)}
-      >
-        <ProductMedia key={foto?.webp} item={item} foto={foto} loadPhoto={loadPhoto} />
-      </button>
-      <h4 id={`${id}-nome`} className={styles.name}>
-        {item.nome}
-      </h4>
-      <p className={styles.meta}>
-        <span>{item.linha}</span>
-        <strong>{item.preco}</strong>
-      </p>
+  let stockRibbon;
+  let order;
+  let stockId;
+  if (item.emEstoque === false) {
+    stockId = `${id}-estoque`;
+    stockRibbon = (
+      <span id={stockId} className={styles.ribbon}>
+        Fora de estoque
+      </span>
+    );
+  } else {
+    order = (
       <a
         className={styles.cta}
         href={item.whatsappUrl}
@@ -56,6 +50,39 @@ export function ProductCard({
         <WhatsAppIcon />
         <span>Pedir no WhatsApp</span>
       </a>
+    );
+  }
+  let miniDescription = item.linha;
+  if (item.unidades !== undefined) {
+    miniDescription += ` · ${item.unidades} varetas`;
+  }
+  return (
+    <article
+      id={id}
+      data-slug={item.slug}
+      data-vt-selected={selected}
+      className={styles.card}
+      aria-labelledby={`${id}-nome`}
+    >
+      <button
+        type="button"
+        className={styles.media}
+        aria-haspopup="dialog"
+        aria-label={`Ver detalhes de ${item.nome} (${item.linha})`}
+        aria-describedby={stockId}
+        onClick={(event) => setTrigger(event.currentTarget)}
+      >
+        <ProductMedia key={foto?.webp} item={item} foto={foto} loadPhoto={loadPhoto} />
+        {stockRibbon}
+      </button>
+      <h4 id={`${id}-nome`} className={styles.name}>
+        {item.nome}
+      </h4>
+      <p className={styles.meta}>
+        <span>{miniDescription}</span>
+        <strong>{item.preco}</strong>
+      </p>
+      {order}
       {modal}
     </article>
   );

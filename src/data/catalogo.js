@@ -23,6 +23,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Baunilha%20Black%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -55,6 +56,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Patchouli%20%26%20Ylang%20Ylang%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -88,6 +90,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Laranja%20%26%20Cravo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -122,6 +125,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Laranja%20Pimenta%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -156,6 +160,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Gard%C3%AAnia%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -190,6 +195,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A2ndalo%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -228,6 +234,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Noite%20M%C3%ADstica%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -262,6 +269,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Palo%20Santo%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -297,6 +305,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Rosas%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -331,6 +340,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": true,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Turmalina%20Negra%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -365,6 +375,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Naturais Artesanais",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Mil%20Flores%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -398,6 +409,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Figo%20%26%20Magn%C3%B3lia%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -431,6 +443,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Ch%C3%A1%20Verde%20%26%20Jasmim%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -465,6 +478,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Sete%20Ervas%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -498,6 +512,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": true,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A2ndalo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -530,6 +545,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": false,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A1lvia%20%26%20Rom%C3%A3%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -562,6 +578,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": true,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Rosas%20%26%20S%C3%A2ndalo%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -595,6 +612,7 @@ export const catalogo = [
     "fonte": "https://web.whatsapp.com (catálogo Lua Arcana, via wa.me/message/FDBE6C644CTBM1)",
     "colecao": "Incensos Lua Arcana",
     "fotos_extras": [],
+    "emEstoque": true,
     "precoCentavos": 1800,
     "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Pera%20%26%20Fr%C3%A9sia%20%E2%80%94%20Incensos%20Lua%20Arcana%20%E2%80%94%20R%24%2018%2C00.",
     "arquivos": {
@@ -604,6 +622,199 @@ export const catalogo = [
     "dimensoes": {
       "largura": 640,
       "altura": 853
+    }
+  },
+  {
+    "slug": "sagrada-madre-eucalipto-louro-e-cedro",
+    "nome": "Eucalipto, Louro e Cedro",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com ervas naturais e biomassa de frutas. O frescor do eucalipto se une ao louro e ao toque amadeirado do cedro. Ideal para purificar o ambiente, renovar as energias e favorecer a clareza e o foco.",
+    "foto": "sagrada-madre-eucalipto-louro-e-cedro.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true,
+    "precoCentavos": 3800,
+    "cores": {
+      "vareta": [],
+      "ponta": "não identificada",
+      "embalagem": [
+        "verde-azulado"
+      ],
+      "status": "a confirmar"
+    },
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Eucalipto%2C%20Louro%20e%20Cedro%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2038%2C00.",
+    "arquivos": {
+      "avif": "sagrada-madre-eucalipto-louro-e-cedro.avif",
+      "webp": "sagrada-madre-eucalipto-louro-e-cedro.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 1138
+    }
+  },
+  {
+    "slug": "sagrada-madre-anis-canela-e-olibano",
+    "nome": "Anis, Canela e Olíbano",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com especiarias, resinas e biomassa de frutas. O aroma envolvente do anis encontra o calor da canela e o toque resinoso do olíbano. Ideal para rituais de prosperidade, renovação e proteção e para criar uma atmosfera acolhedora.",
+    "foto": "sagrada-madre-anis-canela-e-olibano.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true,
+    "precoCentavos": 3800,
+    "cores": {
+      "vareta": [],
+      "ponta": "não identificada",
+      "embalagem": [
+        "vinho"
+      ],
+      "status": "a confirmar"
+    },
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Anis%2C%20Canela%20e%20Ol%C3%ADbano%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2038%2C00.",
+    "arquivos": {
+      "avif": "sagrada-madre-anis-canela-e-olibano.avif",
+      "webp": "sagrada-madre-anis-canela-e-olibano.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 1138
+    }
+  },
+  {
+    "slug": "sagrada-madre-flores-de-lavanda-e-olibano",
+    "nome": "Flores de Lavanda e Olíbano",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com flores secas, resinas e biomassa de frutas. A suavidade da lavanda se une ao aroma resinoso do olíbano. Ideal para desacelerar, harmonizar o ambiente e acompanhar momentos de meditação e descanso.",
+    "foto": "sagrada-madre-flores-de-lavanda-e-olibano.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true,
+    "precoCentavos": 3800,
+    "cores": {
+      "vareta": [],
+      "ponta": "não identificada",
+      "embalagem": [
+        "lavanda"
+      ],
+      "status": "a confirmar"
+    },
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Flores%20de%20Lavanda%20e%20Ol%C3%ADbano%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2038%2C00.",
+    "arquivos": {
+      "avif": "sagrada-madre-flores-de-lavanda-e-olibano.avif",
+      "webp": "sagrada-madre-flores-de-lavanda-e-olibano.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 1138
+    }
+  },
+  {
+    "slug": "sagrada-madre-rosas-e-olibano",
+    "nome": "Rosas e Olíbano",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com pétalas de flores, resinas e biomassa de frutas. A doçura das rosas se une ao toque resinoso do olíbano. Ideal para rituais de amor-próprio, momentos de conexão e para criar um ambiente acolhedor.",
+    "foto": "sagrada-madre-rosas-e-olibano.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true,
+    "precoCentavos": 3800,
+    "cores": {
+      "vareta": [],
+      "ponta": "não identificada",
+      "embalagem": [
+        "rosa"
+      ],
+      "status": "a confirmar"
+    },
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Rosas%20e%20Ol%C3%ADbano%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2038%2C00.",
+    "arquivos": {
+      "avif": "sagrada-madre-rosas-e-olibano.avif",
+      "webp": "sagrada-madre-rosas-e-olibano.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 1138
+    }
+  },
+  {
+    "slug": "sagrada-madre-salvia-branca",
+    "nome": "Sálvia Branca",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Feito artesanalmente com folhas de ervas e biomassa de frutas. O aroma herbal da sálvia branca é tradicionalmente associado à purificação e à proteção. Ideal para renovar o ambiente e preparar o espaço para meditações e rituais.",
+    "foto": "sagrada-madre-salvia-branca.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 9,
+    "emEstoque": true,
+    "precoCentavos": 3800,
+    "cores": {
+      "vareta": [],
+      "ponta": "não identificada",
+      "embalagem": [
+        "branco"
+      ],
+      "status": "a confirmar"
+    },
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20S%C3%A1lvia%20Branca%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2038%2C00.",
+    "arquivos": {
+      "avif": "sagrada-madre-salvia-branca.avif",
+      "webp": "sagrada-madre-salvia-branca.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 1138
+    }
+  },
+  {
+    "slug": "sagrada-madre-mix-ervas-e-flores",
+    "nome": "Mix Ervas e Flores",
+    "linha": "Sagrada Madre · Linha Ervas",
+    "categoria": "incenso",
+    "preco": "R$ 38,00",
+    "descricao": "Seleção artesanal à base de biomassa de frutas que reúne aromas de ervas e flores em uma única caixa. Ideal para alternar entre rituais de limpeza, proteção, relaxamento, amor e equilíbrio emocional conforme a intenção do momento.",
+    "foto": "sagrada-madre-mix-ervas-e-flores.jpg",
+    "fonte": "Informações fornecidas pela Lua Arcana",
+    "colecao": "Incensos Naturais Artesanais",
+    "fotos_extras": [],
+    "unidades": 10,
+    "emEstoque": true,
+    "precoCentavos": 3800,
+    "cores": {
+      "vareta": [],
+      "ponta": "não identificada",
+      "embalagem": [
+        "lilás",
+        "verde-claro"
+      ],
+      "status": "a confirmar"
+    },
+    "whatsappUrl": "https://wa.me/556892627164?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Mix%20Ervas%20e%20Flores%20%E2%80%94%20Incensos%20Naturais%20Artesanais%20%E2%80%94%20R%24%2038%2C00.",
+    "arquivos": {
+      "avif": "sagrada-madre-mix-ervas-e-flores.avif",
+      "webp": "sagrada-madre-mix-ervas-e-flores.webp"
+    },
+    "dimensoes": {
+      "largura": 640,
+      "altura": 1138
     }
   },
   {
@@ -1316,6 +1527,12 @@ export const fotosCatalogo = {
   'salvia-e-roma': { avif: new URL('../assets/generated/catalogo/salvia-e-roma.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/salvia-e-roma.webp', import.meta.url).href },
   'rosas-e-sandalo': { avif: new URL('../assets/generated/catalogo/rosas-e-sandalo.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/rosas-e-sandalo.webp', import.meta.url).href },
   'pera-e-fresia': { avif: new URL('../assets/generated/catalogo/pera-e-fresia.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/pera-e-fresia.webp', import.meta.url).href },
+  'sagrada-madre-eucalipto-louro-e-cedro': { avif: new URL('../assets/generated/catalogo/sagrada-madre-eucalipto-louro-e-cedro.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/sagrada-madre-eucalipto-louro-e-cedro.webp', import.meta.url).href },
+  'sagrada-madre-anis-canela-e-olibano': { avif: new URL('../assets/generated/catalogo/sagrada-madre-anis-canela-e-olibano.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/sagrada-madre-anis-canela-e-olibano.webp', import.meta.url).href },
+  'sagrada-madre-flores-de-lavanda-e-olibano': { avif: new URL('../assets/generated/catalogo/sagrada-madre-flores-de-lavanda-e-olibano.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/sagrada-madre-flores-de-lavanda-e-olibano.webp', import.meta.url).href },
+  'sagrada-madre-rosas-e-olibano': { avif: new URL('../assets/generated/catalogo/sagrada-madre-rosas-e-olibano.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/sagrada-madre-rosas-e-olibano.webp', import.meta.url).href },
+  'sagrada-madre-salvia-branca': { avif: new URL('../assets/generated/catalogo/sagrada-madre-salvia-branca.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/sagrada-madre-salvia-branca.webp', import.meta.url).href },
+  'sagrada-madre-mix-ervas-e-flores': { avif: new URL('../assets/generated/catalogo/sagrada-madre-mix-ervas-e-flores.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/sagrada-madre-mix-ervas-e-flores.webp', import.meta.url).href },
   'palo-santo-natural': { avif: new URL('../assets/generated/catalogo/palo-santo-natural.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/palo-santo-natural.webp', import.meta.url).href },
   'palo-santo-macerado': { avif: new URL('../assets/generated/catalogo/palo-santo-macerado.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/palo-santo-macerado.webp', import.meta.url).href },
   'incensario-bau': { avif: new URL('../assets/generated/catalogo/incensario-bau.avif', import.meta.url).href, webp: new URL('../assets/generated/catalogo/incensario-bau.webp', import.meta.url).href },

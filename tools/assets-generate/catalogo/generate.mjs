@@ -26,12 +26,18 @@ const colors = {
   rosas: [['magenta', 'vinho'], 'bambu natural', []],
   'turmalina-negra': [['preta'], 'não identificada', []],
   'mil-flores': [['roxo-berinjela'], 'bambu natural', []],
+  'sagrada-madre-eucalipto-louro-e-cedro': [[], 'não identificada', ['verde-azulado']],
+  'sagrada-madre-anis-canela-e-olibano': [[], 'não identificada', ['vinho']],
+  'sagrada-madre-flores-de-lavanda-e-olibano': [[], 'não identificada', ['lavanda']],
+  'sagrada-madre-rosas-e-olibano': [[], 'não identificada', ['rosa']],
+  'sagrada-madre-salvia-branca': [[], 'não identificada', ['branco']],
+  'sagrada-madre-mix-ervas-e-flores': [[], 'não identificada', ['lilás', 'verde-claro']],
 };
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 const INCENSOS = {
   'Incensos Lua Arcana': { total: 10, preco: 'R$ 18,00', centavos: 1800, status: 'referência CAT-T2' },
-  'Incensos Naturais Artesanais': { total: 8, preco: 'R$ 18,00', centavos: 1800, status: 'a confirmar' },
+  'Incensos Naturais Artesanais': { total: 14, preco: 'R$ 18,00', centavos: 1800, status: 'a confirmar' },
 };
 const NOVAS_COLECOES = {
   'Palo Santo': { total: 2, categorias: ['purificacao'] },
@@ -39,7 +45,7 @@ const NOVAS_COLECOES = {
   'Tarots e Baralhos': { total: 8, categorias: ['baralho'] },
   Cristais: { total: 2, categorias: ['cristal'] },
 };
-const TOTAL = 46;
+const TOTAL = 52;
 const SOB_CONSULTA = 'Sob consulta';
 // Notas internas do catálogo: ficam no JSON de entrada e não vão para o site.
 const INTERNOS = ['origemTexto', 'aConfirmar'];
@@ -69,11 +75,18 @@ function validarProduto(product) {
     if (!color) {
       throw new Error('Produto, coleção ou slug inválido.');
     }
-    if (product.preco !== incenso.preco || product.categoria !== 'incenso') {
+    const sagradaMadre = product.slug.startsWith('sagrada-madre-');
+    let preco = incenso.preco;
+    let cents = incenso.centavos;
+    if (sagradaMadre && product.colecao === 'Incensos Naturais Artesanais') {
+      preco = 'R$ 38,00';
+      cents = 3800;
+    }
+    if (product.preco !== preco || product.categoria !== 'incenso') {
       throw new Error('Preço ou categoria inválido: ' + product.slug);
     }
     return {
-      cents: incenso.centavos,
+      cents,
       cores: { vareta: color[0], ponta: color[1], embalagem: color[2], status: incenso.status },
     };
   }
@@ -117,6 +130,12 @@ export async function generate() {
     }
     validarListaDeTextos(product.detalhes, 'detalhes', product.slug);
     validarListaDeTextos(product.aConfirmar, 'aConfirmar', product.slug);
+    if (product.emEstoque !== undefined && typeof product.emEstoque !== 'boolean') {
+      throw new Error('Estoque inválido: ' + product.slug);
+    }
+    if (product.unidades !== undefined && (!Number.isInteger(product.unidades) || product.unidades < 1)) {
+      throw new Error('Quantidade inválida: ' + product.slug);
+    }
     if (!Array.isArray(product.fotos_extras)) {
       throw new Error('fotos_extras inválido');
     }

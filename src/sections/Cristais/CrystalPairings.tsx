@@ -7,6 +7,9 @@ function CatalogLink({ incense }: { readonly incense: ReturnType<typeof incensoD
     return null;
   }
 
+  if (incense.produto.emEstoque === false) {
+    return <span>{incense.produto.nome} · Fora de estoque</span>;
+  }
   return <a href={incense.produto.whatsappUrl}>{incense.produto.nome} no WhatsApp</a>;
 }
 

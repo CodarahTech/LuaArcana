@@ -22,6 +22,17 @@
   gap: 0.65rem 1.5rem;
 }
 
+.ribbon {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.5rem 0.3rem;
+  background: $night;
+  color: $moon;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 .title,
 .collection-name,
 .name {
@@ -136,6 +147,7 @@
 .media {
   position: relative;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   height: clamp(5rem, 20vw, 6.25rem);
   padding: 0;
@@ -160,10 +172,9 @@
 }
 
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.16rem 0.45rem;
-  justify-content: space-between;
+  display: grid;
+  justify-items: start;
+  gap: 0.16rem;
   margin: 0.14rem 0 0.1rem;
   color: $sky;
   font:

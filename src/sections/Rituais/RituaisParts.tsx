@@ -107,24 +107,29 @@ export function SuggestedIncenseList({
     return null;
   }
 
+  let orderProps = {};
+  let status = <span>Fora de estoque</span>;
+  if (product.emEstoque !== false) {
+    orderProps = {
+      'aria-label': product.nome + ', ' + product.preco + '. Pedir no WhatsApp',
+      href: product.whatsappUrl,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    };
+    status = <span className={styles.cta}>Pedir no WhatsApp</span>;
+  }
+
   return (
     <div className={styles.product}>
       <p className={styles.suggest}>Incenso sugerido</p>
       <div className={styles['card-wrap']}>
-        <a
-          className={styles.card}
-          aria-label={product.nome + ', ' + product.preco + '. Pedir no WhatsApp'}
-          data-incense-card
-          href={product.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className={styles.card} data-incense-card {...orderProps}>
           <div ref={innerRef} className={styles['card-inner']}>
             <IncenseArt product={product} />
             <div className={styles['card-meta']}>
               <strong>{product.nome}</strong>
               <span>{product.preco}</span>
-              <span className={styles.cta}>Pedir no WhatsApp</span>
+              {status}
             </div>
           </div>
         </a>
